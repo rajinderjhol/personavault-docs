@@ -21,6 +21,8 @@ This repository is the **public evidence layer** for PersonaVault: the papers, s
 | Trace how a learned belief came to exist | [Knowledge Provenance Graph](references/knowledge-provenance.md) |
 | See what a receipt proves and does not | [The horizontal claim](references/claim-boundaries.md) and [claim matrix](references/claim-matrix.md) |
 | See which AI-risk mitigations we report | [Mitigation register (PRIMER)](references/mitigation-register.md) |
+| Compare our record shape with current self-improvement research | [Continual RSI research note](references/continual-rsi-research-note.md) |
+| See the record format for governed learned rules | [Attempted-change library](references/attempted-change-library.md) |
 | Verify something yourself | [Run the benchmark](#run-the-benchmark) or [challenge the verifier](#challenge-the-verifier) |
 | Read the argument | [Beyond AI Audit Trails](#papers) |
 
@@ -45,6 +47,8 @@ This repository is the **public evidence layer** for PersonaVault: the papers, s
 - [Claim matrix — what we can say, and what proves it](references/claim-matrix.md)
 - [Mitigation register — PRIMER reporting view](references/mitigation-register.md)
 - [The horizontal claim — what the CDR proves and does not prove](references/claim-boundaries.md)
+- [Continual RSI research note — prediction, context and re-qualification](references/continual-rsi-research-note.md)
+- [Attempted-change library — record format for learned rules](references/attempted-change-library.md)
 
 ## Run the benchmark
 
