@@ -3,11 +3,11 @@
 **Status:** reference note for released DIU packs · **Date:** 2026-11-28
 
 > **Source discipline.** This page is a mapping aid, not legal advice and not a
-> compliance determination. The regulatory summaries below are drawn from a
-> secondary source (Kenney, 2026 — see References) and must be checked against
-> operative text before anyone relies on them. Product claims are bounded by
-> `../references/claim-matrix.md` and `../references/claim-boundaries.md`;
-> `../STATUS.md` wins on conflicts.
+> compliance determination. The general mapping below is drawn from a secondary
+> source (Kenney, 2026 — see References); the insurance section uses primary
+> supervisory material, linked in each row. Check operative text before relying
+> on any row. Product claims are bounded by `../references/claim-matrix.md` and
+> `../references/claim-boundaries.md`; `../STATUS.md` wins on conflicts.
 
 ## Why this page exists
 
@@ -68,6 +68,25 @@ It never means the obligation is met.
 | **NIST AI RMF / Colorado AI Act** — documented reasonable-care programme | Evidence artifacts that map to the Govern and Manage practices | RMF conformance is not claimed and no statutory presumption is asserted |
 | **Singapore Model AI Governance Framework** — level of human involvement in AI-augmented decisions | Named principal and declared tool perimeter in the signed record | Not AI Verify certification and not framework conformity |
 
+## Insurance: what supervisors ask to see
+
+This section uses primary supervisory material rather than the field guide.
+"Supports" still means only that the record carries verifiable data relevant
+to the question.
+
+| Supervisory question | Source | What the record supports | Boundary |
+|---|---|---|---|
+| Model oversight documentation: inventories, development and use, *"reproducibility, traceability… and the auditability"* of measurements | [NAIC Model Bulletin, §3.3](https://content.naic.org/sites/default/files/inline-files/2023-12-4%20Model%20Bulletin_Adopted_0.pdf) (Dec 2023) | Signed CDO, pre-AI commitment, AI provenance, declared rule version, pack signature, executable conformance vectors | Not a complete AI systems programme; no supervisory acceptance or examination outcome |
+| *"The extent to which humans are involved in the final decision-making process"* and documentation evidencing implementation | NAIC Model Bulletin, §2 and §4.1.3 | Named underwriter, stated grounds, rule version, authority basis; an oversight block refuses an automated high-impact decision with no oversight record | The record states a declared oversight act; it does not prove the human read, understood or independently reviewed the evidence |
+| Third-party AI diligence, audit rights and cooperation | NAIC Model Bulletin, §3.6 | Pack signature and offline verifier let a receiver check the pack and receipt without a vendor portal or account | Creates no audit right, establishes no vendor compliance, and is not a third-party review |
+| Documented purpose, data selection, assumptions, limitations, testing, controls and fallback; robustness and traceability | [FINMA Guidance 08/2024, §2.5](https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/4dokumentation/finma-aufsichtsmitteilungen/20241218-finma-aufsichtsmitteilung-08-2024.pdf?sc_lang=en&hash=AA85AC0A19240FFFA14E4692BF385651) (18 Dec 2024) | Hash-bound case documents, declared retrieval corpora, DQI frozen at signing, published conformance vectors | Not model validation, not a complete documentation set, and not an independent review |
+| Results that can be *"understood, explained or reproduced"* | FINMA Guidance 08/2024, §2.6 | Declared rule version and grounded evidence in the signed record; signature and hash checks re-run offline | Signature verifies bytes, not reasoning quality or explanatory sufficiency |
+| Objective, informed and unbiased independent review | FINMA Guidance 08/2024, §2.7 | Frozen challenge kit and conformance vectors give a second party something executable | Not an independent review, attestation or qualified opinion |
+| High-risk AI in life and health insurance risk assessment and pricing: record-keeping and deployer oversight | [EU AI Act Annex III 5(c)](https://artificialintelligenceact.eu/annex/3/) and [Art. 26](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26) | The pack requires a pre-AI plan and AI policies wherever AI participates, and carries the oversight disposition in the decision plan | No log-retention mechanism, no Fundamental Rights Impact Assessment, and no conformity claim. Duties were moved to **2 December 2027** by [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng) (in force 27 July 2026) |
+| Explanation, human review and contest of solely automated decisions with legal or similarly significant effects | [GDPR Art. 22](https://eur-lex.europa.eu/eli/reg/2016/679/oj) | Conditional governance block for automated high-impact decisions; oversight disposition projected into the signed decision plan | Does not determine sole-automation status, explanation sufficiency, or the outcome of a contest |
+
+**Adoption context.** The NAIC [adoption map](https://content.naic.org/sites/default/files/legal-adoption-map-ai-model-bulletin.pdf) is stamped 13 November 2026; independent trackers report roughly 28 states plus the District of Columbia and Puerto Rico, with California, Colorado and New York using their own rules. Verify current status before citing a number.
+
 ## Dated signals to verify, not to claim
 
 - The guide gives the revised PLD an effective date of 9 December 2024 and a
@@ -77,9 +96,14 @@ It never means the obligation is met.
 - The proposed AI Liability Directive is described as **withdrawn from the
   Commission's 2025 priority list**, with revival uncertain. Do not build a
   positioning claim on it.
-- The guide describes 2026 as the operational milestone for EU AI Act high-risk
-  obligations, with harmonised standards still issuing. Conformity claims are
-  out of scope for this repository.
+- **Correction to the field guide's timeline.** The guide treats 2026 as the
+  operational milestone for EU AI Act high-risk obligations. Regulation (EU)
+  2026/1744, in force 27 July 2026, moved Annex III high-risk duties to
+  **2 December 2027** (Annex I to 2 August 2028). Do not repeat the older date.
+- FINMA Guidance 08/2024 has been in force since December 2024 and the NAIC
+  Model Bulletin since its December 2023 adoption. These are current
+  supervisory expectations, not future milestones. Conformity claims are out
+  of scope for this repository.
 
 ## How to use this page
 
@@ -105,6 +129,13 @@ It never means the obligation is met.
   Security Regulations*, 2nd ed., Digital 520, 2026, pp. 3–5, 26, 105, 138–141,
   149–150, 205–206, 221–223. Secondary source; the work's own disclaimer directs
   readers to verify primary text.
+- NAIC, *Model Bulletin: Use of Artificial Intelligence Systems by Insurers*,
+  adopted 4 December 2023; adoption map stamped 13 November 2026.
+- FINMA, *Guidance 08/2024 — Governance and risk management when using
+  artificial intelligence*, 18 December 2024.
+- Regulation (EU) 2024/1689 (AI Act), Annex III 5(c) and Article 26; Regulation
+  (EU) 2026/1744 (Digital Omnibus on AI), in force 27 July 2026.
+- Regulation (EU) 2016/679 (GDPR), Article 22.
 - `../references/claim-matrix.md` — authority on what is proven and its limits
 - `../references/claim-boundaries.md` — what the CDR proves and does not prove
 - `README.md` — released pack papers
