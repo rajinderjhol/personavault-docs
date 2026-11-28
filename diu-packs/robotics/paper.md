@@ -68,7 +68,27 @@ The binding is what distinguishes an authorized command from an arbitrary instru
 - It does not prove that telemetry is complete, that a hazard was correctly classified, or that a human understood the evidence.
 - It does not claim real-time performance. Governance and verification are not a substitute for a safety PLC.
 
-## 6. Reuse for another builder
+## 6. Practitioner note and common failure pattern
+
+**Practitioner note.** Consequential-decision regimes ask what a human
+authorised, on what evidence, and what was proposed before action. This pack's
+decision record and command binding are designed to answer that question. The
+regulated object is the decision and its authorisation, not the robot's
+kinematics. `../DECISION_EVIDENCE_LENS.md` maps the record to evidence demands
+and states where it stops: no safety conformance, no real-time property, and no
+claim that physical motion occurred.
+
+**Common failure pattern — treating the simulator as the safety system.** A
+bound slow-down changes simulated speed; an emergency stop changes simulated
+mode. Those are state changes in a simulator, not proof that a robot stopped.
+The same failure appears as an unbound command: an instruction with no
+`decision_artifact_id`, no `decision_cdo_hash`, and no `action_id` is the
+robotics equivalent of authorising after the fact. The gateway refuses it by
+design, as it refuses `replan`, `resume`, and `set_envelope`. Any hardware
+gateway must add signature verification, local interlocks, and a signed
+acknowledgement before this pattern can be described as safety evidence.
+
+## 7. Reuse for another builder
 
 The reusable pattern is not the robot vocabulary. It is the separation between:
 

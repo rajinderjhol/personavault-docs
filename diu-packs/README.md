@@ -12,6 +12,10 @@ This folder publishes one evidence-led paper per released pack. Each paper state
 
 Papers here are not marketing briefs and not certifications. `STATUS.md` wins on conflicts.
 
+## Cross-regime reference
+
+- [Decision Evidence Lens](DECISION_EVIDENCE_LENS.md) — where a signed decision record is relevant across regimes, and what it does not establish. A mapping aid from secondary sources, not legal advice or a conformance matrix.
+
 ## Released pack papers
 
 | Pack | Paper | Status |

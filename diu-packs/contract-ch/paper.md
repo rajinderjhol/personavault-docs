@@ -53,7 +53,29 @@ These are implementation proofs. They show integrity, sequence, and authority bi
 
 The `connectivity.not_claimed` block in the CDR states the same boundary in the record: an application-level mode is not a firewall guarantee.
 
-## 5. Reuse for another builder
+## 5. Practitioner note and common failure pattern
+
+**Practitioner note.** Several regimes ask for a contemporaneous account of what
+was decided, under whose authority, and against which sources — before a
+challenge arrives. The signed pre-AI commitment, named chair, engagement-letter
+authority, and projected compliance fields are designed to be that account.
+`../DECISION_EVIDENCE_LENS.md` maps those fields to the evidence demands and
+states the boundary of each. The record supports an account; it does not decide
+whether the clause analysis was legally correct or whether any obligation was
+discharged.
+
+**Common failure pattern — reconstructing the rationale after the fact.** A
+review is signed, a clause analysis is generated afterwards, and the reasoning
+memo is written only when the client asks why. The resulting file may be
+internally consistent but it no longer shows what was known at commitment time.
+The pack's governance policies require stated grounds, a named decision maker,
+a rule version, and client authority; the two conformance vectors show those
+fields present and absent. The seeded Swiss matter carries them into the signed
+record before the AI output is bound. A second failure this pack guards against
+is vocabulary leakage: clinical aliases in a non-clinical matter record. The
+seed removes them rather than relabeling them.
+
+## 6. Reuse for another builder
 
 The reusable pattern is a **jurisdiction overlay on a generic decision substrate**. The substrate owns sequence, evidence hashing, signing, and verification. The pack owns:
 
