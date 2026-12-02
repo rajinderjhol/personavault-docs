@@ -15,6 +15,7 @@ This repository is the **public evidence layer** for PersonaVault: the papers, s
 | If you want to… | Read |
 |---|---|
 | Understand the product and its domains | [Packs and Domain Intelligence Units](enterprise/packs-and-dius.md) · [DIU pack papers](diu-packs/README.md) |
+| Get a short architecture brief on human + AI decisions | [Governed human + AI decisions](enterprise/governed-human-ai-decisions.md) |
 | Check regulatory alignment | [Conformance self-assessment](enterprise/conformance.md) |
 | Answer a sovereign / hospital procurement review | [Sovereign decision evidence pack](enterprise/sovereign-decision-evidence.md) |
 | Give an auditor something to test | [Third-party audit path](enterprise/third-party-audit-path.md) |
