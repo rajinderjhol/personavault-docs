@@ -120,7 +120,7 @@ Invariants that matter for healthcare:
 
 - `inference` (model output) is non-grounding by construction; the validator rejects a recorded claim whose refs are not `knowledge` and `vetted`.
 - Memory (session history, unadmitted uploads) narrates; it cannot validate a later claim.
-- Untrusted web or tool content can be attributed but not recorded. Web results from a reviewed authoritative domain are vetted, carry `source_authority=grounding` with URL and retrieval time, and are still sanitized; quarantine wins over domain reputation.
+- Untrusted web or tool content can be attributed but not recorded. A search result can be **proposed** as an authoritative domain, but the proposal stays pending with no authority until a separate reviewer admits it with a reason. The proposer cannot approve their own domain unless the decision is explicitly recorded as a non-independent self-review. Admitted domains are vetted, carry `source_authority=grounding` with URL and retrieval time, and are still sanitized; quarantine wins over domain reputation.
 - Invalid packets are withheld, not rendered. Refusals are recorded as answers with explicit missing evidence.
 
 ---
