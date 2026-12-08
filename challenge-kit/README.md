@@ -1,8 +1,10 @@
 # Independent Verifier Challenge Kit
 
-A frozen Cryptographic Decision Receipt (CDR), its one-character tampered twin, and a browser verifier with no network access, no account, and no platform dependency. The purpose is adversarial review: try to make the verifier accept the tampered receipt, reject a valid one, or say something it should not.
+A frozen Cryptographic Decision Receipt (CDR), its one-character tampered twin, and an **offline browser verifier** that needs no network connection, account, or platform dependency. The purpose is adversarial review: try to make the verifier accept the tampered receipt, reject a valid one, or say something it should not.
 
 In this README, *CDR* means the signed receipt, *CDO* means the decision object whose hash the receipt signs, and a *pass-label* is the name of one check in the verifier output.
+
+**Offline by design.** Download the kit, disconnect from the network, open `verify_cdr_standalone.html`, and load a receipt. The verifier runs entirely in the browser: nothing is uploaded, fetched, or sent to a server. No web server, account, API key, or original AI vendor service is required.
 
 The kit is **domain-neutral in its checks and specific in its fixture**: the bundled test record is a clinical tumor-board case, but the 16 checks reported for this receipt test the record's structure, sequence, provenance, and signatures — not its clinical content. A legal, insurance, procurement, security, robotics, or other governed decision recorded in the same `cdr.v1` shape can be checked by the same verifier when it carries the required fields. [Domain extensions](#domain-extensions) describes how that works and proposes an underwriting fixture for a future kit version.
 
@@ -14,23 +16,25 @@ This is the canonical kit. The copies in `academic/defensible-autonomy/exhibits/
 |---|---|
 | `receipt-valid.json` | Signed `cdr.v1` receipt, 82,634 bytes |
 | `receipt-tampered.json` | Same receipt with one changed character in a source document's content hash |
-| `verify_cdr_standalone.html` | Self-contained browser verifier; no external scripts, styles, fetches, or network calls |
+| `verify_cdr_standalone.html` | Self-contained **offline** browser verifier; no external scripts, styles, fetches, or network calls |
 | `CHECKSUMS.sha256` | SHA-256 of the three files above |
 
-Verify the frozen files first:
+## Try it
+
+1. Disconnect from the network, then open `verify_cdr_standalone.html` in a local browser.
+2. Load `receipt-valid.json`. Expected: `DECISION INTEGRITY: VALID`, 16 passed checks.
+3. Load `receipt-tampered.json`. Expected: integrity failure at `knowledge_state.entry.content_hash`.
+
+The implementation repository's `tests/test_challenge_kit.py` runs a Node-based check of the same verifier logic. It asserts exactly 16 passes for the valid receipt, rejection of the tampered receipt at `knowledge_state.entry.content_hash`, and that the two receipts differ by exactly one character in canonical JSON.
+
+### Verify the frozen files (optional)
+
+To confirm the downloaded files are the frozen originals, run:
 
 ```sh
 cd challenge-kit
 shasum -a 256 -c CHECKSUMS.sha256
 ```
-
-## Try it
-
-1. Open `verify_cdr_standalone.html` in a browser with no network connection.
-2. Load `receipt-valid.json`. Expected: `DECISION INTEGRITY: VALID`, 16 passed checks.
-3. Load `receipt-tampered.json`. Expected: integrity failure at `knowledge_state.entry.content_hash`.
-
-The implementation repository's `tests/test_challenge_kit.py` runs a Node-based check of the same verifier logic. It asserts exactly 16 passes for the valid receipt, rejection of the tampered receipt at `knowledge_state.entry.content_hash`, and that the two receipts differ by exactly one character in canonical JSON.
 
 ### A known mismatch — read before using the Python verifier
 
@@ -59,6 +63,7 @@ They test the integrity of the record, not the quality or truth of the decision 
 - The transcript is bound to the CDO, the record hash matches its payload, the version chain is consistent, and a pre-AI commitment was recorded before the knowledge snapshot.
 - The receipt names the chair, the subject, the case, and the AI participants that produced the advice.
 - The same claims hold whether the receipt documents a clinical, underwriting, claims, legal, procurement, robotics, or other governed decision.
+- Verification is reproducible offline from the receipt and the self-contained verifier; no external service is required.
 
 ## What a valid result does **not** prove
 
