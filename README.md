@@ -62,7 +62,7 @@ That runs the offline verifier against the paper's reference case. The output en
 
 ## Challenge the verifier
 
-The [`challenge-kit/`](challenge-kit/README.md) is a frozen signed receipt, its one-character tampered twin, and a standalone browser verifier with no network dependency. Try to break it and [file a finding](challenge-kit/FINDINGS.md). The expected results, the threat model, and the limits of what a valid receipt proves are stated up front in the kit's README.
+The [`challenge-kit/`](challenge-kit/README.md) is a frozen signed receipt, its one-character tampered twin, and a standalone browser verifier with no network dependency. Try to break it and [file a finding](challenge-kit/FINDINGS.md). The expected results, the threat model, and the limits of what a valid receipt proves are stated up front in the kit's README. The [current offline verifier](verifier/README.md) and the [`challenge-kit-v2/`](challenge-kit-v2/) `cdo.v2` fixture are alongside it; the frozen v1 files are not modified.
 
 ## What this repository is not
 

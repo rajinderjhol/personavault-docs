@@ -1,0 +1,20 @@
+{
+  "issued_at": "2026-12-16T00:00:00+00:00",
+  "keys": [
+    {
+      "created_at": "2026-01-01T00:00:00+00:00",
+      "environment_id": "env-fixture",
+      "institution": "Example Institution",
+      "key_id": "9048e15ebd4eeab77aef2fd0ae6247b6",
+      "key_kind": "chair",
+      "owner": "Fixture Chair",
+      "public_key_b64": "f31yKyEj/NaBmVKolyIeex/x8bW6gE1QtXszKMNhWC4=",
+      "revoked_at": null,
+      "status": "active",
+      "valid_from": "2026-01-01T00:00:00+00:00",
+      "valid_until": null
+    }
+  ],
+  "note": "Example anchor for the v1 fixture only. In a real deployment the receiver obtains and pins the anchor digest through a trusted channel; this file is not a trust root.",
+  "schema_version": "signer-anchor.v1"
+}

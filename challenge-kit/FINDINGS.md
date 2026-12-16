@@ -4,7 +4,7 @@ Confirmed results from public review of the frozen challenge kit. A finding is a
 
 | ID | Date | Reporter | Class | Summary | Status |
 |---|---|---|---|---|---|
-| KIT-001 | 2026-11-22 | Internal review | Documentation mismatch | `benchmark/verify_cdr.py` is an older frozen snapshot that reports `VALID` for `receipt-tampered.json`; it predates the `knowledge_state.entry.content_hash` check. The bundled HTML verifier rejects the tampered receipt correctly. | Documented in `README.md`; no code change to the frozen kit. |
+| KIT-001 | 2026-11-22 | Internal review | Documentation mismatch | `benchmark/verify_cdr.py` is an older frozen snapshot that reports `VALID` for `receipt-tampered.json`; it predates the `knowledge_state.entry.content_hash` check. The bundled HTML verifier rejects the tampered receipt correctly. | Documented in `README.md`; superseded by the current `verifier/verify_cdr.py` and `challenge-kit-v2/` without changing the frozen v1 kit. |
 
 ## Classification
 

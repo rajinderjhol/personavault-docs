@@ -38,7 +38,7 @@ shasum -a 256 -c CHECKSUMS.sha256
 
 ### A known mismatch — read before using the Python verifier
 
-`benchmark/verify_cdr.py` is an **older, frozen snapshot** of the verifier. It predates the `knowledge_state.entry.content_hash` check and therefore reports `DECISION INTEGRITY: VALID` for `receipt-tampered.json`. Use the bundled HTML verifier — or the current verifier in the private implementation repository — when testing this kit. This mismatch is logged as `KIT-001` in `FINDINGS.md`.
+`benchmark/verify_cdr.py` is an **older, frozen snapshot** of the verifier. It predates the `knowledge_state.entry.content_hash` check and therefore reports `DECISION INTEGRITY: VALID` for `receipt-tampered.json`. Use the bundled HTML verifier — or the **current verifier in [`../verifier/verify_cdr.py`](../verifier/verify_cdr.py)** — when testing this kit. The current verifier reports 18 checks on this v1 fixture (the frozen HTML snapshot reports its historical 16); the newer `../challenge-kit-v2/` fixture reports 26 checks and exercises the `cdo.v2` signature-requirements path. The stale benchmark snapshot is logged as `KIT-001` in `FINDINGS.md`.
 
 ## What the verifier checks
 
