@@ -4,7 +4,7 @@
     "completeness": []
   },
   "blockers": [],
-  "cdo_hash": "c555bdd3eeae5a1c398f7d57cdaabd5afed8c0dbc32b1a855970a1a424f6fdcc",
+  "cdo_hash": "6178e3aa6c776b36cde795e5e0d86c9ba782f9973041202796eac9b32bfc9980",
   "governance": {
     "attribution": {
       "case_authorization_complete": true,
@@ -31,33 +31,37 @@
       "ref_id": "synthetic-consent-v3",
       "ref_kind": "fhir_consent",
       "status_at_decision": "active",
-      "synthetic_fixture_marked": false
+      "synthetic_fixture_marked": true
     },
     "deliberation_metrics": {
-      "ai_contribution_count": 0,
-      "ai_contributions_by_role": {},
+      "ai_contribution_count": 1,
+      "ai_contributions_by_role": {
+        "generator": 1
+      },
       "ai_failure_count": 0,
       "ai_failure_rate": 0.0,
       "ai_response_seconds": {
-        "median": null,
-        "p95": null,
-        "sample_size": 0
+        "median": 0.8,
+        "p95": 0.8,
+        "sample_size": 1
       },
       "chair_override_rate": 0.0,
-      "computed_at": "2026-12-04T23:00:08.000585+00:00",
-      "dissent_count": 0,
-      "dissent_rate": 0.0,
-      "ruling_counts": {},
+      "computed_at": "2026-12-04T23:00:17.000000+00:00",
+      "dissent_count": 1,
+      "dissent_rate": 0.25,
+      "ruling_counts": {
+        "admit": 4
+      },
       "schema_version": "deliberation_metrics.v1",
-      "session_duration_seconds": 0.9
+      "session_duration_seconds": 25.0
     },
     "human_decision": {
-      "alternatives": 0,
+      "alternatives": 1,
       "approval_type": "approved",
-      "dissent": 0,
-      "participants": 1,
+      "dissent": 1,
+      "participants": 2,
       "plan_present": true,
-      "proposals": 0,
+      "proposals": 1,
       "recommendation_present": true
     },
     "pre_ai": {
@@ -75,7 +79,7 @@
   "receipt_id": "rcpt-44bae9dff0062210",
   "report_tool": "tools/receipt_status.py",
   "schema_version": "receipt_status.v1",
-  "source_sha256": "9c49c8d309ce1d63826954a9f6537d844237f4271798e79d6ec377401eb6eb96",
+  "source_sha256": "6e53cb30dea0ecd66deade334208ab5f65f4f89cea52bda6c242eb473d588d32",
   "status": "verified",
   "status_meaning": "integrity and mandatory governance/evidence gates passed",
   "superseded_by": null,
