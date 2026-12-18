@@ -19,6 +19,10 @@ python verifier/verify_cdr.py challenge-kit-v2/receipt-valid.json
 # current verifier: 26 checks on the cdo.v2 fixture
 # see ../challenge-kit-v2/README.md for the v2 kit details
 
+python verifier/verify_cdr.py challenge-kit-v3/receipt-valid.json
+# 27 checks on the hybrid Ed25519 + ML-DSA-65 co-signature fixture
+# see ../challenge-kit-v3/README.md; browser HTML fails closed on PQ
+
 python verifier/verify_cdr.py challenge-kit/receipt-valid.json \\
   --anchor verifier/anchor-example.json --require-anchor
 # IDENTITY: CHAIR ANCHORED (under the supplied anchor)
@@ -26,7 +30,8 @@ python verifier/verify_cdr.py challenge-kit/receipt-valid.json \\
 
 The frozen v1 HTML and the current verifier both report 18 checks on
 the v1 fixture; the frozen v2 HTML and current verifier report 26 checks
-on the `cdo.v2` fixture.
+on the `cdo.v2` fixture; the v3 hybrid PQ fixture reports 27 checks with
+Python (browser HTML fails closed because Web Crypto has no ML-DSA).
 
 ## Anchor example
 

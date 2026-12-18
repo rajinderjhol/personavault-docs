@@ -1,0 +1,1070 @@
+{
+  "ai_participants": [
+    {
+      "license": "unspecified",
+      "model_class": null,
+      "model_id": "unspecified/unspecified",
+      "model_version": null,
+      "provider": "sovereign_local",
+      "role": "generator"
+    }
+  ],
+  "attestation": {
+    "attested_at": "2026-12-04T23:00:17.147812+00:00",
+    "signature_b64": "RJiwAo93FAL7jkHD7LhF0WRE2PQpqymY6On3KCDFlX8Y/Z7/hXA/d6nHuNvgGG9r1/wKgzPyuogv/7K1Bn2HBQ==",
+    "signed_payload_hash": "3b707a24f71d4442f4cddd6d7ce1c7497d688ddd7c0b879a397795c32ee1e9b0"
+  },
+  "audio_manifest": null,
+  "case": {
+    "case_id": "pilot-case-d24ea002",
+    "case_type": "clinical_tumor_board",
+    "pseudo_id": "P-PILOT-d24ea002"
+  },
+  "cdo_hash": "3b707a24f71d4442f4cddd6d7ce1c7497d688ddd7c0b879a397795c32ee1e9b0",
+  "cdo_payload": {
+    "actions": [],
+    "agent_execution": {},
+    "ai_bom_ref": {
+      "artifact_id": "aibom-336ada3df08c",
+      "content_hash": "49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214",
+      "schema_version": "2026.1",
+      "session_id": "pilot-sess-d24ea002"
+    },
+    "ai_provenance": {
+      "edges": [],
+      "graph_hash": "aed7c03d500b821e7a6ffaf513b94e97e7516ffffbff8234849186795aabd48f",
+      "nodes": [
+        {
+          "generated_at": "2026-12-04T23:00:08.179076+00:00",
+          "kind": "generative_model",
+          "model": "",
+          "model_version": "1.1.1",
+          "node_id": "gen-001",
+          "output_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "prompt_hash": null,
+          "provider": "",
+          "retrieval_set_hash": null,
+          "system_prompt_hash": null
+        }
+      ]
+    },
+    "ai_recommendation": {
+      "content": null,
+      "domain": null,
+      "model_fingerprint": {
+        "attestation_level": "provider_checkpoint_id",
+        "digest_pin": "unpinned",
+        "expected_digest": null,
+        "model_id": "unspecified/unspecified",
+        "provider": "sovereign_local",
+        "provider_checkpoint_id": "unspecified/unspecified",
+        "resolved_at": "2026-12-04T23:00:07.364307+00:00",
+        "weights_digest": null
+      },
+      "pack_id": "oncology-tumor-board-governance",
+      "pack_version": "1.1.1",
+      "policies": [
+        {
+          "actions": [
+            {
+              "action": "record",
+              "assertion": null,
+              "message": "Molecular target recorded with evidence.",
+              "priority": null,
+              "severity": null
+            },
+            {
+              "action": "assert",
+              "assertion": {
+                "confidence": 0.9,
+                "object": "{target}",
+                "predicate": "has_molecular_target",
+                "subject": "{case_id}"
+              },
+              "message": null,
+              "priority": null,
+              "severity": null
+            }
+          ],
+          "autonomy": {
+            "level": "approve"
+          },
+          "confidence_threshold": 0.75,
+          "decision": {
+            "explanation": "Molecular target recorded.",
+            "severity": "high",
+            "type": "record"
+          },
+          "name": "record_molecular_target",
+          "policy_id": "record_molecular_target",
+          "reason": "signals ['molecular_target_identified'] present"
+        },
+        {
+          "actions": [
+            {
+              "action": "observe",
+              "assertion": null,
+              "message": "Verify organ function before targeted therapy.",
+              "priority": null,
+              "severity": null
+            }
+          ],
+          "autonomy": {
+            "level": "observe"
+          },
+          "confidence_threshold": 0.6,
+          "decision": {
+            "explanation": "Targeted therapy \u2014 verify organ function.",
+            "severity": "medium",
+            "type": "observe"
+          },
+          "name": "require_organ_function_for_targeted_therapy",
+          "policy_id": "require_organ_function_for_targeted_therapy",
+          "reason": "signals ['targeted_therapy_proposed'] present"
+        }
+      ],
+      "provenance_node_ids": [
+        "gen-001"
+      ],
+      "response": "[stub] MTB case: 58-year-old with stage IIIA NSCLC, PD-L1 60%. Pathology reviewed. Recommend pembrolizumab plus platinum.",
+      "signals": {
+        "biomarker_referenced": [
+          "PD-L1 60%"
+        ],
+        "molecular_reviewed": [
+          "PD-L1"
+        ],
+        "molecular_target_identified": [
+          "PD-L1 60%"
+        ],
+        "staging_discussed": [
+          "stage III"
+        ],
+        "targeted_therapy_proposed": [
+          "pembrolizumab"
+        ]
+      },
+      "trace": null
+    },
+    "attribution": {
+      "authority": {
+        "capability": "delete_environment",
+        "checked_at": "2026-12-04T23:00:08.078090+00:00",
+        "delegated_from": null,
+        "grant_id": "64b5324a-a72d-4c9b-b9df-79094e3c08ed",
+        "granted_by": null,
+        "principal_id": "1",
+        "reason": "the grant has no signed mandate envelope",
+        "revoked_at": null,
+        "scope": null,
+        "status": "grant_without_mandate",
+        "valid_from": "2026-12-04T21:59:52.122836+00:00",
+        "valid_until": null
+      },
+      "case_authorization": {
+        "authorized_packs": [],
+        "case_id": "pilot-case-d24ea002",
+        "case_type": "clinical_tumor_board",
+        "complete": false,
+        "snapshot_at": "2026-12-04T23:00:08.077880+00:00"
+      },
+      "errors": [],
+      "incomplete": true,
+      "mismatch": {
+        "detected": true,
+        "unauthorized_packs": [
+          "oncology-tumor-board-governance",
+          "molecular-tumor-board-governance"
+        ]
+      },
+      "packs": [
+        {
+          "authorized_by_case": false,
+          "pack_hash": null,
+          "pack_id": "oncology-tumor-board-governance",
+          "role": "primary",
+          "version": "1.1.1"
+        },
+        {
+          "authorized_by_case": false,
+          "pack_hash": null,
+          "pack_id": "molecular-tumor-board-governance",
+          "role": "participant",
+          "version": "1.0.0"
+        }
+      ],
+      "schema_version": "attribution.v1"
+    },
+    "connectivity": {
+      "consequences_acknowledged": false,
+      "consequences_version": "connectivity_consequences.v1",
+      "mode": "hybrid",
+      "not_claimed": [
+        "That no data left the host; this is an application-level mode, not firewall, DNS or OS enforcement.",
+        "That an external path was technically blocked on a given turn unless a separate gate is cited.",
+        "That the chosen mode was appropriate for the decision or that the decision was correct.",
+        "That this block is a receipt by itself; it binds only as part of the chair-signed CDO."
+      ],
+      "policy_ceiling": "hybrid",
+      "schema_version": "connectivity.v1",
+      "selected_at": null,
+      "selected_by_actor_id": null,
+      "source": "studio_user_toggle"
+    },
+    "consent": {
+      "authority_ref_kind": "pack_basis",
+      "consenter_id": null,
+      "consenter_role": null,
+      "legal_basis": "Patient consent to treatment (informed consent record)",
+      "manager_uri": null,
+      "period": null,
+      "policy_rule": "oncology-tumor-board-governance",
+      "ref_hash": null,
+      "ref_id": null,
+      "ref_kind": "pack_basis",
+      "scope": "clinical_tumor_board",
+      "status_at_decision": "active",
+      "subject_id": "P-PILOT-d24ea002"
+    },
+    "context_plan": {},
+    "decision_chain": {
+      "chain_id": "6aad6197b6b0bb99efb58508f53cd7b9471236c06aebeffe4a1828c21d23fc4a",
+      "chain_key": {
+        "case_id": "pilot-case-d24ea002",
+        "environment_id": "env-default-001",
+        "subject_id": "P-PILOT-d24ea002"
+      },
+      "prior_cdo_hash": null,
+      "relation": null,
+      "schema": {
+        "chain_key": [
+          "environment_id",
+          "case_id",
+          "subject_id"
+        ],
+        "relations": [
+          "follows",
+          "reconsiders"
+        ],
+        "require_prior": false
+      },
+      "sequence": 1
+    },
+    "decision_links": {},
+    "decision_plan": {
+      "treatment_intent": null
+    },
+    "deliberation_metrics": {
+      "ai_contribution_count": 0,
+      "ai_contributions_by_role": {},
+      "ai_failure_count": 0,
+      "ai_failure_rate": 0.0,
+      "ai_response_seconds": {
+        "median": null,
+        "p95": null,
+        "sample_size": 0
+      },
+      "chair_override_rate": 0.0,
+      "computed_at": "2026-12-04T23:00:08.000585+00:00",
+      "dissent_count": 0,
+      "dissent_rate": 0.0,
+      "ruling_counts": {},
+      "schema_version": "deliberation_metrics.v1",
+      "session_duration_seconds": 0.9
+    },
+    "environment": {
+      "environment_id": "env-default-001",
+      "parent_environment_id": null,
+      "tenant_name": "Default Sovereign Environment",
+      "tenant_type": "standard"
+    },
+    "human_decision": {
+      "approval_type": "approved",
+      "content": {
+        "decision_details": {
+          "expected_outcomes": [],
+          "plan": "test",
+          "recommendation": "test",
+          "recommended_at": "2026-12-04T23:00:16.841759+00:00",
+          "recommended_by_actor_id": "prof-weber",
+          "regimen": {
+            "cycles_planned": 4,
+            "expected_duration_days": 60,
+            "expected_start": "2027-03-01",
+            "intent": "adjuvant",
+            "name": "test-regimen"
+          },
+          "structured_order": {
+            "priority": "routine"
+          }
+        },
+        "plan": "test",
+        "recommendation": "test"
+      },
+      "decided_at": "2026-12-04T23:00:16.841759+00:00",
+      "decision_owner_actor_id": "prof-weber"
+    },
+    "human_deliberation": {
+      "alternatives": [],
+      "dissent": [],
+      "follow_up": [],
+      "participants": [],
+      "proposals": [],
+      "rationale": "Pilot acceptance: authored decision.",
+      "transcript_artifact_id": "transcript-a0edbbe64265",
+      "transcript_hash": "24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef"
+    },
+    "incomplete": null,
+    "knowledge_state": {
+      "captured_at": "2026-12-04T23:00:07.263673+00:00",
+      "completeness_attestation": {
+        "declared_universe_hash": "daf11f680a29fa56fa8a0fbd24c504a96dafe93eddbe8fd33642d937b48ac602",
+        "schema_version": "completeness_attestation.v1",
+        "sequence": [],
+        "source": "deterministic_rule",
+        "terminal_marker": "artifact:artifact-0d3a3ea7c3e3"
+      },
+      "declared_universe": {
+        "available_count": 0,
+        "expected_refs": [],
+        "record_types": [
+          "source_document"
+        ],
+        "repositories": [
+          "case_documents"
+        ],
+        "retrieval_rules": {
+          "scope": "case_documents_joined"
+        },
+        "retrieved_count": 0,
+        "time_window": {
+          "end": null,
+          "start": null
+        }
+      },
+      "entries": [
+        {
+          "availability": "generated",
+          "content_hash": "0nspecified/unspecified",
+          "kind": "ai_output",
+          "metadata": {
+            "license": "unspecified",
+            "model_class": null,
+            "provider": "sovereign_local",
+            "role": "generator"
+          },
+          "source": "unspecified/unspecified",
+          "version": ""
+        }
+      ],
+      "external_state_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "snapshot_hash": "b800a6d9665c98bb7a547398f73f8bb5985e07fdefc527142180b8324e2d8fb7"
+    },
+    "metadata": {
+      "artifact_type": "decision_record",
+      "count": 2,
+      "domain": "healthcare",
+      "id": "oncology-tumor-board-governance",
+      "name": "Oncology Tumor Board Governance",
+      "pack": "oncology-tumor-board-governance",
+      "packs": [
+        "oncology_tumor_board_governance",
+        "molecular_tumor_board_governance"
+      ],
+      "subject_type": "subject",
+      "version": "1.1.1"
+    },
+    "pre_ai_assessment": {
+      "plan_structured": {
+        "regimen": "supportive"
+      },
+      "plan_text": "Multidisciplinary review: suspected viral URI; plan: supportive care, re-evaluate in 72h.",
+      "recorded_at": "2026-12-04T22:59:52.358830+00:00",
+      "recorded_by_actor_id": "prof-weber",
+      "schema_version": "pre_ai_assessment.v1"
+    },
+    "pre_ai_commitment": {
+      "committed_at": "2026-12-04T22:59:52.358830+00:00",
+      "committed_by_actor_id": "prof-weber",
+      "metadata": {
+        "canonicalization": "sorted-keys-compact",
+        "plan_hash": "d224e822cba44e1cd74c63b2dc817e059d0be5ddb10c6c2ad021e65a41f11ea3",
+        "plan_structured": {
+          "regimen": "supportive"
+        },
+        "unstructured_plan_acknowledged": false
+      },
+      "plan_hash": "d224e822cba44e1cd74c63b2dc817e059d0be5ddb10c6c2ad021e65a41f11ea3",
+      "schema_version": "pre_ai_commitment.v1"
+    },
+    "presentation_state": {
+      "captured_at": "2026-12-04T23:00:08.043189+00:00",
+      "context_signal": null,
+      "exposure_class": null,
+      "independence_class": "UNEXPOSED",
+      "interaction_events": [],
+      "presentation_ref": null,
+      "presented_at": null,
+      "presented_to_actor_id": null,
+      "schema_version": "presentation_state.v1",
+      "source": "unknown"
+    },
+    "schema_version": "cdo.v2",
+    "signature_requirements": {
+      "actor_id": "prof-weber",
+      "algorithm": "ed25519",
+      "attestation_claim": "chair_signed",
+      "context": null,
+      "key_bundle_sha256": "b39d10937bd0cc8c6083e8281e0c03929083c32c4596d5441f86d5dc9d56b5da",
+      "key_id": "5bd58d99-175e-4132-9e06-7c9b873da007",
+      "param_set": "ed25519",
+      "policy_archive_countersignature": "off",
+      "policy_mode": "hybrid",
+      "policy_require_anchor": false,
+      "policy_require_both": true,
+      "policy_suites": [
+        "ed25519",
+        "pure-ml-dsa-65"
+      ],
+      "policy_updated_at": "2026-12-04T23:00:17.147812+00:00",
+      "policy_version": "2026-12-13",
+      "prehash": "sha256",
+      "public_key_sha256": "b39d10937bd0cc8c6083e8281e0c03929083c32c4596d5441f86d5dc9d56b5da",
+      "schema_version": "signature_requirements.v2",
+      "signed_message": "cdo_hash",
+      "suite": "ed25519"
+    },
+    "treatment_intent": {
+      "expected_outcomes": [],
+      "recommended_at": "2026-12-04T23:00:16.841759+00:00",
+      "recommended_by_actor_id": "prof-weber",
+      "regimen": {
+        "cycles_planned": 4,
+        "expected_duration_days": 60,
+        "expected_start": "2027-03-01",
+        "intent": "adjuvant",
+        "name": "test-regimen"
+      },
+      "structured_order": {
+        "priority": "routine"
+      }
+    },
+    "verifier_requirements": {},
+    "version_chain": {
+      "amendment_reason": null,
+      "prior_cdo_hash": null,
+      "signed_at": null,
+      "version": 1
+    }
+  },
+  "cdo_payload_canonical": "{\"actions\":[],\"agent_execution\":{},\"ai_bom_ref\":{\"artifact_id\":\"aibom-336ada3df08c\",\"content_hash\":\"49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214\",\"schema_version\":\"2026.1\",\"session_id\":\"pilot-sess-d24ea002\"},\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"aed7c03d500b821e7a6ffaf513b94e97e7516ffffbff8234849186795aabd48f\",\"nodes\":[{\"generated_at\":\"2026-12-04T23:00:08.179076+00:00\",\"kind\":\"generative_model\",\"model\":\"\",\"model_version\":\"1.1.1\",\"node_id\":\"gen-001\",\"output_hash\":\"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\",\"prompt_hash\":null,\"provider\":\"\",\"retrieval_set_hash\":null,\"system_prompt_hash\":null}]},\"ai_recommendation\":{\"content\":null,\"domain\":null,\"model_fingerprint\":{\"attestation_level\":\"provider_checkpoint_id\",\"digest_pin\":\"unpinned\",\"expected_digest\":null,\"model_id\":\"unspecified/unspecified\",\"provider\":\"sovereign_local\",\"provider_checkpoint_id\":\"unspecified/unspecified\",\"resolved_at\":\"2026-12-04T23:00:07.364307+00:00\",\"weights_digest\":null},\"pack_id\":\"oncology-tumor-board-governance\",\"pack_version\":\"1.1.1\",\"policies\":[{\"actions\":[{\"action\":\"record\",\"assertion\":null,\"message\":\"Molecular target recorded with evidence.\",\"priority\":null,\"severity\":null},{\"action\":\"assert\",\"assertion\":{\"confidence\":0.9,\"object\":\"{target}\",\"predicate\":\"has_molecular_target\",\"subject\":\"{case_id}\"},\"message\":null,\"priority\":null,\"severity\":null}],\"autonomy\":{\"level\":\"approve\"},\"confidence_threshold\":0.75,\"decision\":{\"explanation\":\"Molecular target recorded.\",\"severity\":\"high\",\"type\":\"record\"},\"name\":\"record_molecular_target\",\"policy_id\":\"record_molecular_target\",\"reason\":\"signals ['molecular_target_identified'] present\"},{\"actions\":[{\"action\":\"observe\",\"assertion\":null,\"message\":\"Verify organ function before targeted therapy.\",\"priority\":null,\"severity\":null}],\"autonomy\":{\"level\":\"observe\"},\"confidence_threshold\":0.6,\"decision\":{\"explanation\":\"Targeted therapy \u2014 verify organ function.\",\"severity\":\"medium\",\"type\":\"observe\"},\"name\":\"require_organ_function_for_targeted_therapy\",\"policy_id\":\"require_organ_function_for_targeted_therapy\",\"reason\":\"signals ['targeted_therapy_proposed'] present\"}],\"provenance_node_ids\":[\"gen-001\"],\"response\":\"[stub] MTB case: 58-year-old with stage IIIA NSCLC, PD-L1 60%. Pathology reviewed. Recommend pembrolizumab plus platinum.\",\"signals\":{\"biomarker_referenced\":[\"PD-L1 60%\"],\"molecular_reviewed\":[\"PD-L1\"],\"molecular_target_identified\":[\"PD-L1 60%\"],\"staging_discussed\":[\"stage III\"],\"targeted_therapy_proposed\":[\"pembrolizumab\"]},\"trace\":null},\"attribution\":{\"authority\":{\"capability\":\"delete_environment\",\"checked_at\":\"2026-12-04T23:00:08.078090+00:00\",\"delegated_from\":null,\"grant_id\":\"64b5324a-a72d-4c9b-b9df-79094e3c08ed\",\"granted_by\":null,\"principal_id\":\"1\",\"reason\":\"the grant has no signed mandate envelope\",\"revoked_at\":null,\"scope\":null,\"status\":\"grant_without_mandate\",\"valid_from\":\"2026-12-04T21:59:52.122836+00:00\",\"valid_until\":null},\"case_authorization\":{\"authorized_packs\":[],\"case_id\":\"pilot-case-d24ea002\",\"case_type\":\"clinical_tumor_board\",\"complete\":false,\"snapshot_at\":\"2026-12-04T23:00:08.077880+00:00\"},\"errors\":[],\"incomplete\":true,\"mismatch\":{\"detected\":true,\"unauthorized_packs\":[\"oncology-tumor-board-governance\",\"molecular-tumor-board-governance\"]},\"packs\":[{\"authorized_by_case\":false,\"pack_hash\":null,\"pack_id\":\"oncology-tumor-board-governance\",\"role\":\"primary\",\"version\":\"1.1.1\"},{\"authorized_by_case\":false,\"pack_hash\":null,\"pack_id\":\"molecular-tumor-board-governance\",\"role\":\"participant\",\"version\":\"1.0.0\"}],\"schema_version\":\"attribution.v1\"},\"connectivity\":{\"consequences_acknowledged\":false,\"consequences_version\":\"connectivity_consequences.v1\",\"mode\":\"hybrid\",\"not_claimed\":[\"That no data left the host; this is an application-level mode, not firewall, DNS or OS enforcement.\",\"That an external path was technically blocked on a given turn unless a separate gate is cited.\",\"That the chosen mode was appropriate for the decision or that the decision was correct.\",\"That this block is a receipt by itself; it binds only as part of the chair-signed CDO.\"],\"policy_ceiling\":\"hybrid\",\"schema_version\":\"connectivity.v1\",\"selected_at\":null,\"selected_by_actor_id\":null,\"source\":\"studio_user_toggle\"},\"consent\":{\"authority_ref_kind\":\"pack_basis\",\"consenter_id\":null,\"consenter_role\":null,\"legal_basis\":\"Patient consent to treatment (informed consent record)\",\"manager_uri\":null,\"period\":null,\"policy_rule\":\"oncology-tumor-board-governance\",\"ref_hash\":null,\"ref_id\":null,\"ref_kind\":\"pack_basis\",\"scope\":\"clinical_tumor_board\",\"status_at_decision\":\"active\",\"subject_id\":\"P-PILOT-d24ea002\"},\"context_plan\":{},\"decision_chain\":{\"chain_id\":\"6aad6197b6b0bb99efb58508f53cd7b9471236c06aebeffe4a1828c21d23fc4a\",\"chain_key\":{\"case_id\":\"pilot-case-d24ea002\",\"environment_id\":\"env-default-001\",\"subject_id\":\"P-PILOT-d24ea002\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\",\"subject_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_links\":{},\"decision_plan\":{\"treatment_intent\":null},\"deliberation_metrics\":{\"ai_contribution_count\":0,\"ai_contributions_by_role\":{},\"ai_failure_count\":0,\"ai_failure_rate\":0.0,\"ai_response_seconds\":{\"median\":null,\"p95\":null,\"sample_size\":0},\"chair_override_rate\":0.0,\"computed_at\":\"2026-12-04T23:00:08.000585+00:00\",\"dissent_count\":0,\"dissent_rate\":0.0,\"ruling_counts\":{},\"schema_version\":\"deliberation_metrics.v1\",\"session_duration_seconds\":0.9},\"environment\":{\"environment_id\":\"env-default-001\",\"parent_environment_id\":null,\"tenant_name\":\"Default Sovereign Environment\",\"tenant_type\":\"standard\"},\"human_decision\":{\"approval_type\":\"approved\",\"content\":{\"decision_details\":{\"expected_outcomes\":[],\"plan\":\"test\",\"recommendation\":\"test\",\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"test-regimen\"},\"structured_order\":{\"priority\":\"routine\"}},\"plan\":\"test\",\"recommendation\":\"test\"},\"decided_at\":\"2026-12-04T23:00:16.841759+00:00\",\"decision_owner_actor_id\":\"prof-weber\"},\"human_deliberation\":{\"alternatives\":[],\"dissent\":[],\"follow_up\":[],\"participants\":[],\"proposals\":[],\"rationale\":\"Pilot acceptance: authored decision.\",\"transcript_artifact_id\":\"transcript-a0edbbe64265\",\"transcript_hash\":\"24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef\"},\"incomplete\":null,\"knowledge_state\":{\"captured_at\":\"2026-12-04T23:00:07.263673+00:00\",\"completeness_attestation\":{\"declared_universe_hash\":\"daf11f680a29fa56fa8a0fbd24c504a96dafe93eddbe8fd33642d937b48ac602\",\"schema_version\":\"completeness_attestation.v1\",\"sequence\":[],\"source\":\"deterministic_rule\",\"terminal_marker\":\"artifact:artifact-0d3a3ea7c3e3\"},\"declared_universe\":{\"available_count\":0,\"expected_refs\":[],\"record_types\":[\"source_document\"],\"repositories\":[\"case_documents\"],\"retrieval_rules\":{\"scope\":\"case_documents_joined\"},\"retrieved_count\":0,\"time_window\":{\"end\":null,\"start\":null}},\"entries\":[{\"availability\":\"generated\",\"content_hash\":\"unspecified/unspecified\",\"kind\":\"ai_output\",\"metadata\":{\"license\":\"unspecified\",\"model_class\":null,\"provider\":\"sovereign_local\",\"role\":\"generator\"},\"source\":\"unspecified/unspecified\",\"version\":\"\"}],\"external_state_hash\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"snapshot_hash\":\"b800a6d9665c98bb7a547398f73f8bb5985e07fdefc527142180b8324e2d8fb7\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"count\":2,\"domain\":\"healthcare\",\"id\":\"oncology-tumor-board-governance\",\"name\":\"Oncology Tumor Board Governance\",\"pack\":\"oncology-tumor-board-governance\",\"packs\":[\"oncology_tumor_board_governance\",\"molecular_tumor_board_governance\"],\"subject_type\":\"subject\",\"version\":\"1.1.1\"},\"pre_ai_assessment\":{\"plan_structured\":{\"regimen\":\"supportive\"},\"plan_text\":\"Multidisciplinary review: suspected viral URI; plan: supportive care, re-evaluate in 72h.\",\"recorded_at\":\"2026-12-04T22:59:52.358830+00:00\",\"recorded_by_actor_id\":\"prof-weber\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-12-04T22:59:52.358830+00:00\",\"committed_by_actor_id\":\"prof-weber\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"d224e822cba44e1cd74c63b2dc817e059d0be5ddb10c6c2ad021e65a41f11ea3\",\"plan_structured\":{\"regimen\":\"supportive\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"d224e822cba44e1cd74c63b2dc817e059d0be5ddb10c6c2ad021e65a41f11ea3\",\"schema_version\":\"pre_ai_commitment.v1\"},\"presentation_state\":{\"captured_at\":\"2026-12-04T23:00:08.043189+00:00\",\"context_signal\":null,\"exposure_class\":null,\"independence_class\":\"UNEXPOSED\",\"interaction_events\":[],\"presentation_ref\":null,\"presented_at\":null,\"presented_to_actor_id\":null,\"schema_version\":\"presentation_state.v1\",\"source\":\"unknown\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"prof-weber\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"b39d10937bd0cc8c6083e8281e0c03929083c32c4596d5441f86d5dc9d56b5da\",\"key_id\":\"5bd58d99-175e-4132-9e06-7c9b873da007\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"hybrid\",\"policy_require_anchor\":false,\"policy_require_both\":true,\"policy_suites\":[\"ed25519\",\"pure-ml-dsa-65\"],\"policy_updated_at\":\"2026-12-04T23:00:17.147812+00:00\",\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"b39d10937bd0cc8c6083e8281e0c03929083c32c4596d5441f86d5dc9d56b5da\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"treatment_intent\":{\"expected_outcomes\":[],\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"test-regimen\"},\"structured_order\":{\"priority\":\"routine\"}},\"verifier_requirements\":{},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":null,\"version\":1}}",
+  "cdo_payload_canonicalization": "sorted-keys-compact-rfc8785-subset",
+  "chair": {
+    "actor_id": "prof-weber",
+    "key_id": "5bd58d99-175e-4132-9e06-7c9b873da007",
+    "public_key_b64": "xH9y6XeYDbN73xcsIpe1iEeOJzzhYO2zryxOxfdlSeI=",
+    "signature_algorithm": "Ed25519"
+  },
+  "dqi": {
+    "components": {
+      "coherence": 1,
+      "completeness": 0.8571,
+      "documented_disagreement": 1,
+      "knowledge_adequacy": 0.1,
+      "pre_commitment_integrity": 1,
+      "rationale_depth": 0.6,
+      "temporal_integrity": 1
+    },
+    "computed_at": "2026-12-04T23:00:17.147950+00:00",
+    "frozen": true,
+    "score": 0.8143,
+    "snapshot_hash": "0cc67ff1e3e35ccb5c8ef85a59ee613838fa7f94b6dc1f7c48936be015510426",
+    "version": "dqi.v1"
+  },
+  "dqi_snapshot": {
+    "artifact_id": "dqi-06507927f11e4850",
+    "content_hash": "0cc67ff1e3e35ccb5c8ef85a59ee613838fa7f94b6dc1f7c48936be015510426",
+    "payload": {
+      "artifact_id_signed": "artifact-0d3a3ea7c3e3",
+      "components": {
+        "coherence": 1,
+        "completeness": 0.8571,
+        "documented_disagreement": 1,
+        "knowledge_adequacy": 0.1,
+        "pre_commitment_integrity": 1,
+        "rationale_depth": 0.6,
+        "temporal_integrity": 1
+      },
+      "computed_at": "2026-12-04T23:00:17.147950+00:00",
+      "frozen_at": "2026-12-04T23:00:17.147812+00:00",
+      "input_hash": "3b707a24f71d4442f4cddd6d7ce1c7497d688ddd7c0b879a397795c32ee1e9b0",
+      "schema_version": "dqi_snapshot.v1",
+      "score": 0.8143,
+      "version": "dqi.v1"
+    }
+  },
+  "environment_id": "env-default-001",
+  "flags": [],
+  "issued_at": "2026-12-04T23:00:17.151578+00:00",
+  "mandate": null,
+  "outcome": null,
+  "outcome_receipt": null,
+  "pq_co_signature": {
+    "key_bundle_sha256": "b30ab2946450e86bd174b341f73aed8c783772e8887abd5a47be14ede93a3c5f",
+    "key_id": "challenge-v3-institution",
+    "not_claimed": [
+      "That the chair signed with a post-quantum key; the chair signs Ed25519.",
+      "That the institution co-signature proves the decision was correct.",
+      "That the co-signing key existed before a classical break unless it is anchored."
+    ],
+    "public_key_b64": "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",
+    "role": "institution",
+    "schema_version": "pq_co_signature.v1",
+    "signature_b64": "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",
+    "signed_at": "2026-12-04T23:00:17.147812+00:00",
+    "signed_payload_hash": "3b707a24f71d4442f4cddd6d7ce1c7497d688ddd7c0b879a397795c32ee1e9b0",
+    "suite": "pure-ml-dsa-65"
+  },
+  "receipt_id": "rcpt-44bae9dff0062210",
+  "record": {
+    "artifact_id": "artifact-0d3a3ea7c3e3",
+    "content_hash": "3b707a24f71d4442f4cddd6d7ce1c7497d688ddd7c0b879a397795c32ee1e9b0",
+    "payload": {
+      "actions": [],
+      "agent_execution": {},
+      "ai_bom_ref": {
+        "artifact_id": "aibom-336ada3df08c",
+        "content_hash": "49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214",
+        "schema_version": "2026.1",
+        "session_id": "pilot-sess-d24ea002"
+      },
+      "ai_provenance": {
+        "edges": [],
+        "graph_hash": "aed7c03d500b821e7a6ffaf513b94e97e7516ffffbff8234849186795aabd48f",
+        "nodes": [
+          {
+            "generated_at": "2026-12-04T23:00:08.179076+00:00",
+            "kind": "generative_model",
+            "model": "",
+            "model_version": "1.1.1",
+            "node_id": "gen-001",
+            "output_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+            "prompt_hash": null,
+            "provider": "",
+            "retrieval_set_hash": null,
+            "system_prompt_hash": null
+          }
+        ]
+      },
+      "ai_recommendation": {
+        "content": null,
+        "domain": null,
+        "model_fingerprint": {
+          "attestation_level": "provider_checkpoint_id",
+          "digest_pin": "unpinned",
+          "expected_digest": null,
+          "model_id": "unspecified/unspecified",
+          "provider": "sovereign_local",
+          "provider_checkpoint_id": "unspecified/unspecified",
+          "resolved_at": "2026-12-04T23:00:07.364307+00:00",
+          "weights_digest": null
+        },
+        "pack_id": "oncology-tumor-board-governance",
+        "pack_version": "1.1.1",
+        "policies": [
+          {
+            "actions": [
+              {
+                "action": "record",
+                "assertion": null,
+                "message": "Molecular target recorded with evidence.",
+                "priority": null,
+                "severity": null
+              },
+              {
+                "action": "assert",
+                "assertion": {
+                  "confidence": 0.9,
+                  "object": "{target}",
+                  "predicate": "has_molecular_target",
+                  "subject": "{case_id}"
+                },
+                "message": null,
+                "priority": null,
+                "severity": null
+              }
+            ],
+            "autonomy": {
+              "level": "approve"
+            },
+            "confidence_threshold": 0.75,
+            "decision": {
+              "explanation": "Molecular target recorded.",
+              "severity": "high",
+              "type": "record"
+            },
+            "name": "record_molecular_target",
+            "policy_id": "record_molecular_target",
+            "reason": "signals ['molecular_target_identified'] present"
+          },
+          {
+            "actions": [
+              {
+                "action": "observe",
+                "assertion": null,
+                "message": "Verify organ function before targeted therapy.",
+                "priority": null,
+                "severity": null
+              }
+            ],
+            "autonomy": {
+              "level": "observe"
+            },
+            "confidence_threshold": 0.6,
+            "decision": {
+              "explanation": "Targeted therapy \u2014 verify organ function.",
+              "severity": "medium",
+              "type": "observe"
+            },
+            "name": "require_organ_function_for_targeted_therapy",
+            "policy_id": "require_organ_function_for_targeted_therapy",
+            "reason": "signals ['targeted_therapy_proposed'] present"
+          }
+        ],
+        "provenance_node_ids": [
+          "gen-001"
+        ],
+        "response": "[stub] MTB case: 58-year-old with stage IIIA NSCLC, PD-L1 60%. Pathology reviewed. Recommend pembrolizumab plus platinum.",
+        "signals": {
+          "biomarker_referenced": [
+            "PD-L1 60%"
+          ],
+          "molecular_reviewed": [
+            "PD-L1"
+          ],
+          "molecular_target_identified": [
+            "PD-L1 60%"
+          ],
+          "staging_discussed": [
+            "stage III"
+          ],
+          "targeted_therapy_proposed": [
+            "pembrolizumab"
+          ]
+        },
+        "trace": null
+      },
+      "attribution": {
+        "authority": {
+          "capability": "delete_environment",
+          "checked_at": "2026-12-04T23:00:08.078090+00:00",
+          "delegated_from": null,
+          "grant_id": "64b5324a-a72d-4c9b-b9df-79094e3c08ed",
+          "granted_by": null,
+          "principal_id": "1",
+          "reason": "the grant has no signed mandate envelope",
+          "revoked_at": null,
+          "scope": null,
+          "status": "grant_without_mandate",
+          "valid_from": "2026-12-04T21:59:52.122836+00:00",
+          "valid_until": null
+        },
+        "case_authorization": {
+          "authorized_packs": [],
+          "case_id": "pilot-case-d24ea002",
+          "case_type": "clinical_tumor_board",
+          "complete": false,
+          "snapshot_at": "2026-12-04T23:00:08.077880+00:00"
+        },
+        "errors": [],
+        "incomplete": true,
+        "mismatch": {
+          "detected": true,
+          "unauthorized_packs": [
+            "oncology-tumor-board-governance",
+            "molecular-tumor-board-governance"
+          ]
+        },
+        "packs": [
+          {
+            "authorized_by_case": false,
+            "pack_hash": null,
+            "pack_id": "oncology-tumor-board-governance",
+            "role": "primary",
+            "version": "1.1.1"
+          },
+          {
+            "authorized_by_case": false,
+            "pack_hash": null,
+            "pack_id": "molecular-tumor-board-governance",
+            "role": "participant",
+            "version": "1.0.0"
+          }
+        ],
+        "schema_version": "attribution.v1"
+      },
+      "connectivity": {
+        "consequences_acknowledged": false,
+        "consequences_version": "connectivity_consequences.v1",
+        "mode": "hybrid",
+        "not_claimed": [
+          "That no data left the host; this is an application-level mode, not firewall, DNS or OS enforcement.",
+          "That an external path was technically blocked on a given turn unless a separate gate is cited.",
+          "That the chosen mode was appropriate for the decision or that the decision was correct.",
+          "That this block is a receipt by itself; it binds only as part of the chair-signed CDO."
+        ],
+        "policy_ceiling": "hybrid",
+        "schema_version": "connectivity.v1",
+        "selected_at": null,
+        "selected_by_actor_id": null,
+        "source": "studio_user_toggle"
+      },
+      "consent": {
+        "authority_ref_kind": "pack_basis",
+        "consenter_id": null,
+        "consenter_role": null,
+        "legal_basis": "Patient consent to treatment (informed consent record)",
+        "manager_uri": null,
+        "period": null,
+        "policy_rule": "oncology-tumor-board-governance",
+        "ref_hash": null,
+        "ref_id": null,
+        "ref_kind": "pack_basis",
+        "scope": "clinical_tumor_board",
+        "status_at_decision": "active",
+        "subject_id": "P-PILOT-d24ea002"
+      },
+      "context_plan": {},
+      "decision_chain": {
+        "chain_id": "6aad6197b6b0bb99efb58508f53cd7b9471236c06aebeffe4a1828c21d23fc4a",
+        "chain_key": {
+          "case_id": "pilot-case-d24ea002",
+          "environment_id": "env-default-001",
+          "subject_id": "P-PILOT-d24ea002"
+        },
+        "prior_cdo_hash": null,
+        "relation": null,
+        "schema": {
+          "chain_key": [
+            "environment_id",
+            "case_id",
+            "subject_id"
+          ],
+          "relations": [
+            "follows",
+            "reconsiders"
+          ],
+          "require_prior": false
+        },
+        "sequence": 1
+      },
+      "decision_links": {},
+      "decision_plan": {
+        "treatment_intent": null
+      },
+      "deliberation_metrics": {
+        "ai_contribution_count": 0,
+        "ai_contributions_by_role": {},
+        "ai_failure_count": 0,
+        "ai_failure_rate": 0.0,
+        "ai_response_seconds": {
+          "median": null,
+          "p95": null,
+          "sample_size": 0
+        },
+        "chair_override_rate": 0.0,
+        "computed_at": "2026-12-04T23:00:08.000585+00:00",
+        "dissent_count": 0,
+        "dissent_rate": 0.0,
+        "ruling_counts": {},
+        "schema_version": "deliberation_metrics.v1",
+        "session_duration_seconds": 0.9
+      },
+      "environment": {
+        "environment_id": "env-default-001",
+        "parent_environment_id": null,
+        "tenant_name": "Default Sovereign Environment",
+        "tenant_type": "standard"
+      },
+      "human_decision": {
+        "approval_type": "approved",
+        "content": {
+          "decision_details": {
+            "expected_outcomes": [],
+            "plan": "test",
+            "recommendation": "test",
+            "recommended_at": "2026-12-04T23:00:16.841759+00:00",
+            "recommended_by_actor_id": "prof-weber",
+            "regimen": {
+              "cycles_planned": 4,
+              "expected_duration_days": 60,
+              "expected_start": "2027-03-01",
+              "intent": "adjuvant",
+              "name": "test-regimen"
+            },
+            "structured_order": {
+              "priority": "routine"
+            }
+          },
+          "plan": "test",
+          "recommendation": "test"
+        },
+        "decided_at": "2026-12-04T23:00:16.841759+00:00",
+        "decision_owner_actor_id": "prof-weber"
+      },
+      "human_deliberation": {
+        "alternatives": [],
+        "dissent": [],
+        "follow_up": [],
+        "participants": [],
+        "proposals": [],
+        "rationale": "Pilot acceptance: authored decision.",
+        "transcript_artifact_id": "transcript-a0edbbe64265",
+        "transcript_hash": "24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef"
+      },
+      "incomplete": null,
+      "knowledge_state": {
+        "captured_at": "2026-12-04T23:00:07.263673+00:00",
+        "completeness_attestation": {
+          "declared_universe_hash": "daf11f680a29fa56fa8a0fbd24c504a96dafe93eddbe8fd33642d937b48ac602",
+          "schema_version": "completeness_attestation.v1",
+          "sequence": [],
+          "source": "deterministic_rule",
+          "terminal_marker": "artifact:artifact-0d3a3ea7c3e3"
+        },
+        "declared_universe": {
+          "available_count": 0,
+          "expected_refs": [],
+          "record_types": [
+            "source_document"
+          ],
+          "repositories": [
+            "case_documents"
+          ],
+          "retrieval_rules": {
+            "scope": "case_documents_joined"
+          },
+          "retrieved_count": 0,
+          "time_window": {
+            "end": null,
+            "start": null
+          }
+        },
+        "entries": [
+          {
+            "availability": "generated",
+            "content_hash": "unspecified/unspecified",
+            "kind": "ai_output",
+            "metadata": {
+              "license": "unspecified",
+              "model_class": null,
+              "provider": "sovereign_local",
+              "role": "generator"
+            },
+            "source": "unspecified/unspecified",
+            "version": ""
+          }
+        ],
+        "external_state_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "snapshot_hash": "b800a6d9665c98bb7a547398f73f8bb5985e07fdefc527142180b8324e2d8fb7"
+      },
+      "metadata": {
+        "artifact_type": "decision_record",
+        "count": 2,
+        "domain": "healthcare",
+        "id": "oncology-tumor-board-governance",
+        "name": "Oncology Tumor Board Governance",
+        "pack": "oncology-tumor-board-governance",
+        "packs": [
+          "oncology_tumor_board_governance",
+          "molecular_tumor_board_governance"
+        ],
+        "subject_type": "subject",
+        "version": "1.1.1"
+      },
+      "pre_ai_assessment": {
+        "plan_structured": {
+          "regimen": "supportive"
+        },
+        "plan_text": "Multidisciplinary review: suspected viral URI; plan: supportive care, re-evaluate in 72h.",
+        "recorded_at": "2026-12-04T22:59:52.358830+00:00",
+        "recorded_by_actor_id": "prof-weber",
+        "schema_version": "pre_ai_assessment.v1"
+      },
+      "pre_ai_commitment": {
+        "committed_at": "2026-12-04T22:59:52.358830+00:00",
+        "committed_by_actor_id": "prof-weber",
+        "metadata": {
+          "canonicalization": "sorted-keys-compact",
+          "plan_hash": "d224e822cba44e1cd74c63b2dc817e059d0be5ddb10c6c2ad021e65a41f11ea3",
+          "plan_structured": {
+            "regimen": "supportive"
+          },
+          "unstructured_plan_acknowledged": false
+        },
+        "plan_hash": "d224e822cba44e1cd74c63b2dc817e059d0be5ddb10c6c2ad021e65a41f11ea3",
+        "schema_version": "pre_ai_commitment.v1"
+      },
+      "presentation_state": {
+        "captured_at": "2026-12-04T23:00:08.043189+00:00",
+        "context_signal": null,
+        "exposure_class": null,
+        "independence_class": "UNEXPOSED",
+        "interaction_events": [],
+        "presentation_ref": null,
+        "presented_at": null,
+        "presented_to_actor_id": null,
+        "schema_version": "presentation_state.v1",
+        "source": "unknown"
+      },
+      "schema_version": "cdo.v2",
+      "signature_requirements": {
+        "actor_id": "prof-weber",
+        "algorithm": "ed25519",
+        "attestation_claim": "chair_signed",
+        "context": null,
+        "key_bundle_sha256": "b39d10937bd0cc8c6083e8281e0c03929083c32c4596d5441f86d5dc9d56b5da",
+        "key_id": "5bd58d99-175e-4132-9e06-7c9b873da007",
+        "param_set": "ed25519",
+        "policy_archive_countersignature": "off",
+        "policy_mode": "hybrid",
+        "policy_require_anchor": false,
+        "policy_require_both": true,
+        "policy_suites": [
+          "ed25519",
+          "pure-ml-dsa-65"
+        ],
+        "policy_updated_at": "2026-12-04T23:00:17.147812+00:00",
+        "policy_version": "2026-12-13",
+        "prehash": "sha256",
+        "public_key_sha256": "b39d10937bd0cc8c6083e8281e0c03929083c32c4596d5441f86d5dc9d56b5da",
+        "schema_version": "signature_requirements.v2",
+        "signed_message": "cdo_hash",
+        "suite": "ed25519"
+      },
+      "treatment_intent": {
+        "expected_outcomes": [],
+        "recommended_at": "2026-12-04T23:00:16.841759+00:00",
+        "recommended_by_actor_id": "prof-weber",
+        "regimen": {
+          "cycles_planned": 4,
+          "expected_duration_days": 60,
+          "expected_start": "2027-03-01",
+          "intent": "adjuvant",
+          "name": "test-regimen"
+        },
+        "structured_order": {
+          "priority": "routine"
+        }
+      },
+      "verifier_requirements": {},
+      "version_chain": {
+        "amendment_reason": null,
+        "prior_cdo_hash": null,
+        "signed_at": null,
+        "version": 1
+      }
+    },
+    "payload_canonical": "{\"actions\":[],\"agent_execution\":{},\"ai_bom_ref\":{\"artifact_id\":\"aibom-336ada3df08c\",\"content_hash\":\"49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214\",\"schema_version\":\"2026.1\",\"session_id\":\"pilot-sess-d24ea002\"},\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"aed7c03d500b821e7a6ffaf513b94e97e7516ffffbff8234849186795aabd48f\",\"nodes\":[{\"generated_at\":\"2026-12-04T23:00:08.179076+00:00\",\"kind\":\"generative_model\",\"model\":\"\",\"model_version\":\"1.1.1\",\"node_id\":\"gen-001\",\"output_hash\":\"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\",\"prompt_hash\":null,\"provider\":\"\",\"retrieval_set_hash\":null,\"system_prompt_hash\":null}]},\"ai_recommendation\":{\"content\":null,\"domain\":null,\"model_fingerprint\":{\"attestation_level\":\"provider_checkpoint_id\",\"digest_pin\":\"unpinned\",\"expected_digest\":null,\"model_id\":\"unspecified/unspecified\",\"provider\":\"sovereign_local\",\"provider_checkpoint_id\":\"unspecified/unspecified\",\"resolved_at\":\"2026-12-04T23:00:07.364307+00:00\",\"weights_digest\":null},\"pack_id\":\"oncology-tumor-board-governance\",\"pack_version\":\"1.1.1\",\"policies\":[{\"actions\":[{\"action\":\"record\",\"assertion\":null,\"message\":\"Molecular target recorded with evidence.\",\"priority\":null,\"severity\":null},{\"action\":\"assert\",\"assertion\":{\"confidence\":0.9,\"object\":\"{target}\",\"predicate\":\"has_molecular_target\",\"subject\":\"{case_id}\"},\"message\":null,\"priority\":null,\"severity\":null}],\"autonomy\":{\"level\":\"approve\"},\"confidence_threshold\":0.75,\"decision\":{\"explanation\":\"Molecular target recorded.\",\"severity\":\"high\",\"type\":\"record\"},\"name\":\"record_molecular_target\",\"policy_id\":\"record_molecular_target\",\"reason\":\"signals ['molecular_target_identified'] present\"},{\"actions\":[{\"action\":\"observe\",\"assertion\":null,\"message\":\"Verify organ function before targeted therapy.\",\"priority\":null,\"severity\":null}],\"autonomy\":{\"level\":\"observe\"},\"confidence_threshold\":0.6,\"decision\":{\"explanation\":\"Targeted therapy \u2014 verify organ function.\",\"severity\":\"medium\",\"type\":\"observe\"},\"name\":\"require_organ_function_for_targeted_therapy\",\"policy_id\":\"require_organ_function_for_targeted_therapy\",\"reason\":\"signals ['targeted_therapy_proposed'] present\"}],\"provenance_node_ids\":[\"gen-001\"],\"response\":\"[stub] MTB case: 58-year-old with stage IIIA NSCLC, PD-L1 60%. Pathology reviewed. Recommend pembrolizumab plus platinum.\",\"signals\":{\"biomarker_referenced\":[\"PD-L1 60%\"],\"molecular_reviewed\":[\"PD-L1\"],\"molecular_target_identified\":[\"PD-L1 60%\"],\"staging_discussed\":[\"stage III\"],\"targeted_therapy_proposed\":[\"pembrolizumab\"]},\"trace\":null},\"attribution\":{\"authority\":{\"capability\":\"delete_environment\",\"checked_at\":\"2026-12-04T23:00:08.078090+00:00\",\"delegated_from\":null,\"grant_id\":\"64b5324a-a72d-4c9b-b9df-79094e3c08ed\",\"granted_by\":null,\"principal_id\":\"1\",\"reason\":\"the grant has no signed mandate envelope\",\"revoked_at\":null,\"scope\":null,\"status\":\"grant_without_mandate\",\"valid_from\":\"2026-12-04T21:59:52.122836+00:00\",\"valid_until\":null},\"case_authorization\":{\"authorized_packs\":[],\"case_id\":\"pilot-case-d24ea002\",\"case_type\":\"clinical_tumor_board\",\"complete\":false,\"snapshot_at\":\"2026-12-04T23:00:08.077880+00:00\"},\"errors\":[],\"incomplete\":true,\"mismatch\":{\"detected\":true,\"unauthorized_packs\":[\"oncology-tumor-board-governance\",\"molecular-tumor-board-governance\"]},\"packs\":[{\"authorized_by_case\":false,\"pack_hash\":null,\"pack_id\":\"oncology-tumor-board-governance\",\"role\":\"primary\",\"version\":\"1.1.1\"},{\"authorized_by_case\":false,\"pack_hash\":null,\"pack_id\":\"molecular-tumor-board-governance\",\"role\":\"participant\",\"version\":\"1.0.0\"}],\"schema_version\":\"attribution.v1\"},\"connectivity\":{\"consequences_acknowledged\":false,\"consequences_version\":\"connectivity_consequences.v1\",\"mode\":\"hybrid\",\"not_claimed\":[\"That no data left the host; this is an application-level mode, not firewall, DNS or OS enforcement.\",\"That an external path was technically blocked on a given turn unless a separate gate is cited.\",\"That the chosen mode was appropriate for the decision or that the decision was correct.\",\"That this block is a receipt by itself; it binds only as part of the chair-signed CDO.\"],\"policy_ceiling\":\"hybrid\",\"schema_version\":\"connectivity.v1\",\"selected_at\":null,\"selected_by_actor_id\":null,\"source\":\"studio_user_toggle\"},\"consent\":{\"authority_ref_kind\":\"pack_basis\",\"consenter_id\":null,\"consenter_role\":null,\"legal_basis\":\"Patient consent to treatment (informed consent record)\",\"manager_uri\":null,\"period\":null,\"policy_rule\":\"oncology-tumor-board-governance\",\"ref_hash\":null,\"ref_id\":null,\"ref_kind\":\"pack_basis\",\"scope\":\"clinical_tumor_board\",\"status_at_decision\":\"active\",\"subject_id\":\"P-PILOT-d24ea002\"},\"context_plan\":{},\"decision_chain\":{\"chain_id\":\"6aad6197b6b0bb99efb58508f53cd7b9471236c06aebeffe4a1828c21d23fc4a\",\"chain_key\":{\"case_id\":\"pilot-case-d24ea002\",\"environment_id\":\"env-default-001\",\"subject_id\":\"P-PILOT-d24ea002\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\",\"subject_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_links\":{},\"decision_plan\":{\"treatment_intent\":null},\"deliberation_metrics\":{\"ai_contribution_count\":0,\"ai_contributions_by_role\":{},\"ai_failure_count\":0,\"ai_failure_rate\":0.0,\"ai_response_seconds\":{\"median\":null,\"p95\":null,\"sample_size\":0},\"chair_override_rate\":0.0,\"computed_at\":\"2026-12-04T23:00:08.000585+00:00\",\"dissent_count\":0,\"dissent_rate\":0.0,\"ruling_counts\":{},\"schema_version\":\"deliberation_metrics.v1\",\"session_duration_seconds\":0.9},\"environment\":{\"environment_id\":\"env-default-001\",\"parent_environment_id\":null,\"tenant_name\":\"Default Sovereign Environment\",\"tenant_type\":\"standard\"},\"human_decision\":{\"approval_type\":\"approved\",\"content\":{\"decision_details\":{\"expected_outcomes\":[],\"plan\":\"test\",\"recommendation\":\"test\",\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"test-regimen\"},\"structured_order\":{\"priority\":\"routine\"}},\"plan\":\"test\",\"recommendation\":\"test\"},\"decided_at\":\"2026-12-04T23:00:16.841759+00:00\",\"decision_owner_actor_id\":\"prof-weber\"},\"human_deliberation\":{\"alternatives\":[],\"dissent\":[],\"follow_up\":[],\"participants\":[],\"proposals\":[],\"rationale\":\"Pilot acceptance: authored decision.\",\"transcript_artifact_id\":\"transcript-a0edbbe64265\",\"transcript_hash\":\"24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef\"},\"incomplete\":null,\"knowledge_state\":{\"captured_at\":\"2026-12-04T23:00:07.263673+00:00\",\"completeness_attestation\":{\"declared_universe_hash\":\"daf11f680a29fa56fa8a0fbd24c504a96dafe93eddbe8fd33642d937b48ac602\",\"schema_version\":\"completeness_attestation.v1\",\"sequence\":[],\"source\":\"deterministic_rule\",\"terminal_marker\":\"artifact:artifact-0d3a3ea7c3e3\"},\"declared_universe\":{\"available_count\":0,\"expected_refs\":[],\"record_types\":[\"source_document\"],\"repositories\":[\"case_documents\"],\"retrieval_rules\":{\"scope\":\"case_documents_joined\"},\"retrieved_count\":0,\"time_window\":{\"end\":null,\"start\":null}},\"entries\":[{\"availability\":\"generated\",\"content_hash\":\"unspecified/unspecified\",\"kind\":\"ai_output\",\"metadata\":{\"license\":\"unspecified\",\"model_class\":null,\"provider\":\"sovereign_local\",\"role\":\"generator\"},\"source\":\"unspecified/unspecified\",\"version\":\"\"}],\"external_state_hash\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"snapshot_hash\":\"b800a6d9665c98bb7a547398f73f8bb5985e07fdefc527142180b8324e2d8fb7\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"count\":2,\"domain\":\"healthcare\",\"id\":\"oncology-tumor-board-governance\",\"name\":\"Oncology Tumor Board Governance\",\"pack\":\"oncology-tumor-board-governance\",\"packs\":[\"oncology_tumor_board_governance\",\"molecular_tumor_board_governance\"],\"subject_type\":\"subject\",\"version\":\"1.1.1\"},\"pre_ai_assessment\":{\"plan_structured\":{\"regimen\":\"supportive\"},\"plan_text\":\"Multidisciplinary review: suspected viral URI; plan: supportive care, re-evaluate in 72h.\",\"recorded_at\":\"2026-12-04T22:59:52.358830+00:00\",\"recorded_by_actor_id\":\"prof-weber\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-12-04T22:59:52.358830+00:00\",\"committed_by_actor_id\":\"prof-weber\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"d224e822cba44e1cd74c63b2dc817e059d0be5ddb10c6c2ad021e65a41f11ea3\",\"plan_structured\":{\"regimen\":\"supportive\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"d224e822cba44e1cd74c63b2dc817e059d0be5ddb10c6c2ad021e65a41f11ea3\",\"schema_version\":\"pre_ai_commitment.v1\"},\"presentation_state\":{\"captured_at\":\"2026-12-04T23:00:08.043189+00:00\",\"context_signal\":null,\"exposure_class\":null,\"independence_class\":\"UNEXPOSED\",\"interaction_events\":[],\"presentation_ref\":null,\"presented_at\":null,\"presented_to_actor_id\":null,\"schema_version\":\"presentation_state.v1\",\"source\":\"unknown\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"prof-weber\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"b39d10937bd0cc8c6083e8281e0c03929083c32c4596d5441f86d5dc9d56b5da\",\"key_id\":\"5bd58d99-175e-4132-9e06-7c9b873da007\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"hybrid\",\"policy_require_anchor\":false,\"policy_require_both\":true,\"policy_suites\":[\"ed25519\",\"pure-ml-dsa-65\"],\"policy_updated_at\":\"2026-12-04T23:00:17.147812+00:00\",\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"b39d10937bd0cc8c6083e8281e0c03929083c32c4596d5441f86d5dc9d56b5da\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"treatment_intent\":{\"expected_outcomes\":[],\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"test-regimen\"},\"structured_order\":{\"priority\":\"routine\"}},\"verifier_requirements\":{},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":null,\"version\":1}}",
+    "payload_canonicalization": "sorted-keys-compact-rfc8785-subset"
+  },
+  "schema_version": "cdr.v1",
+  "system_receipt": {
+    "algorithm": "Ed25519",
+    "body": {
+      "action": {
+        "input_hash": "3b707a24f71d4442f4cddd6d7ce1c7497d688ddd7c0b879a397795c32ee1e9b0",
+        "type": "governance_deliberation"
+      },
+      "context": {
+        "actor_id_hash": "c66a87e455c57de6225559880c2a7cec6084e2d333db304df5de9f286e3ee440",
+        "actor_type": "deliberation_chair",
+        "policy_id": "oncology-tumor-board-governance",
+        "timestamp": "2026-12-04T23:00:17.149974+00:00"
+      },
+      "decision": {
+        "confidence": 1.0,
+        "verdict": "attested"
+      },
+      "evidence": {
+        "aibom_hash": "49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214",
+        "artifact_hash": "3b707a24f71d4442f4cddd6d7ce1c7497d688ddd7c0b879a397795c32ee1e9b0",
+        "artifact_id": "artifact-0d3a3ea7c3e3"
+      },
+      "extensions": {
+        "actor_id": "prof-weber",
+        "artifact_id": "artifact-0d3a3ea7c3e3",
+        "audio_manifest_hash": null,
+        "case_id": "pilot-case-d24ea002",
+        "environment_id": "env-default-001",
+        "key_id": "5bd58d99-175e-4132-9e06-7c9b873da007",
+        "metadata": {
+          "completeness_attestation_hash": "0fa1345c50cd1ddb1c2c862142134a8ed6c7895686cbb755e4ae1a170fd7dff6",
+          "dqi_snapshot_hash": "0cc67ff1e3e35ccb5c8ef85a59ee613838fa7f94b6dc1f7c48936be015510426",
+          "signed_by_chair": true
+        },
+        "policy_id": "oncology-tumor-board-governance",
+        "session_id": "pilot-sess-d24ea002",
+        "subject_id": "P-PILOT-d24ea002",
+        "trace_id": "1b1ffe67-bae1-4271-af24-d308f5ddcb66",
+        "transcript_hash": "24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef"
+      },
+      "proof": {
+        "algorithm": "Ed25519",
+        "canonical_hash": "1e8da19ecbdd0a10d66d8c32932f350ee125b69dcb16e2d9c27ad11e560f7345",
+        "merkle_root": "1c20be8df826c4d3af0e70c9897d791c8714d460a019538776d2be67bdc764aa",
+        "signature": "ed25519:4VMt1/UnYG/lhQHMyy5pKLaGUOMEh74+xJZtPLg8qao5w8OPok1Kw+sv5tjJUWkuEruJI7kDDLBsNlEATnhPBA==",
+        "signer_public_key": "i8mByR827mI9McuaP8XDZVG4PVo/iEsISGxYA+j4bV0="
+      },
+      "receipt_id": "rcpt-44bae9dff0062210",
+      "system_state": {
+        "agent_version": "2026.1",
+        "aibom_id": "aibom-49b98707",
+        "model_hash": "49b98707c1c64e5c",
+        "model_name": "personavault-sovereign"
+      },
+      "version": "1.0"
+    },
+    "body_canonical": "{\"action\":{\"input_hash\":\"3b707a24f71d4442f4cddd6d7ce1c7497d688ddd7c0b879a397795c32ee1e9b0\",\"type\":\"governance_deliberation\"},\"context\":{\"actor_id_hash\":\"c66a87e455c57de6225559880c2a7cec6084e2d333db304df5de9f286e3ee440\",\"actor_type\":\"deliberation_chair\",\"policy_id\":\"oncology-tumor-board-governance\",\"timestamp\":\"2026-12-04T23:00:17.149974+00:00\"},\"decision\":{\"confidence\":1.0,\"verdict\":\"attested\"},\"evidence\":{\"aibom_hash\":\"49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214\",\"artifact_hash\":\"3b707a24f71d4442f4cddd6d7ce1c7497d688ddd7c0b879a397795c32ee1e9b0\",\"artifact_id\":\"artifact-0d3a3ea7c3e3\"},\"extensions\":{\"actor_id\":\"prof-weber\",\"artifact_id\":\"artifact-0d3a3ea7c3e3\",\"audio_manifest_hash\":null,\"case_id\":\"pilot-case-d24ea002\",\"environment_id\":\"env-default-001\",\"key_id\":\"5bd58d99-175e-4132-9e06-7c9b873da007\",\"metadata\":{\"completeness_attestation_hash\":\"0fa1345c50cd1ddb1c2c862142134a8ed6c7895686cbb755e4ae1a170fd7dff6\",\"dqi_snapshot_hash\":\"0cc67ff1e3e35ccb5c8ef85a59ee613838fa7f94b6dc1f7c48936be015510426\",\"signed_by_chair\":true},\"policy_id\":\"oncology-tumor-board-governance\",\"session_id\":\"pilot-sess-d24ea002\",\"subject_id\":\"P-PILOT-d24ea002\",\"trace_id\":\"1b1ffe67-bae1-4271-af24-d308f5ddcb66\",\"transcript_hash\":\"24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef\"},\"receipt_id\":\"rcpt-44bae9dff0062210\",\"system_state\":{\"agent_version\":\"2026.1\",\"aibom_id\":\"aibom-49b98707\",\"model_hash\":\"49b98707c1c64e5c\",\"model_name\":\"personavault-sovereign\"},\"version\":\"1.0\"}",
+    "signature": "ed25519:4VMt1/UnYG/lhQHMyy5pKLaGUOMEh74+xJZtPLg8qao5w8OPok1Kw+sv5tjJUWkuEruJI7kDDLBsNlEATnhPBA==",
+    "signer_public_key": "i8mByR827mI9McuaP8XDZVG4PVo/iEsISGxYA+j4bV0="
+  },
+  "transcript": {
+    "artifact_id": "transcript-a0edbbe64265",
+    "content_hash": "24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef",
+    "payload": {
+      "environment_id": "env-default-001",
+      "produced_at": "2026-12-04T23:00:17.013581+00:00",
+      "produced_by": "prof-weber",
+      "schema_version": "transcript.v1",
+      "segments": [
+        {
+          "actor_id": "system",
+          "content": "MTB case: 58-year-old with stage IIIA NSCLC, PD-L1 60%. Pathology reviewed. Recommend pembrolizumab plus platinum.",
+          "role": "participant",
+          "seq": 2,
+          "timestamp": "2026-12-04T22:59:53.102909+00:00"
+        },
+        {
+          "actor_id": "system",
+          "content": "[stub] MTB case: 58-year-old with stage IIIA NSCLC, PD-L1 60%. Pathology reviewed. Recommend pembrolizumab plus platinum.",
+          "role": "system",
+          "seq": 3,
+          "timestamp": "2026-12-04T23:00:16.793114+00:00"
+        }
+      ],
+      "session_id": "pilot-sess-d24ea002",
+      "source": "chat"
+    }
+  },
+  "verification": {
+    "instructions": "Run tools/verify_cdr.py on this file. Exit 0 means valid.",
+    "verifier_version": "cdr.v1"
+  },
+  "version_chain": {
+    "amendment_reason": null,
+    "prior_cdo_hash": null,
+    "signed_at": "2026-12-04T23:00:17.147812+00:00",
+    "version": 1
+  }
+}

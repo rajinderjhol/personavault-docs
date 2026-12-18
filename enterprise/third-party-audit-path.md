@@ -30,7 +30,8 @@ and the kit are T1; the argument about them is T4.
 | Check | Artifact | Verifiable by the auditor | Requires vendor trust |
 |---|---|---|---|
 | A signed receipt's bytes and signature | [Challenge kit](../challenge-kit/README.md) | Yes — offline, no account, no network | No |
-| A one-character content change fails verification | Tampered twin in the kit | Yes — same verifier, expected failure at `knowledge_state.entry.content_hash` | No |
+| Hybrid PQ co-signature | [`challenge-kit-v3/`](../challenge-kit-v3/README.md) | Yes — Python verifier verifies Ed25519 + ML-DSA-65; browser fails closed on PQ | No |
+| A one-character content change fails verification | Tampered twin in the kit | Yes — same verifier, expected failure at `CDO hash` | No |
 | Canonicalization is deterministic across two implementations | Python tests + standalone HTML verifier | Partly — frozen artifacts only; parity is artifact-scoped | No for the kit; yes for future receipts |
 | Exact bytes shown to the AI are bound to the signature | [CDR specification](../protocols/cdr/v1/specification.md) §`knowledge_state.entries` | Yes — recompute `content_hash` → `snapshot_hash` → chain | No |
 | The declared evidence universe was complete | Completeness attestation in the receipt | The attestation is checkable; the declaration's completeness is not | Partly |

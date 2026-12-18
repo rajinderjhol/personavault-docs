@@ -67,4 +67,5 @@ input; use the Python verifier with a supplied anchor when attribution must
 be checked.
 
 This kit is **frozen**. Do not edit its JSON or standalone HTML; new checks
-require a new versioned kit.
+require a new versioned kit. See [`../challenge-kit-v3/`](../challenge-kit-v3/README.md)
+for the hybrid Ed25519 + ML-DSA-65 co-signature fixture.
