@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDR Verification Report — rcpt-44bae9dff0062210</title>
+<style>
+body { font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; color: #1a1d24; background: #fff; }
+h1 { font-size: 20px; margin-bottom: 2px; }
+h2 { font-size: 14px; margin: 22px 0 8px; border-bottom: 1px solid #d8dce4; padding-bottom: 4px; }
+.sub, .meta { color: #5d6675; font-size: 12px; }
+.verdict { font-size: 16px; font-weight: 700; padding: 8px 12px; border-radius: 6px; margin: 14px 0; }
+.good { background: #e8f6ed; color: #14662f; }
+.bad { background: #fdecee; color: #8c1f2c; margin: 8px 0; padding: 8px 12px; border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #eceef2; vertical-align: top; }
+th { width: 190px; color: #5d6675; font-weight: 600; }
+ul { margin: 6px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+.ok { color: #14662f; }
+.limits { background: #fff8e6; border-left: 3px solid #d2a523; padding: 10px 14px; }
+footer { margin-top: 24px; border-top: 1px solid #d8dce4; padding-top: 10px; font-size: 11px; color: #5d6675; }
+@media print { body { padding: 0; } }
+</style></head><body>
+<h1>Decision Integrity Report</h1>
+<div class="sub">Offline verification of a Clinical Decision Receipt — no account, network or platform trust.</div>
+
+<div class="verdict good">DECISION INTEGRITY: VALID (bytes + signature only)</div>
+<div class="sub"><strong>IDENTITY: UNPROVEN — no anchor supplied</strong></div>
+
+<table>
+<tr><th>Receipt ID</th><td>rcpt-44bae9dff0062210</td></tr><tr><th>Case</th><td>pilot-case-d24ea002</td></tr><tr><th>Chair</th><td>prof-weber</td></tr><tr><th>Issued</th><td>2026-12-04T23:00:17.151578+00:00</td></tr><tr><th>Assurance level</th><td>key_bound</td></tr><tr><th>Policy version</th><td>2026-12-13</td></tr><tr><th>Checks passed</th><td>27 · not run: 5</td></tr><tr><th>Receipt status</th><td>VERIFIED</td></tr><tr><th>Chair signature</th><td>verified (Ed25519)</td></tr><tr><th>PQ co-signature</th><td>PQ co-signature (pure-ml-dsa-65)</td></tr><tr><th>CDO hash</th><td>c555bdd3eeae5a1c398f7d57cdaabd5afed8c0dbc32b1a855970a1a424f6fdcc</td></tr>
+</table>
+
+<h2>Consent at decision</h2>
+<table>
+<tr><th>Reference kind</th><td>fhir_consent</td></tr><tr><th>Authority artifact</th><td>fhir_consent</td></tr><tr><th>Legal basis</th><td>Synthetic fixture consent; no real patient data or treatment.</td></tr><tr><th>Status</th><td>active</td></tr><tr><th>Subject</th><td>P-PILOT-d24ea002</td></tr><tr><th>Consenter</th><td>synthetic-consent-v3</td></tr><tr><th>Policy rule</th><td>oncology-tumor-board-governance</td></tr>
+</table>
+
+<h2>Version chain</h2>
+<table>
+<tr><th>Version</th><td>1</td></tr><tr><th>Prior CDO hash</th><td>—</td></tr><tr><th>Amendment reason</th><td>—</td></tr>
+</table>
+
+<h2>Prediction and observed outcome</h2>
+<table>
+<tr><th>Committed before AI</th><td>2026-12-04T22:59:52.358830+00:00</td></tr><tr><th>Declared plan</th><td>Before seeing the AI output, review the synthetic pathology/molecular report for stage IIIA NSCLC, verify PD-L1 60%, and decide whether adjuvant pembrolizumab plus platinum is appropriate.</td></tr><tr><th>AI recommendation</th><td>—</td></tr><tr><th>Human decision</th><td>Accept the AI suggestion: adjuvant pembrolizumab plus platinum-based chemotherapy for stage IIIA NSCLC with PD-L1 60%.</td></tr><tr><th>Outcome observed at</th><td>not recorded</td></tr><tr><th>Outcome result</th><td>not recorded</td></tr><tr><th>Outcome success</th><td>—</td></tr><tr><th>Outcome joined by hash</th><td>not recorded</td></tr>
+</table>
+<p class="sub">Prediction and outcome are separate signed artifacts joined by hash. This view
+does not establish that the prediction caused the outcome, that the outcome was correct,
+or that any learned rule transferred to another case.</p>
+
+<h2>External evidence (unresolved without trust anchor)</h2>
+<ul><li>No external-resource entries in this receipt.</li></ul>
+
+<h2>Adequacy review — advisory</h2>
+<ul class="limits"><li class='ok'>No findings.</li></ul>
+
+<h2>Completeness review — advisory</h2>
+<ul class="limits"><li class='ok'>No findings.</li></ul>
+
+<h2>What this report does not prove</h2>
+<div class="limits"><ul>
+<li>Clinical correctness — the decision may be coherent or not; this report does not judge it.</li><li>That the named chair signed this — the report verifies the embedded key, not its binding to an institution. A signer anchor is required for that claim.</li><li>That the underlying evidence was true, only that the sealed bytes are unchanged.</li><li>Re-execution of the decision path from its inputs (no replay substrate).</li><li>That no receipt is missing from a wider sequence (no completeness attestation).</li><li>Live EHR state — an external reference is unresolved without a source trust anchor.</li><li>That a model&#x27;s output was correct, only that its fingerprint/declaration was recorded.</li>
+</ul></div>
+
+<footer>
+Generated offline by <code>tools/cdr_report.py</code> from the receipt bytes
+(<code>sha256:9c49c8d309ce1d63826954a9f6537d844237f4271798e79d6ec377401eb6eb96</code>). No network access, no external assets.
+Advisory findings are review prompts, not failed integrity checks.
+</footer>
+</body></html>

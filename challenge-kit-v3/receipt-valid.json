@@ -11,8 +11,8 @@
   ],
   "attestation": {
     "attested_at": "2026-12-04T23:00:17.147812+00:00",
-    "signature_b64": "CaTD1HHc0EWw4rlZUNJzZ5KYu/n27QUS/UoO9LDg47rxJCzotE6XoZoJYPzJW5Fa61sXXVQkzcFlafQQ2RatBA==",
-    "signed_payload_hash": "c555bdd3eeae5a1c398f7d57cdaabd5afed8c0dbc32b1a855970a1a424f6fdcc"
+    "signature_b64": "Fs0rwiiZ2YoOlxrUpKoi044cJNUvlDGEeEewMVbpURPTDxO3qK90jHpHNiLCVUmOpgTpkeF3WrtQLobL4hBpDA==",
+    "signed_payload_hash": "6178e3aa6c776b36cde795e5e0d86c9ba782f9973041202796eac9b32bfc9980"
   },
   "audio_manifest": null,
   "case": {
@@ -20,7 +20,7 @@
     "case_type": "clinical_tumor_board",
     "pseudo_id": "P-PILOT-d24ea002"
   },
-  "cdo_hash": "c555bdd3eeae5a1c398f7d57cdaabd5afed8c0dbc32b1a855970a1a424f6fdcc",
+  "cdo_hash": "6178e3aa6c776b36cde795e5e0d86c9ba782f9973041202796eac9b32bfc9980",
   "cdo_payload": {
     "actions": [],
     "agent_execution": {},
@@ -255,8 +255,10 @@
       "authority_ref_kind": "fhir_consent",
       "consenter_id": "synthetic-consent-v3",
       "consenter_role": "patient",
+      "fixture_only": true,
       "legal_basis": "Synthetic fixture consent; no real patient data or treatment.",
       "manager_uri": null,
+      "note": "Synthetic fixture consent; not evidence of real patient consent or authorization.",
       "period": null,
       "policy_rule": "oncology-tumor-board-governance",
       "ref_hash": "7a5aa2d70f41c0a0c4b9df1215e5c29b3cab213d9861be382b6f6c959e5daeb9",
@@ -292,25 +294,54 @@
     },
     "decision_links": {},
     "decision_plan": {
-      "treatment_intent": null
+      "treatment_intent": {
+        "expected_outcomes": [
+          {
+            "due_by": "2027-04-15T00:00:00+00:00",
+            "signal_type": "clinical_observation",
+            "what": "Toxicity review after cycle 2"
+          },
+          {
+            "due_by": "2027-05-01T00:00:00+00:00",
+            "signal_type": "imaging_response",
+            "what": "Response assessment after 4 cycles"
+          }
+        ],
+        "recommended_at": "2026-12-04T23:00:16.841759+00:00",
+        "recommended_by_actor_id": "prof-weber",
+        "regimen": {
+          "cycles_planned": 4,
+          "expected_duration_days": 60,
+          "expected_start": "2027-03-01",
+          "intent": "adjuvant",
+          "name": "Pembrolizumab + platinum-based chemotherapy"
+        },
+        "structured_order": {
+          "priority": "routine"
+        }
+      }
     },
     "deliberation_metrics": {
-      "ai_contribution_count": 0,
-      "ai_contributions_by_role": {},
+      "ai_contribution_count": 1,
+      "ai_contributions_by_role": {
+        "generator": 1
+      },
       "ai_failure_count": 0,
       "ai_failure_rate": 0.0,
       "ai_response_seconds": {
-        "median": null,
-        "p95": null,
-        "sample_size": 0
+        "median": 0.8,
+        "p95": 0.8,
+        "sample_size": 1
       },
       "chair_override_rate": 0.0,
-      "computed_at": "2026-12-04T23:00:08.000585+00:00",
-      "dissent_count": 0,
-      "dissent_rate": 0.0,
-      "ruling_counts": {},
+      "computed_at": "2026-12-04T23:00:17.000000+00:00",
+      "dissent_count": 1,
+      "dissent_rate": 0.25,
+      "ruling_counts": {
+        "admit": 4
+      },
       "schema_version": "deliberation_metrics.v1",
-      "session_duration_seconds": 0.9
+      "session_duration_seconds": 25.0
     },
     "environment": {
       "environment_id": "env-default-001",
@@ -323,7 +354,18 @@
       "content": {
         "decision_details": {
           "decision_type": "clinical_recommendation",
-          "expected_outcomes": [],
+          "expected_outcomes": [
+            {
+              "due_by": "2027-04-15T00:00:00+00:00",
+              "signal_type": "clinical_observation",
+              "what": "Toxicity review after cycle 2"
+            },
+            {
+              "due_by": "2027-05-01T00:00:00+00:00",
+              "signal_type": "imaging_response",
+              "what": "Response assessment after 4 cycles"
+            }
+          ],
           "plan": "Proceed with 4 cycles of adjuvant pembrolizumab plus platinum-based chemotherapy, starting 2027-03-01; review toxicity and response after cycle 2.",
           "rationale": "Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.",
           "recommendation": "Accept the AI suggestion: adjuvant pembrolizumab plus platinum-based chemotherapy for stage IIIA NSCLC with PD-L1 60%.",
@@ -349,9 +391,42 @@
       "decision_owner_actor_id": "prof-weber"
     },
     "human_deliberation": {
-      "alternatives": [],
-      "dissent": [],
-      "follow_up": [],
+      "alternatives": [
+        {
+          "alternative_id": "observation_with_interval_imaging",
+          "content": "Observation with interval imaging instead of adjuvant systemic therapy.",
+          "proposed_by": "chair",
+          "reason_rejected": "Stage IIIA disease with PD-L1 60% favors adjuvant systemic therapy in this synthetic case; observation would delay treatment of high-risk disease.",
+          "seq": null
+        }
+      ],
+      "dissent": [
+        {
+          "dissenter": "dr-synthetic-oncologist",
+          "evidence": {
+            "raised_on_proposal_seq": 2,
+            "resolution": "Chair approved adjuvant therapy; dissent preserved."
+          },
+          "grounds": "Preferred observation with interval imaging because of potential toxicity; recorded for review.",
+          "recorded_at": "2026-12-04T23:00:10.000000+00:00",
+          "seq": 3
+        }
+      ],
+      "follow_up": [
+        {
+          "commitment_id": "followup-synthetic-v3",
+          "due_by": "2027-04-15T00:00:00+00:00",
+          "expected_evidence": {
+            "type": "toxicity_and_response_review"
+          },
+          "owner_actor_id": "prof-weber",
+          "signal_type": "clinical_observation",
+          "status": "open",
+          "what": "Review treatment toxicity and response after cycle 2.",
+          "window_end": "2027-04-15T00:00:00+00:00",
+          "window_start": "2027-03-01T00:00:00+00:00"
+        }
+      ],
       "participants": [
         {
           "actor_id": "prof-weber",
@@ -360,10 +435,31 @@
           "name": "Prof. Weber (synthetic fixture)",
           "role": "chair",
           "role_in_session": "chair"
+        },
+        {
+          "actor_id": "dr-synthetic-oncologist",
+          "actor_type": "human",
+          "joined_at": "2026-12-04T22:59:52.500000+00:00",
+          "name": "Synthetic Medical Oncology Consultant (fixture)",
+          "role": "medical_oncologist",
+          "role_in_session": "participant"
         }
       ],
-      "participants_hash": "798362d808ac147cd6c83be2284368b27a7f8e838e9a6b1a9c59e85e9df2a42f",
-      "proposals": [],
+      "participants_hash": "240ac0efc9ddae5a5264f6341391534a84a9d9492f5112db19a4882827ddbddd",
+      "proposals": [
+        {
+          "content": "Consider observation with interval imaging as an alternative to adjuvant systemic therapy.",
+          "proposed_at": "2026-12-04T23:00:05.000000+00:00",
+          "proposer": "dr-synthetic-oncologist",
+          "seq": 2,
+          "source_ref": {
+            "ref_id": "2",
+            "ref_kind": "deliberation_message",
+            "source_id": "transcript-a0edbbe64265",
+            "source_type": "synthetic_transcript"
+          }
+        }
+      ],
       "rationale": "Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.",
       "transcript_artifact_id": "transcript-a0edbbe64265",
       "transcript_hash": "24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef"
@@ -495,7 +591,7 @@
       "algorithm": "ed25519",
       "attestation_claim": "chair_signed",
       "context": null,
-      "key_bundle_sha256": "07a9531057c3253d0470fee40633c25dfa8d1ad95e0a75c50c61f6c6da20b01d",
+      "key_bundle_sha256": "53a47c877895dd40962b4616da4ff1860a78243fb2edd366fa7f66dd10ebb8eb",
       "key_id": "5bd58d99-175e-4132-9e06-7c9b873da007",
       "param_set": "ed25519",
       "policy_archive_countersignature": "off",
@@ -509,13 +605,24 @@
       "policy_updated_at": "2026-12-04T23:00:17.147812+00:00",
       "policy_version": "2026-12-13",
       "prehash": "sha256",
-      "public_key_sha256": "07a9531057c3253d0470fee40633c25dfa8d1ad95e0a75c50c61f6c6da20b01d",
+      "public_key_sha256": "53a47c877895dd40962b4616da4ff1860a78243fb2edd366fa7f66dd10ebb8eb",
       "schema_version": "signature_requirements.v2",
       "signed_message": "cdo_hash",
       "suite": "ed25519"
     },
     "treatment_intent": {
-      "expected_outcomes": [],
+      "expected_outcomes": [
+        {
+          "due_by": "2027-04-15T00:00:00+00:00",
+          "signal_type": "clinical_observation",
+          "what": "Toxicity review after cycle 2"
+        },
+        {
+          "due_by": "2027-05-01T00:00:00+00:00",
+          "signal_type": "imaging_response",
+          "what": "Response assessment after 4 cycles"
+        }
+      ],
       "recommended_at": "2026-12-04T23:00:16.841759+00:00",
       "recommended_by_actor_id": "prof-weber",
       "regimen": {
@@ -537,12 +644,12 @@
       "version": 1
     }
   },
-  "cdo_payload_canonical": "{\"actions\":[],\"agent_execution\":{},\"ai_bom_ref\":{\"artifact_id\":\"aibom-336ada3df08c\",\"content_hash\":\"49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214\",\"schema_version\":\"2026.1\",\"session_id\":\"pilot-sess-d24ea002\"},\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"b5b3544eb5e65c9041c412970049d96f2a09ca74e32717ace81462a8ec61dd16\",\"nodes\":[{\"generated_at\":\"2026-12-04T23:00:08.179076+00:00\",\"input_hash\":\"e00d58f0b25bee55b8fa816128e36ddcd2371408b24ef35f780b3bce421a5ddf\",\"kind\":\"generative_model\",\"model\":\"synthetic-extractor-v1\",\"model_identity_attestation\":\"declared_model_id\",\"model_version\":\"2026.1\",\"node_id\":\"gen-001\",\"output_hash\":\"98751933a7516c661b1770036039993d2206258302a21ddd35c0bfd989942de2\",\"prompt_hash\":\"dac0501c49d79d832ddee0a0f383431cf625fff1dbfda6460e7a4f5590bd62e7\",\"provenance_source\":\"synthetic_fixture\",\"provider\":\"synthetic-local\",\"retrieval_set_hash\":null,\"system_prompt_hash\":\"8fe9eaafd2d04fc0d8ec3ea90f5ef05c71f9cbca6016b7faf8d9677380914629\",\"weights_digest\":null}]},\"ai_recommendation\":{\"content\":null,\"domain\":null,\"model_fingerprint\":{\"attestation_level\":\"declared_model_id\",\"declared_model_id\":\"synthetic-extractor-v1\",\"digest_pin\":\"unpinned\",\"expected_digest\":null,\"model_id\":\"synthetic-extractor-v1\",\"provider\":\"synthetic-local\",\"provider_checkpoint_id\":null,\"resolved_at\":\"2026-12-04T23:00:07.364307+00:00\",\"weights_digest\":null},\"pack_hash\":\"7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137\",\"pack_id\":\"oncology-tumor-board-governance\",\"pack_version\":\"1.1.1\",\"policies\":[{\"actions\":[{\"action\":\"record\",\"assertion\":null,\"message\":\"Molecular target recorded with evidence.\",\"priority\":null,\"severity\":null},{\"action\":\"assert\",\"assertion\":{\"confidence\":0.9,\"object\":\"{target}\",\"predicate\":\"has_molecular_target\",\"subject\":\"{case_id}\"},\"message\":null,\"priority\":null,\"severity\":null}],\"autonomy\":{\"level\":\"approve\"},\"confidence_threshold\":0.75,\"decision\":{\"explanation\":\"Molecular target recorded.\",\"severity\":\"high\",\"type\":\"record\"},\"name\":\"record_molecular_target\",\"policy_id\":\"record_molecular_target\",\"reason\":\"signals ['molecular_target_identified'] present\"},{\"actions\":[{\"action\":\"observe\",\"assertion\":null,\"message\":\"Verify organ function before targeted therapy.\",\"priority\":null,\"severity\":null}],\"autonomy\":{\"level\":\"observe\"},\"confidence_threshold\":0.6,\"decision\":{\"explanation\":\"Targeted therapy \u2014 verify organ function.\",\"severity\":\"medium\",\"type\":\"observe\"},\"name\":\"require_organ_function_for_targeted_therapy\",\"policy_id\":\"require_organ_function_for_targeted_therapy\",\"reason\":\"signals ['targeted_therapy_proposed'] present\"}],\"provenance_node_ids\":[\"gen-001\"],\"response\":\"Recommend pembrolizumab plus platinum for stage IIIA NSCLC with PD-L1 60%.\",\"signals\":{\"biomarker_referenced\":[\"PD-L1 60%\"],\"molecular_reviewed\":[\"PD-L1\"],\"molecular_target_identified\":[\"PD-L1 60%\"],\"staging_discussed\":[\"stage III\"],\"targeted_therapy_proposed\":[\"pembrolizumab\"]},\"trace\":null},\"attribution\":{\"authority\":{\"capability\":\"write\",\"checked_at\":\"2026-12-04T23:00:08.078090+00:00\",\"constraints\":{},\"delegable\":false,\"delegated_from\":null,\"grant_id\":\"grant-synthetic-v3\",\"granted_by\":null,\"mandate\":{\"algorithm\":\"Ed25519\",\"key_id\":\"a2dfb3c8128c0e95\",\"payload\":{\"capability\":\"write\",\"constraints\":{},\"delegable\":false,\"delegated_from\":null,\"environment_id\":\"env-default-001\",\"grant_id\":\"grant-synthetic-v3\",\"granted_by\":null,\"issued_at\":\"2026-12-04T23:00:00+00:00\",\"mandate_id\":\"mandate-0e1de5fe9eb94717\",\"operator_id\":null,\"policy_version\":\"platform.v1\",\"principal_id\":\"prof-weber\",\"purpose\":\"Synthetic oncology tumor-board decision (fixture)\",\"schema_version\":\"mandate.v1\",\"scope\":null,\"valid_from\":\"2026-12-04T23:00:00+00:00\",\"valid_until\":\"2027-12-04T23:00:00+00:00\"},\"payload_hash\":\"4f32de7f2b39b533dad16b064d702e30716165c50c1f7055fa971fd8197841ce\",\"schema_version\":\"agent-mandate.v1\",\"signature\":\"ed25519:Y1wuIfs5/G9+TUCmHEU9EmosfNeMC7Rr31um5EpTJbggH8rGWMZv+E8YbJrcjbdH2FWB4hyBLIhWUlmWF3WcAg==\",\"signer_public_key\":\"h/bEYUv4MXOWjEu/UdVi743a6vPuGXDMLepJa62s3oo=\"},\"mandate_hash\":\"a00c94b938d68fc0f7d9637de50b7f08ad4bd2d5c7b85f531c3f5b7cebc3c374\",\"mandate_id\":\"mandate-0e1de5fe9eb94717\",\"mandate_valid_from\":\"2026-12-04T23:00:00+00:00\",\"mandate_valid_until\":\"2027-12-04T23:00:00+00:00\",\"operator_id\":null,\"principal_id\":\"prof-weber\",\"purpose\":\"Synthetic oncology tumor-board decision (fixture)\",\"revoked_at\":null,\"scope\":null,\"status\":\"recorded\",\"valid_from\":\"2026-12-04T23:00:00+00:00\",\"valid_until\":\"2027-12-04T23:00:00+00:00\"},\"case_authorization\":{\"authorized_packs\":[\"oncology-tumor-board-governance\",\"molecular-tumor-board-governance\"],\"case_id\":\"pilot-case-d24ea002\",\"case_type\":\"clinical_tumor_board\",\"complete\":true,\"snapshot_at\":\"2026-12-04T23:00:08.077880+00:00\"},\"errors\":[],\"incomplete\":false,\"mismatch\":{\"detected\":false,\"unauthorized_packs\":[]},\"packs\":[{\"authorized_by_case\":true,\"pack_hash\":\"7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137\",\"pack_id\":\"oncology-tumor-board-governance\",\"role\":\"primary\",\"version\":\"1.1.1\"},{\"authorized_by_case\":true,\"pack_hash\":\"252e0aa4589f3a3738afa833694285eea3fee7fd225a9df74de31b9460e91769\",\"pack_id\":\"molecular-tumor-board-governance\",\"role\":\"participant\",\"version\":\"1.0.0\"}],\"schema_version\":\"attribution.v1\"},\"connectivity\":{\"consequences_acknowledged\":true,\"consequences_version\":\"connectivity_consequences.v1\",\"mode\":\"hybrid\",\"not_claimed\":[\"That no data left the host; this is an application-level mode, not firewall, DNS or OS enforcement.\",\"That an external path was technically blocked on a given turn unless a separate gate is cited.\",\"That the chosen mode was appropriate for the decision or that the decision was correct.\",\"That this block is a receipt by itself; it binds only as part of the chair-signed CDO.\"],\"policy_ceiling\":\"hybrid\",\"schema_version\":\"connectivity.v1\",\"selected_at\":\"2026-12-04T22:59:50.000000+00:00\",\"selected_by_actor_id\":\"prof-weber\",\"source\":\"studio_user_toggle\"},\"consent\":{\"authority_ref_kind\":\"fhir_consent\",\"consenter_id\":\"synthetic-consent-v3\",\"consenter_role\":\"patient\",\"legal_basis\":\"Synthetic fixture consent; no real patient data or treatment.\",\"manager_uri\":null,\"period\":null,\"policy_rule\":\"oncology-tumor-board-governance\",\"ref_hash\":\"7a5aa2d70f41c0a0c4b9df1215e5c29b3cab213d9861be382b6f6c959e5daeb9\",\"ref_id\":\"synthetic-consent-v3\",\"ref_kind\":\"fhir_consent\",\"scope\":\"clinical_tumor_board\",\"status_at_decision\":\"active\",\"subject_id\":\"P-PILOT-d24ea002\"},\"context_plan\":{},\"decision_chain\":{\"chain_id\":\"6aad6197b6b0bb99efb58508f53cd7b9471236c06aebeffe4a1828c21d23fc4a\",\"chain_key\":{\"case_id\":\"pilot-case-d24ea002\",\"environment_id\":\"env-default-001\",\"subject_id\":\"P-PILOT-d24ea002\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\",\"subject_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_links\":{},\"decision_plan\":{\"treatment_intent\":null},\"deliberation_metrics\":{\"ai_contribution_count\":0,\"ai_contributions_by_role\":{},\"ai_failure_count\":0,\"ai_failure_rate\":0.0,\"ai_response_seconds\":{\"median\":null,\"p95\":null,\"sample_size\":0},\"chair_override_rate\":0.0,\"computed_at\":\"2026-12-04T23:00:08.000585+00:00\",\"dissent_count\":0,\"dissent_rate\":0.0,\"ruling_counts\":{},\"schema_version\":\"deliberation_metrics.v1\",\"session_duration_seconds\":0.9},\"environment\":{\"environment_id\":\"env-default-001\",\"parent_environment_id\":null,\"tenant_name\":\"Default Sovereign Environment\",\"tenant_type\":\"standard\"},\"human_decision\":{\"approval_type\":\"approved\",\"content\":{\"decision_details\":{\"decision_type\":\"clinical_recommendation\",\"expected_outcomes\":[],\"plan\":\"Proceed with 4 cycles of adjuvant pembrolizumab plus platinum-based chemotherapy, starting 2027-03-01; review toxicity and response after cycle 2.\",\"rationale\":\"Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.\",\"recommendation\":\"Accept the AI suggestion: adjuvant pembrolizumab plus platinum-based chemotherapy for stage IIIA NSCLC with PD-L1 60%.\",\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"Pembrolizumab + platinum-based chemotherapy\"},\"structured_order\":{\"priority\":\"routine\"}},\"decision_type\":\"clinical_recommendation\",\"plan\":\"Proceed with 4 cycles of adjuvant pembrolizumab plus platinum-based chemotherapy, starting 2027-03-01; review toxicity and response after cycle 2.\",\"rationale\":\"Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.\",\"recommendation\":\"Accept the AI suggestion: adjuvant pembrolizumab plus platinum-based chemotherapy for stage IIIA NSCLC with PD-L1 60%.\"},\"decided_at\":\"2026-12-04T23:00:16.841759+00:00\",\"decision_owner_actor_id\":\"prof-weber\"},\"human_deliberation\":{\"alternatives\":[],\"dissent\":[],\"follow_up\":[],\"participants\":[{\"actor_id\":\"prof-weber\",\"actor_type\":\"human\",\"joined_at\":\"2026-12-04T22:59:52.000000+00:00\",\"name\":\"Prof. Weber (synthetic fixture)\",\"role\":\"chair\",\"role_in_session\":\"chair\"}],\"participants_hash\":\"798362d808ac147cd6c83be2284368b27a7f8e838e9a6b1a9c59e85e9df2a42f\",\"proposals\":[],\"rationale\":\"Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.\",\"transcript_artifact_id\":\"transcript-a0edbbe64265\",\"transcript_hash\":\"24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef\"},\"incomplete\":null,\"knowledge_state\":{\"captured_at\":\"2026-12-04T23:00:07.263673+00:00\",\"completeness_attestation\":{\"declared_universe_hash\":\"0780bc93cc563eb90f85bcc8ee283c88e102c94c09f8ca98c82e962644ba4884\",\"schema_version\":\"completeness_attestation.v1\",\"sequence\":[\"synthetic-doc-v3\"],\"source\":\"deterministic_rule\",\"terminal_marker\":\"artifact:artifact-0d3a3ea7c3e3\"},\"declared_universe\":{\"available_count\":1,\"expected_refs\":[\"synthetic-doc-v3\"],\"record_types\":[\"source_document\"],\"repositories\":[\"case_documents\"],\"retrieval_rules\":{\"scope\":\"case_documents_joined\"},\"retrieved_count\":1,\"time_window\":{\"end\":null,\"start\":null}},\"entries\":[{\"availability\":\"available\",\"content_hash\":\"e00d58f0b25bee55b8fa816128e36ddcd2371408b24ef35f780b3bce421a5ddf\",\"kind\":\"case_document\",\"metadata\":{\"document_id\":\"doc-synthetic-v3\",\"filename\":\"synthetic-oncology-report-v3.txt\",\"ref_id\":\"synthetic-doc-v3\",\"source\":\"synthetic\"},\"source\":\"case_documents\",\"version\":\"v3\"},{\"availability\":\"generated\",\"content_hash\":\"98751933a7516c661b1770036039993d2206258302a21ddd35c0bfd989942de2\",\"kind\":\"ai_output\",\"metadata\":{\"license\":\"synthetic\",\"model_class\":\"generative_model\",\"provider\":\"synthetic-local\",\"role\":\"generator\"},\"source\":\"synthetic-extractor-v1\",\"version\":\"2026.1\"}],\"external_state_hash\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"snapshot_hash\":\"d2c3ccba856eec622aeb8847cc510c2a6dc1615213777e24ac23e30ac22c9825\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"count\":2,\"domain\":\"healthcare\",\"id\":\"oncology-tumor-board-governance\",\"model_id\":\"synthetic-extractor-v1\",\"name\":\"Oncology Tumor Board Governance\",\"pack\":\"oncology-tumor-board-governance\",\"pack_hash\":\"7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137\",\"packs\":[\"oncology_tumor_board_governance\",\"molecular_tumor_board_governance\"],\"provider\":\"synthetic-local\",\"subject_type\":\"subject\",\"version\":\"1.1.1\"},\"pre_ai_assessment\":{\"plan_structured\":{\"biomarker\":\"PD-L1 60%\",\"diagnosis\":\"stage IIIA NSCLC\",\"proposed_regimen\":\"Pembrolizumab + platinum-based chemotherapy\",\"task\":\"oncology_tumor_board_review\"},\"plan_text\":\"Before seeing the AI output, review the synthetic pathology/molecular report for stage IIIA NSCLC, verify PD-L1 60%, and decide whether adjuvant pembrolizumab plus platinum is appropriate.\",\"recorded_at\":\"2026-12-04T22:59:52.358830+00:00\",\"recorded_by_actor_id\":\"prof-weber\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-12-04T22:59:52.358830+00:00\",\"committed_by_actor_id\":\"prof-weber\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"97d9712b39edd74878ccaadcbb18ed18c2334442f53126c51ee10c743d4469ad\",\"plan_structured\":{\"biomarker\":\"PD-L1 60%\",\"diagnosis\":\"stage IIIA NSCLC\",\"proposed_regimen\":\"Pembrolizumab + platinum-based chemotherapy\",\"task\":\"oncology_tumor_board_review\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"97d9712b39edd74878ccaadcbb18ed18c2334442f53126c51ee10c743d4469ad\",\"schema_version\":\"pre_ai_commitment.v1\"},\"presentation_state\":{\"captured_at\":\"2026-12-04T23:00:08.043189+00:00\",\"context_signal\":null,\"exposure_class\":null,\"independence_class\":\"UNEXPOSED\",\"interaction_events\":[],\"presentation_ref\":null,\"presented_at\":null,\"presented_to_actor_id\":null,\"schema_version\":\"presentation_state.v1\",\"source\":\"unknown\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"prof-weber\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"07a9531057c3253d0470fee40633c25dfa8d1ad95e0a75c50c61f6c6da20b01d\",\"key_id\":\"5bd58d99-175e-4132-9e06-7c9b873da007\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"hybrid\",\"policy_require_anchor\":false,\"policy_require_both\":true,\"policy_suites\":[\"ed25519\",\"pure-ml-dsa-65\"],\"policy_updated_at\":\"2026-12-04T23:00:17.147812+00:00\",\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"07a9531057c3253d0470fee40633c25dfa8d1ad95e0a75c50c61f6c6da20b01d\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"treatment_intent\":{\"expected_outcomes\":[],\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"Pembrolizumab + platinum-based chemotherapy\"},\"structured_order\":{\"priority\":\"routine\"}},\"verifier_requirements\":{},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":null,\"version\":1}}",
+  "cdo_payload_canonical": "{\"actions\":[],\"agent_execution\":{},\"ai_bom_ref\":{\"artifact_id\":\"aibom-336ada3df08c\",\"content_hash\":\"49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214\",\"schema_version\":\"2026.1\",\"session_id\":\"pilot-sess-d24ea002\"},\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"b5b3544eb5e65c9041c412970049d96f2a09ca74e32717ace81462a8ec61dd16\",\"nodes\":[{\"generated_at\":\"2026-12-04T23:00:08.179076+00:00\",\"input_hash\":\"e00d58f0b25bee55b8fa816128e36ddcd2371408b24ef35f780b3bce421a5ddf\",\"kind\":\"generative_model\",\"model\":\"synthetic-extractor-v1\",\"model_identity_attestation\":\"declared_model_id\",\"model_version\":\"2026.1\",\"node_id\":\"gen-001\",\"output_hash\":\"98751933a7516c661b1770036039993d2206258302a21ddd35c0bfd989942de2\",\"prompt_hash\":\"dac0501c49d79d832ddee0a0f383431cf625fff1dbfda6460e7a4f5590bd62e7\",\"provenance_source\":\"synthetic_fixture\",\"provider\":\"synthetic-local\",\"retrieval_set_hash\":null,\"system_prompt_hash\":\"8fe9eaafd2d04fc0d8ec3ea90f5ef05c71f9cbca6016b7faf8d9677380914629\",\"weights_digest\":null}]},\"ai_recommendation\":{\"content\":null,\"domain\":null,\"model_fingerprint\":{\"attestation_level\":\"declared_model_id\",\"declared_model_id\":\"synthetic-extractor-v1\",\"digest_pin\":\"unpinned\",\"expected_digest\":null,\"model_id\":\"synthetic-extractor-v1\",\"provider\":\"synthetic-local\",\"provider_checkpoint_id\":null,\"resolved_at\":\"2026-12-04T23:00:07.364307+00:00\",\"weights_digest\":null},\"pack_hash\":\"7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137\",\"pack_id\":\"oncology-tumor-board-governance\",\"pack_version\":\"1.1.1\",\"policies\":[{\"actions\":[{\"action\":\"record\",\"assertion\":null,\"message\":\"Molecular target recorded with evidence.\",\"priority\":null,\"severity\":null},{\"action\":\"assert\",\"assertion\":{\"confidence\":0.9,\"object\":\"{target}\",\"predicate\":\"has_molecular_target\",\"subject\":\"{case_id}\"},\"message\":null,\"priority\":null,\"severity\":null}],\"autonomy\":{\"level\":\"approve\"},\"confidence_threshold\":0.75,\"decision\":{\"explanation\":\"Molecular target recorded.\",\"severity\":\"high\",\"type\":\"record\"},\"name\":\"record_molecular_target\",\"policy_id\":\"record_molecular_target\",\"reason\":\"signals ['molecular_target_identified'] present\"},{\"actions\":[{\"action\":\"observe\",\"assertion\":null,\"message\":\"Verify organ function before targeted therapy.\",\"priority\":null,\"severity\":null}],\"autonomy\":{\"level\":\"observe\"},\"confidence_threshold\":0.6,\"decision\":{\"explanation\":\"Targeted therapy \u2014 verify organ function.\",\"severity\":\"medium\",\"type\":\"observe\"},\"name\":\"require_organ_function_for_targeted_therapy\",\"policy_id\":\"require_organ_function_for_targeted_therapy\",\"reason\":\"signals ['targeted_therapy_proposed'] present\"}],\"provenance_node_ids\":[\"gen-001\"],\"response\":\"Recommend pembrolizumab plus platinum for stage IIIA NSCLC with PD-L1 60%.\",\"signals\":{\"biomarker_referenced\":[\"PD-L1 60%\"],\"molecular_reviewed\":[\"PD-L1\"],\"molecular_target_identified\":[\"PD-L1 60%\"],\"staging_discussed\":[\"stage III\"],\"targeted_therapy_proposed\":[\"pembrolizumab\"]},\"trace\":null},\"attribution\":{\"authority\":{\"capability\":\"write\",\"checked_at\":\"2026-12-04T23:00:08.078090+00:00\",\"constraints\":{},\"delegable\":false,\"delegated_from\":null,\"grant_id\":\"grant-synthetic-v3\",\"granted_by\":null,\"mandate\":{\"algorithm\":\"Ed25519\",\"key_id\":\"a2dfb3c8128c0e95\",\"payload\":{\"capability\":\"write\",\"constraints\":{},\"delegable\":false,\"delegated_from\":null,\"environment_id\":\"env-default-001\",\"grant_id\":\"grant-synthetic-v3\",\"granted_by\":null,\"issued_at\":\"2026-12-04T23:00:00+00:00\",\"mandate_id\":\"mandate-0e1de5fe9eb94717\",\"operator_id\":null,\"policy_version\":\"platform.v1\",\"principal_id\":\"prof-weber\",\"purpose\":\"Synthetic oncology tumor-board decision (fixture)\",\"schema_version\":\"mandate.v1\",\"scope\":null,\"valid_from\":\"2026-12-04T23:00:00+00:00\",\"valid_until\":\"2027-12-04T23:00:00+00:00\"},\"payload_hash\":\"4f32de7f2b39b533dad16b064d702e30716165c50c1f7055fa971fd8197841ce\",\"schema_version\":\"agent-mandate.v1\",\"signature\":\"ed25519:Y1wuIfs5/G9+TUCmHEU9EmosfNeMC7Rr31um5EpTJbggH8rGWMZv+E8YbJrcjbdH2FWB4hyBLIhWUlmWF3WcAg==\",\"signer_public_key\":\"h/bEYUv4MXOWjEu/UdVi743a6vPuGXDMLepJa62s3oo=\"},\"mandate_hash\":\"a00c94b938d68fc0f7d9637de50b7f08ad4bd2d5c7b85f531c3f5b7cebc3c374\",\"mandate_id\":\"mandate-0e1de5fe9eb94717\",\"mandate_valid_from\":\"2026-12-04T23:00:00+00:00\",\"mandate_valid_until\":\"2027-12-04T23:00:00+00:00\",\"operator_id\":null,\"principal_id\":\"prof-weber\",\"purpose\":\"Synthetic oncology tumor-board decision (fixture)\",\"revoked_at\":null,\"scope\":null,\"status\":\"recorded\",\"valid_from\":\"2026-12-04T23:00:00+00:00\",\"valid_until\":\"2027-12-04T23:00:00+00:00\"},\"case_authorization\":{\"authorized_packs\":[\"oncology-tumor-board-governance\",\"molecular-tumor-board-governance\"],\"case_id\":\"pilot-case-d24ea002\",\"case_type\":\"clinical_tumor_board\",\"complete\":true,\"snapshot_at\":\"2026-12-04T23:00:08.077880+00:00\"},\"errors\":[],\"incomplete\":false,\"mismatch\":{\"detected\":false,\"unauthorized_packs\":[]},\"packs\":[{\"authorized_by_case\":true,\"pack_hash\":\"7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137\",\"pack_id\":\"oncology-tumor-board-governance\",\"role\":\"primary\",\"version\":\"1.1.1\"},{\"authorized_by_case\":true,\"pack_hash\":\"252e0aa4589f3a3738afa833694285eea3fee7fd225a9df74de31b9460e91769\",\"pack_id\":\"molecular-tumor-board-governance\",\"role\":\"participant\",\"version\":\"1.0.0\"}],\"schema_version\":\"attribution.v1\"},\"connectivity\":{\"consequences_acknowledged\":true,\"consequences_version\":\"connectivity_consequences.v1\",\"mode\":\"hybrid\",\"not_claimed\":[\"That no data left the host; this is an application-level mode, not firewall, DNS or OS enforcement.\",\"That an external path was technically blocked on a given turn unless a separate gate is cited.\",\"That the chosen mode was appropriate for the decision or that the decision was correct.\",\"That this block is a receipt by itself; it binds only as part of the chair-signed CDO.\"],\"policy_ceiling\":\"hybrid\",\"schema_version\":\"connectivity.v1\",\"selected_at\":\"2026-12-04T22:59:50.000000+00:00\",\"selected_by_actor_id\":\"prof-weber\",\"source\":\"studio_user_toggle\"},\"consent\":{\"authority_ref_kind\":\"fhir_consent\",\"consenter_id\":\"synthetic-consent-v3\",\"consenter_role\":\"patient\",\"fixture_only\":true,\"legal_basis\":\"Synthetic fixture consent; no real patient data or treatment.\",\"manager_uri\":null,\"note\":\"Synthetic fixture consent; not evidence of real patient consent or authorization.\",\"period\":null,\"policy_rule\":\"oncology-tumor-board-governance\",\"ref_hash\":\"7a5aa2d70f41c0a0c4b9df1215e5c29b3cab213d9861be382b6f6c959e5daeb9\",\"ref_id\":\"synthetic-consent-v3\",\"ref_kind\":\"fhir_consent\",\"scope\":\"clinical_tumor_board\",\"status_at_decision\":\"active\",\"subject_id\":\"P-PILOT-d24ea002\"},\"context_plan\":{},\"decision_chain\":{\"chain_id\":\"6aad6197b6b0bb99efb58508f53cd7b9471236c06aebeffe4a1828c21d23fc4a\",\"chain_key\":{\"case_id\":\"pilot-case-d24ea002\",\"environment_id\":\"env-default-001\",\"subject_id\":\"P-PILOT-d24ea002\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\",\"subject_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_links\":{},\"decision_plan\":{\"treatment_intent\":{\"expected_outcomes\":[{\"due_by\":\"2027-04-15T00:00:00+00:00\",\"signal_type\":\"clinical_observation\",\"what\":\"Toxicity review after cycle 2\"},{\"due_by\":\"2027-05-01T00:00:00+00:00\",\"signal_type\":\"imaging_response\",\"what\":\"Response assessment after 4 cycles\"}],\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"Pembrolizumab + platinum-based chemotherapy\"},\"structured_order\":{\"priority\":\"routine\"}}},\"deliberation_metrics\":{\"ai_contribution_count\":1,\"ai_contributions_by_role\":{\"generator\":1},\"ai_failure_count\":0,\"ai_failure_rate\":0.0,\"ai_response_seconds\":{\"median\":0.8,\"p95\":0.8,\"sample_size\":1},\"chair_override_rate\":0.0,\"computed_at\":\"2026-12-04T23:00:17.000000+00:00\",\"dissent_count\":1,\"dissent_rate\":0.25,\"ruling_counts\":{\"admit\":4},\"schema_version\":\"deliberation_metrics.v1\",\"session_duration_seconds\":25.0},\"environment\":{\"environment_id\":\"env-default-001\",\"parent_environment_id\":null,\"tenant_name\":\"Default Sovereign Environment\",\"tenant_type\":\"standard\"},\"human_decision\":{\"approval_type\":\"approved\",\"content\":{\"decision_details\":{\"decision_type\":\"clinical_recommendation\",\"expected_outcomes\":[{\"due_by\":\"2027-04-15T00:00:00+00:00\",\"signal_type\":\"clinical_observation\",\"what\":\"Toxicity review after cycle 2\"},{\"due_by\":\"2027-05-01T00:00:00+00:00\",\"signal_type\":\"imaging_response\",\"what\":\"Response assessment after 4 cycles\"}],\"plan\":\"Proceed with 4 cycles of adjuvant pembrolizumab plus platinum-based chemotherapy, starting 2027-03-01; review toxicity and response after cycle 2.\",\"rationale\":\"Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.\",\"recommendation\":\"Accept the AI suggestion: adjuvant pembrolizumab plus platinum-based chemotherapy for stage IIIA NSCLC with PD-L1 60%.\",\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"Pembrolizumab + platinum-based chemotherapy\"},\"structured_order\":{\"priority\":\"routine\"}},\"decision_type\":\"clinical_recommendation\",\"plan\":\"Proceed with 4 cycles of adjuvant pembrolizumab plus platinum-based chemotherapy, starting 2027-03-01; review toxicity and response after cycle 2.\",\"rationale\":\"Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.\",\"recommendation\":\"Accept the AI suggestion: adjuvant pembrolizumab plus platinum-based chemotherapy for stage IIIA NSCLC with PD-L1 60%.\"},\"decided_at\":\"2026-12-04T23:00:16.841759+00:00\",\"decision_owner_actor_id\":\"prof-weber\"},\"human_deliberation\":{\"alternatives\":[{\"alternative_id\":\"observation_with_interval_imaging\",\"content\":\"Observation with interval imaging instead of adjuvant systemic therapy.\",\"proposed_by\":\"chair\",\"reason_rejected\":\"Stage IIIA disease with PD-L1 60% favors adjuvant systemic therapy in this synthetic case; observation would delay treatment of high-risk disease.\",\"seq\":null}],\"dissent\":[{\"dissenter\":\"dr-synthetic-oncologist\",\"evidence\":{\"raised_on_proposal_seq\":2,\"resolution\":\"Chair approved adjuvant therapy; dissent preserved.\"},\"grounds\":\"Preferred observation with interval imaging because of potential toxicity; recorded for review.\",\"recorded_at\":\"2026-12-04T23:00:10.000000+00:00\",\"seq\":3}],\"follow_up\":[{\"commitment_id\":\"followup-synthetic-v3\",\"due_by\":\"2027-04-15T00:00:00+00:00\",\"expected_evidence\":{\"type\":\"toxicity_and_response_review\"},\"owner_actor_id\":\"prof-weber\",\"signal_type\":\"clinical_observation\",\"status\":\"open\",\"what\":\"Review treatment toxicity and response after cycle 2.\",\"window_end\":\"2027-04-15T00:00:00+00:00\",\"window_start\":\"2027-03-01T00:00:00+00:00\"}],\"participants\":[{\"actor_id\":\"prof-weber\",\"actor_type\":\"human\",\"joined_at\":\"2026-12-04T22:59:52.000000+00:00\",\"name\":\"Prof. Weber (synthetic fixture)\",\"role\":\"chair\",\"role_in_session\":\"chair\"},{\"actor_id\":\"dr-synthetic-oncologist\",\"actor_type\":\"human\",\"joined_at\":\"2026-12-04T22:59:52.500000+00:00\",\"name\":\"Synthetic Medical Oncology Consultant (fixture)\",\"role\":\"medical_oncologist\",\"role_in_session\":\"participant\"}],\"participants_hash\":\"240ac0efc9ddae5a5264f6341391534a84a9d9492f5112db19a4882827ddbddd\",\"proposals\":[{\"content\":\"Consider observation with interval imaging as an alternative to adjuvant systemic therapy.\",\"proposed_at\":\"2026-12-04T23:00:05.000000+00:00\",\"proposer\":\"dr-synthetic-oncologist\",\"seq\":2,\"source_ref\":{\"ref_id\":\"2\",\"ref_kind\":\"deliberation_message\",\"source_id\":\"transcript-a0edbbe64265\",\"source_type\":\"synthetic_transcript\"}}],\"rationale\":\"Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.\",\"transcript_artifact_id\":\"transcript-a0edbbe64265\",\"transcript_hash\":\"24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef\"},\"incomplete\":null,\"knowledge_state\":{\"captured_at\":\"2026-12-04T23:00:07.263673+00:00\",\"completeness_attestation\":{\"declared_universe_hash\":\"0780bc93cc563eb90f85bcc8ee283c88e102c94c09f8ca98c82e962644ba4884\",\"schema_version\":\"completeness_attestation.v1\",\"sequence\":[\"synthetic-doc-v3\"],\"source\":\"deterministic_rule\",\"terminal_marker\":\"artifact:artifact-0d3a3ea7c3e3\"},\"declared_universe\":{\"available_count\":1,\"expected_refs\":[\"synthetic-doc-v3\"],\"record_types\":[\"source_document\"],\"repositories\":[\"case_documents\"],\"retrieval_rules\":{\"scope\":\"case_documents_joined\"},\"retrieved_count\":1,\"time_window\":{\"end\":null,\"start\":null}},\"entries\":[{\"availability\":\"available\",\"content_hash\":\"e00d58f0b25bee55b8fa816128e36ddcd2371408b24ef35f780b3bce421a5ddf\",\"kind\":\"case_document\",\"metadata\":{\"document_id\":\"doc-synthetic-v3\",\"filename\":\"synthetic-oncology-report-v3.txt\",\"ref_id\":\"synthetic-doc-v3\",\"source\":\"synthetic\"},\"source\":\"case_documents\",\"version\":\"v3\"},{\"availability\":\"generated\",\"content_hash\":\"98751933a7516c661b1770036039993d2206258302a21ddd35c0bfd989942de2\",\"kind\":\"ai_output\",\"metadata\":{\"license\":\"synthetic\",\"model_class\":\"generative_model\",\"provider\":\"synthetic-local\",\"role\":\"generator\"},\"source\":\"synthetic-extractor-v1\",\"version\":\"2026.1\"}],\"external_state_hash\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"snapshot_hash\":\"d2c3ccba856eec622aeb8847cc510c2a6dc1615213777e24ac23e30ac22c9825\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"count\":2,\"domain\":\"healthcare\",\"id\":\"oncology-tumor-board-governance\",\"model_id\":\"synthetic-extractor-v1\",\"name\":\"Oncology Tumor Board Governance\",\"pack\":\"oncology-tumor-board-governance\",\"pack_hash\":\"7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137\",\"packs\":[\"oncology_tumor_board_governance\",\"molecular_tumor_board_governance\"],\"provider\":\"synthetic-local\",\"subject_type\":\"subject\",\"version\":\"1.1.1\"},\"pre_ai_assessment\":{\"plan_structured\":{\"biomarker\":\"PD-L1 60%\",\"diagnosis\":\"stage IIIA NSCLC\",\"proposed_regimen\":\"Pembrolizumab + platinum-based chemotherapy\",\"task\":\"oncology_tumor_board_review\"},\"plan_text\":\"Before seeing the AI output, review the synthetic pathology/molecular report for stage IIIA NSCLC, verify PD-L1 60%, and decide whether adjuvant pembrolizumab plus platinum is appropriate.\",\"recorded_at\":\"2026-12-04T22:59:52.358830+00:00\",\"recorded_by_actor_id\":\"prof-weber\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-12-04T22:59:52.358830+00:00\",\"committed_by_actor_id\":\"prof-weber\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"97d9712b39edd74878ccaadcbb18ed18c2334442f53126c51ee10c743d4469ad\",\"plan_structured\":{\"biomarker\":\"PD-L1 60%\",\"diagnosis\":\"stage IIIA NSCLC\",\"proposed_regimen\":\"Pembrolizumab + platinum-based chemotherapy\",\"task\":\"oncology_tumor_board_review\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"97d9712b39edd74878ccaadcbb18ed18c2334442f53126c51ee10c743d4469ad\",\"schema_version\":\"pre_ai_commitment.v1\"},\"presentation_state\":{\"captured_at\":\"2026-12-04T23:00:08.043189+00:00\",\"context_signal\":null,\"exposure_class\":null,\"independence_class\":\"UNEXPOSED\",\"interaction_events\":[],\"presentation_ref\":null,\"presented_at\":null,\"presented_to_actor_id\":null,\"schema_version\":\"presentation_state.v1\",\"source\":\"unknown\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"prof-weber\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"53a47c877895dd40962b4616da4ff1860a78243fb2edd366fa7f66dd10ebb8eb\",\"key_id\":\"5bd58d99-175e-4132-9e06-7c9b873da007\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"hybrid\",\"policy_require_anchor\":false,\"policy_require_both\":true,\"policy_suites\":[\"ed25519\",\"pure-ml-dsa-65\"],\"policy_updated_at\":\"2026-12-04T23:00:17.147812+00:00\",\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"53a47c877895dd40962b4616da4ff1860a78243fb2edd366fa7f66dd10ebb8eb\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"treatment_intent\":{\"expected_outcomes\":[{\"due_by\":\"2027-04-15T00:00:00+00:00\",\"signal_type\":\"clinical_observation\",\"what\":\"Toxicity review after cycle 2\"},{\"due_by\":\"2027-05-01T00:00:00+00:00\",\"signal_type\":\"imaging_response\",\"what\":\"Response assessment after 4 cycles\"}],\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"Pembrolizumab + platinum-based chemotherapy\"},\"structured_order\":{\"priority\":\"routine\"}},\"verifier_requirements\":{},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":null,\"version\":1}}",
   "cdo_payload_canonicalization": "sorted-keys-compact-rfc8785-subset",
   "chair": {
     "actor_id": "prof-weber",
     "key_id": "5bd58d99-175e-4132-9e06-7c9b873da007",
-    "public_key_b64": "SfH0ZCR+g3zFnD84k7lHSdTPL8Qsd9BqXVptMY8Tjmk=",
+    "public_key_b64": "CVh+CxlhuzvXs3Cc/IXKBe8xOscvKSufK6mCFK3Qa6w=",
     "signature_algorithm": "Ed25519"
   },
   "dqi": {
@@ -558,12 +665,12 @@
     "computed_at": "2026-12-04T23:00:17.147950+00:00",
     "frozen": true,
     "score": 0.8143,
-    "snapshot_hash": "4b78cd790b858244941a57f118238b4d07af9ef898ba40be6ee199161ad79b4b",
+    "snapshot_hash": "dd587b18186c0c167429b896209434f607ddb4f2210c5d73c1b6dbf2c89da124",
     "version": "dqi.v1"
   },
   "dqi_snapshot": {
     "artifact_id": "dqi-06507927f11e4850",
-    "content_hash": "4b78cd790b858244941a57f118238b4d07af9ef898ba40be6ee199161ad79b4b",
+    "content_hash": "dd587b18186c0c167429b896209434f607ddb4f2210c5d73c1b6dbf2c89da124",
     "payload": {
       "artifact_id_signed": "artifact-0d3a3ea7c3e3",
       "components": {
@@ -577,7 +684,7 @@
       },
       "computed_at": "2026-12-04T23:00:17.147950+00:00",
       "frozen_at": "2026-12-04T23:00:17.147812+00:00",
-      "input_hash": "c555bdd3eeae5a1c398f7d57cdaabd5afed8c0dbc32b1a855970a1a424f6fdcc",
+      "input_hash": "6178e3aa6c776b36cde795e5e0d86c9ba782f9973041202796eac9b32bfc9980",
       "schema_version": "dqi_snapshot.v1",
       "score": 0.8143,
       "version": "dqi.v1"
@@ -623,25 +730,25 @@
   "outcome": null,
   "outcome_receipt": null,
   "pq_co_signature": {
-    "key_bundle_sha256": "deb69dd98aa9488a755df6f535fc9f422e83c417132e4189373b641dc2a37e8d",
+    "key_bundle_sha256": "7507526dce13677b8a7a580329364009a654849e9e5c5066306e8498aaad6d41",
     "key_id": "challenge-v3-institution",
     "not_claimed": [
       "That the chair signed with a post-quantum key; the chair signs Ed25519.",
       "That the institution co-signature proves the decision was correct.",
       "That the co-signing key existed before a classical break unless it is anchored."
     ],
-    "public_key_b64": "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",
+    "public_key_b64": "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",
     "role": "institution",
     "schema_version": "pq_co_signature.v1",
-    "signature_b64": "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",
+    "signature_b64": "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",
     "signed_at": "2026-12-04T23:00:17.147812+00:00",
-    "signed_payload_hash": "c555bdd3eeae5a1c398f7d57cdaabd5afed8c0dbc32b1a855970a1a424f6fdcc",
+    "signed_payload_hash": "6178e3aa6c776b36cde795e5e0d86c9ba782f9973041202796eac9b32bfc9980",
     "suite": "pure-ml-dsa-65"
   },
   "receipt_id": "rcpt-44bae9dff0062210",
   "record": {
     "artifact_id": "artifact-0d3a3ea7c3e3",
-    "content_hash": "c555bdd3eeae5a1c398f7d57cdaabd5afed8c0dbc32b1a855970a1a424f6fdcc",
+    "content_hash": "6178e3aa6c776b36cde795e5e0d86c9ba782f9973041202796eac9b32bfc9980",
     "payload": {
       "actions": [],
       "agent_execution": {},
@@ -876,8 +983,10 @@
         "authority_ref_kind": "fhir_consent",
         "consenter_id": "synthetic-consent-v3",
         "consenter_role": "patient",
+        "fixture_only": true,
         "legal_basis": "Synthetic fixture consent; no real patient data or treatment.",
         "manager_uri": null,
+        "note": "Synthetic fixture consent; not evidence of real patient consent or authorization.",
         "period": null,
         "policy_rule": "oncology-tumor-board-governance",
         "ref_hash": "7a5aa2d70f41c0a0c4b9df1215e5c29b3cab213d9861be382b6f6c959e5daeb9",
@@ -913,25 +1022,54 @@
       },
       "decision_links": {},
       "decision_plan": {
-        "treatment_intent": null
+        "treatment_intent": {
+          "expected_outcomes": [
+            {
+              "due_by": "2027-04-15T00:00:00+00:00",
+              "signal_type": "clinical_observation",
+              "what": "Toxicity review after cycle 2"
+            },
+            {
+              "due_by": "2027-05-01T00:00:00+00:00",
+              "signal_type": "imaging_response",
+              "what": "Response assessment after 4 cycles"
+            }
+          ],
+          "recommended_at": "2026-12-04T23:00:16.841759+00:00",
+          "recommended_by_actor_id": "prof-weber",
+          "regimen": {
+            "cycles_planned": 4,
+            "expected_duration_days": 60,
+            "expected_start": "2027-03-01",
+            "intent": "adjuvant",
+            "name": "Pembrolizumab + platinum-based chemotherapy"
+          },
+          "structured_order": {
+            "priority": "routine"
+          }
+        }
       },
       "deliberation_metrics": {
-        "ai_contribution_count": 0,
-        "ai_contributions_by_role": {},
+        "ai_contribution_count": 1,
+        "ai_contributions_by_role": {
+          "generator": 1
+        },
         "ai_failure_count": 0,
         "ai_failure_rate": 0.0,
         "ai_response_seconds": {
-          "median": null,
-          "p95": null,
-          "sample_size": 0
+          "median": 0.8,
+          "p95": 0.8,
+          "sample_size": 1
         },
         "chair_override_rate": 0.0,
-        "computed_at": "2026-12-04T23:00:08.000585+00:00",
-        "dissent_count": 0,
-        "dissent_rate": 0.0,
-        "ruling_counts": {},
+        "computed_at": "2026-12-04T23:00:17.000000+00:00",
+        "dissent_count": 1,
+        "dissent_rate": 0.25,
+        "ruling_counts": {
+          "admit": 4
+        },
         "schema_version": "deliberation_metrics.v1",
-        "session_duration_seconds": 0.9
+        "session_duration_seconds": 25.0
       },
       "environment": {
         "environment_id": "env-default-001",
@@ -944,7 +1082,18 @@
         "content": {
           "decision_details": {
             "decision_type": "clinical_recommendation",
-            "expected_outcomes": [],
+            "expected_outcomes": [
+              {
+                "due_by": "2027-04-15T00:00:00+00:00",
+                "signal_type": "clinical_observation",
+                "what": "Toxicity review after cycle 2"
+              },
+              {
+                "due_by": "2027-05-01T00:00:00+00:00",
+                "signal_type": "imaging_response",
+                "what": "Response assessment after 4 cycles"
+              }
+            ],
             "plan": "Proceed with 4 cycles of adjuvant pembrolizumab plus platinum-based chemotherapy, starting 2027-03-01; review toxicity and response after cycle 2.",
             "rationale": "Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.",
             "recommendation": "Accept the AI suggestion: adjuvant pembrolizumab plus platinum-based chemotherapy for stage IIIA NSCLC with PD-L1 60%.",
@@ -970,9 +1119,42 @@
         "decision_owner_actor_id": "prof-weber"
       },
       "human_deliberation": {
-        "alternatives": [],
-        "dissent": [],
-        "follow_up": [],
+        "alternatives": [
+          {
+            "alternative_id": "observation_with_interval_imaging",
+            "content": "Observation with interval imaging instead of adjuvant systemic therapy.",
+            "proposed_by": "chair",
+            "reason_rejected": "Stage IIIA disease with PD-L1 60% favors adjuvant systemic therapy in this synthetic case; observation would delay treatment of high-risk disease.",
+            "seq": null
+          }
+        ],
+        "dissent": [
+          {
+            "dissenter": "dr-synthetic-oncologist",
+            "evidence": {
+              "raised_on_proposal_seq": 2,
+              "resolution": "Chair approved adjuvant therapy; dissent preserved."
+            },
+            "grounds": "Preferred observation with interval imaging because of potential toxicity; recorded for review.",
+            "recorded_at": "2026-12-04T23:00:10.000000+00:00",
+            "seq": 3
+          }
+        ],
+        "follow_up": [
+          {
+            "commitment_id": "followup-synthetic-v3",
+            "due_by": "2027-04-15T00:00:00+00:00",
+            "expected_evidence": {
+              "type": "toxicity_and_response_review"
+            },
+            "owner_actor_id": "prof-weber",
+            "signal_type": "clinical_observation",
+            "status": "open",
+            "what": "Review treatment toxicity and response after cycle 2.",
+            "window_end": "2027-04-15T00:00:00+00:00",
+            "window_start": "2027-03-01T00:00:00+00:00"
+          }
+        ],
         "participants": [
           {
             "actor_id": "prof-weber",
@@ -981,10 +1163,31 @@
             "name": "Prof. Weber (synthetic fixture)",
             "role": "chair",
             "role_in_session": "chair"
+          },
+          {
+            "actor_id": "dr-synthetic-oncologist",
+            "actor_type": "human",
+            "joined_at": "2026-12-04T22:59:52.500000+00:00",
+            "name": "Synthetic Medical Oncology Consultant (fixture)",
+            "role": "medical_oncologist",
+            "role_in_session": "participant"
           }
         ],
-        "participants_hash": "798362d808ac147cd6c83be2284368b27a7f8e838e9a6b1a9c59e85e9df2a42f",
-        "proposals": [],
+        "participants_hash": "240ac0efc9ddae5a5264f6341391534a84a9d9492f5112db19a4882827ddbddd",
+        "proposals": [
+          {
+            "content": "Consider observation with interval imaging as an alternative to adjuvant systemic therapy.",
+            "proposed_at": "2026-12-04T23:00:05.000000+00:00",
+            "proposer": "dr-synthetic-oncologist",
+            "seq": 2,
+            "source_ref": {
+              "ref_id": "2",
+              "ref_kind": "deliberation_message",
+              "source_id": "transcript-a0edbbe64265",
+              "source_type": "synthetic_transcript"
+            }
+          }
+        ],
         "rationale": "Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.",
         "transcript_artifact_id": "transcript-a0edbbe64265",
         "transcript_hash": "24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef"
@@ -1116,7 +1319,7 @@
         "algorithm": "ed25519",
         "attestation_claim": "chair_signed",
         "context": null,
-        "key_bundle_sha256": "07a9531057c3253d0470fee40633c25dfa8d1ad95e0a75c50c61f6c6da20b01d",
+        "key_bundle_sha256": "53a47c877895dd40962b4616da4ff1860a78243fb2edd366fa7f66dd10ebb8eb",
         "key_id": "5bd58d99-175e-4132-9e06-7c9b873da007",
         "param_set": "ed25519",
         "policy_archive_countersignature": "off",
@@ -1130,13 +1333,24 @@
         "policy_updated_at": "2026-12-04T23:00:17.147812+00:00",
         "policy_version": "2026-12-13",
         "prehash": "sha256",
-        "public_key_sha256": "07a9531057c3253d0470fee40633c25dfa8d1ad95e0a75c50c61f6c6da20b01d",
+        "public_key_sha256": "53a47c877895dd40962b4616da4ff1860a78243fb2edd366fa7f66dd10ebb8eb",
         "schema_version": "signature_requirements.v2",
         "signed_message": "cdo_hash",
         "suite": "ed25519"
       },
       "treatment_intent": {
-        "expected_outcomes": [],
+        "expected_outcomes": [
+          {
+            "due_by": "2027-04-15T00:00:00+00:00",
+            "signal_type": "clinical_observation",
+            "what": "Toxicity review after cycle 2"
+          },
+          {
+            "due_by": "2027-05-01T00:00:00+00:00",
+            "signal_type": "imaging_response",
+            "what": "Response assessment after 4 cycles"
+          }
+        ],
         "recommended_at": "2026-12-04T23:00:16.841759+00:00",
         "recommended_by_actor_id": "prof-weber",
         "regimen": {
@@ -1158,7 +1372,7 @@
         "version": 1
       }
     },
-    "payload_canonical": "{\"actions\":[],\"agent_execution\":{},\"ai_bom_ref\":{\"artifact_id\":\"aibom-336ada3df08c\",\"content_hash\":\"49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214\",\"schema_version\":\"2026.1\",\"session_id\":\"pilot-sess-d24ea002\"},\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"b5b3544eb5e65c9041c412970049d96f2a09ca74e32717ace81462a8ec61dd16\",\"nodes\":[{\"generated_at\":\"2026-12-04T23:00:08.179076+00:00\",\"input_hash\":\"e00d58f0b25bee55b8fa816128e36ddcd2371408b24ef35f780b3bce421a5ddf\",\"kind\":\"generative_model\",\"model\":\"synthetic-extractor-v1\",\"model_identity_attestation\":\"declared_model_id\",\"model_version\":\"2026.1\",\"node_id\":\"gen-001\",\"output_hash\":\"98751933a7516c661b1770036039993d2206258302a21ddd35c0bfd989942de2\",\"prompt_hash\":\"dac0501c49d79d832ddee0a0f383431cf625fff1dbfda6460e7a4f5590bd62e7\",\"provenance_source\":\"synthetic_fixture\",\"provider\":\"synthetic-local\",\"retrieval_set_hash\":null,\"system_prompt_hash\":\"8fe9eaafd2d04fc0d8ec3ea90f5ef05c71f9cbca6016b7faf8d9677380914629\",\"weights_digest\":null}]},\"ai_recommendation\":{\"content\":null,\"domain\":null,\"model_fingerprint\":{\"attestation_level\":\"declared_model_id\",\"declared_model_id\":\"synthetic-extractor-v1\",\"digest_pin\":\"unpinned\",\"expected_digest\":null,\"model_id\":\"synthetic-extractor-v1\",\"provider\":\"synthetic-local\",\"provider_checkpoint_id\":null,\"resolved_at\":\"2026-12-04T23:00:07.364307+00:00\",\"weights_digest\":null},\"pack_hash\":\"7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137\",\"pack_id\":\"oncology-tumor-board-governance\",\"pack_version\":\"1.1.1\",\"policies\":[{\"actions\":[{\"action\":\"record\",\"assertion\":null,\"message\":\"Molecular target recorded with evidence.\",\"priority\":null,\"severity\":null},{\"action\":\"assert\",\"assertion\":{\"confidence\":0.9,\"object\":\"{target}\",\"predicate\":\"has_molecular_target\",\"subject\":\"{case_id}\"},\"message\":null,\"priority\":null,\"severity\":null}],\"autonomy\":{\"level\":\"approve\"},\"confidence_threshold\":0.75,\"decision\":{\"explanation\":\"Molecular target recorded.\",\"severity\":\"high\",\"type\":\"record\"},\"name\":\"record_molecular_target\",\"policy_id\":\"record_molecular_target\",\"reason\":\"signals ['molecular_target_identified'] present\"},{\"actions\":[{\"action\":\"observe\",\"assertion\":null,\"message\":\"Verify organ function before targeted therapy.\",\"priority\":null,\"severity\":null}],\"autonomy\":{\"level\":\"observe\"},\"confidence_threshold\":0.6,\"decision\":{\"explanation\":\"Targeted therapy \u2014 verify organ function.\",\"severity\":\"medium\",\"type\":\"observe\"},\"name\":\"require_organ_function_for_targeted_therapy\",\"policy_id\":\"require_organ_function_for_targeted_therapy\",\"reason\":\"signals ['targeted_therapy_proposed'] present\"}],\"provenance_node_ids\":[\"gen-001\"],\"response\":\"Recommend pembrolizumab plus platinum for stage IIIA NSCLC with PD-L1 60%.\",\"signals\":{\"biomarker_referenced\":[\"PD-L1 60%\"],\"molecular_reviewed\":[\"PD-L1\"],\"molecular_target_identified\":[\"PD-L1 60%\"],\"staging_discussed\":[\"stage III\"],\"targeted_therapy_proposed\":[\"pembrolizumab\"]},\"trace\":null},\"attribution\":{\"authority\":{\"capability\":\"write\",\"checked_at\":\"2026-12-04T23:00:08.078090+00:00\",\"constraints\":{},\"delegable\":false,\"delegated_from\":null,\"grant_id\":\"grant-synthetic-v3\",\"granted_by\":null,\"mandate\":{\"algorithm\":\"Ed25519\",\"key_id\":\"a2dfb3c8128c0e95\",\"payload\":{\"capability\":\"write\",\"constraints\":{},\"delegable\":false,\"delegated_from\":null,\"environment_id\":\"env-default-001\",\"grant_id\":\"grant-synthetic-v3\",\"granted_by\":null,\"issued_at\":\"2026-12-04T23:00:00+00:00\",\"mandate_id\":\"mandate-0e1de5fe9eb94717\",\"operator_id\":null,\"policy_version\":\"platform.v1\",\"principal_id\":\"prof-weber\",\"purpose\":\"Synthetic oncology tumor-board decision (fixture)\",\"schema_version\":\"mandate.v1\",\"scope\":null,\"valid_from\":\"2026-12-04T23:00:00+00:00\",\"valid_until\":\"2027-12-04T23:00:00+00:00\"},\"payload_hash\":\"4f32de7f2b39b533dad16b064d702e30716165c50c1f7055fa971fd8197841ce\",\"schema_version\":\"agent-mandate.v1\",\"signature\":\"ed25519:Y1wuIfs5/G9+TUCmHEU9EmosfNeMC7Rr31um5EpTJbggH8rGWMZv+E8YbJrcjbdH2FWB4hyBLIhWUlmWF3WcAg==\",\"signer_public_key\":\"h/bEYUv4MXOWjEu/UdVi743a6vPuGXDMLepJa62s3oo=\"},\"mandate_hash\":\"a00c94b938d68fc0f7d9637de50b7f08ad4bd2d5c7b85f531c3f5b7cebc3c374\",\"mandate_id\":\"mandate-0e1de5fe9eb94717\",\"mandate_valid_from\":\"2026-12-04T23:00:00+00:00\",\"mandate_valid_until\":\"2027-12-04T23:00:00+00:00\",\"operator_id\":null,\"principal_id\":\"prof-weber\",\"purpose\":\"Synthetic oncology tumor-board decision (fixture)\",\"revoked_at\":null,\"scope\":null,\"status\":\"recorded\",\"valid_from\":\"2026-12-04T23:00:00+00:00\",\"valid_until\":\"2027-12-04T23:00:00+00:00\"},\"case_authorization\":{\"authorized_packs\":[\"oncology-tumor-board-governance\",\"molecular-tumor-board-governance\"],\"case_id\":\"pilot-case-d24ea002\",\"case_type\":\"clinical_tumor_board\",\"complete\":true,\"snapshot_at\":\"2026-12-04T23:00:08.077880+00:00\"},\"errors\":[],\"incomplete\":false,\"mismatch\":{\"detected\":false,\"unauthorized_packs\":[]},\"packs\":[{\"authorized_by_case\":true,\"pack_hash\":\"7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137\",\"pack_id\":\"oncology-tumor-board-governance\",\"role\":\"primary\",\"version\":\"1.1.1\"},{\"authorized_by_case\":true,\"pack_hash\":\"252e0aa4589f3a3738afa833694285eea3fee7fd225a9df74de31b9460e91769\",\"pack_id\":\"molecular-tumor-board-governance\",\"role\":\"participant\",\"version\":\"1.0.0\"}],\"schema_version\":\"attribution.v1\"},\"connectivity\":{\"consequences_acknowledged\":true,\"consequences_version\":\"connectivity_consequences.v1\",\"mode\":\"hybrid\",\"not_claimed\":[\"That no data left the host; this is an application-level mode, not firewall, DNS or OS enforcement.\",\"That an external path was technically blocked on a given turn unless a separate gate is cited.\",\"That the chosen mode was appropriate for the decision or that the decision was correct.\",\"That this block is a receipt by itself; it binds only as part of the chair-signed CDO.\"],\"policy_ceiling\":\"hybrid\",\"schema_version\":\"connectivity.v1\",\"selected_at\":\"2026-12-04T22:59:50.000000+00:00\",\"selected_by_actor_id\":\"prof-weber\",\"source\":\"studio_user_toggle\"},\"consent\":{\"authority_ref_kind\":\"fhir_consent\",\"consenter_id\":\"synthetic-consent-v3\",\"consenter_role\":\"patient\",\"legal_basis\":\"Synthetic fixture consent; no real patient data or treatment.\",\"manager_uri\":null,\"period\":null,\"policy_rule\":\"oncology-tumor-board-governance\",\"ref_hash\":\"7a5aa2d70f41c0a0c4b9df1215e5c29b3cab213d9861be382b6f6c959e5daeb9\",\"ref_id\":\"synthetic-consent-v3\",\"ref_kind\":\"fhir_consent\",\"scope\":\"clinical_tumor_board\",\"status_at_decision\":\"active\",\"subject_id\":\"P-PILOT-d24ea002\"},\"context_plan\":{},\"decision_chain\":{\"chain_id\":\"6aad6197b6b0bb99efb58508f53cd7b9471236c06aebeffe4a1828c21d23fc4a\",\"chain_key\":{\"case_id\":\"pilot-case-d24ea002\",\"environment_id\":\"env-default-001\",\"subject_id\":\"P-PILOT-d24ea002\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\",\"subject_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_links\":{},\"decision_plan\":{\"treatment_intent\":null},\"deliberation_metrics\":{\"ai_contribution_count\":0,\"ai_contributions_by_role\":{},\"ai_failure_count\":0,\"ai_failure_rate\":0.0,\"ai_response_seconds\":{\"median\":null,\"p95\":null,\"sample_size\":0},\"chair_override_rate\":0.0,\"computed_at\":\"2026-12-04T23:00:08.000585+00:00\",\"dissent_count\":0,\"dissent_rate\":0.0,\"ruling_counts\":{},\"schema_version\":\"deliberation_metrics.v1\",\"session_duration_seconds\":0.9},\"environment\":{\"environment_id\":\"env-default-001\",\"parent_environment_id\":null,\"tenant_name\":\"Default Sovereign Environment\",\"tenant_type\":\"standard\"},\"human_decision\":{\"approval_type\":\"approved\",\"content\":{\"decision_details\":{\"decision_type\":\"clinical_recommendation\",\"expected_outcomes\":[],\"plan\":\"Proceed with 4 cycles of adjuvant pembrolizumab plus platinum-based chemotherapy, starting 2027-03-01; review toxicity and response after cycle 2.\",\"rationale\":\"Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.\",\"recommendation\":\"Accept the AI suggestion: adjuvant pembrolizumab plus platinum-based chemotherapy for stage IIIA NSCLC with PD-L1 60%.\",\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"Pembrolizumab + platinum-based chemotherapy\"},\"structured_order\":{\"priority\":\"routine\"}},\"decision_type\":\"clinical_recommendation\",\"plan\":\"Proceed with 4 cycles of adjuvant pembrolizumab plus platinum-based chemotherapy, starting 2027-03-01; review toxicity and response after cycle 2.\",\"rationale\":\"Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.\",\"recommendation\":\"Accept the AI suggestion: adjuvant pembrolizumab plus platinum-based chemotherapy for stage IIIA NSCLC with PD-L1 60%.\"},\"decided_at\":\"2026-12-04T23:00:16.841759+00:00\",\"decision_owner_actor_id\":\"prof-weber\"},\"human_deliberation\":{\"alternatives\":[],\"dissent\":[],\"follow_up\":[],\"participants\":[{\"actor_id\":\"prof-weber\",\"actor_type\":\"human\",\"joined_at\":\"2026-12-04T22:59:52.000000+00:00\",\"name\":\"Prof. Weber (synthetic fixture)\",\"role\":\"chair\",\"role_in_session\":\"chair\"}],\"participants_hash\":\"798362d808ac147cd6c83be2284368b27a7f8e838e9a6b1a9c59e85e9df2a42f\",\"proposals\":[],\"rationale\":\"Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.\",\"transcript_artifact_id\":\"transcript-a0edbbe64265\",\"transcript_hash\":\"24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef\"},\"incomplete\":null,\"knowledge_state\":{\"captured_at\":\"2026-12-04T23:00:07.263673+00:00\",\"completeness_attestation\":{\"declared_universe_hash\":\"0780bc93cc563eb90f85bcc8ee283c88e102c94c09f8ca98c82e962644ba4884\",\"schema_version\":\"completeness_attestation.v1\",\"sequence\":[\"synthetic-doc-v3\"],\"source\":\"deterministic_rule\",\"terminal_marker\":\"artifact:artifact-0d3a3ea7c3e3\"},\"declared_universe\":{\"available_count\":1,\"expected_refs\":[\"synthetic-doc-v3\"],\"record_types\":[\"source_document\"],\"repositories\":[\"case_documents\"],\"retrieval_rules\":{\"scope\":\"case_documents_joined\"},\"retrieved_count\":1,\"time_window\":{\"end\":null,\"start\":null}},\"entries\":[{\"availability\":\"available\",\"content_hash\":\"e00d58f0b25bee55b8fa816128e36ddcd2371408b24ef35f780b3bce421a5ddf\",\"kind\":\"case_document\",\"metadata\":{\"document_id\":\"doc-synthetic-v3\",\"filename\":\"synthetic-oncology-report-v3.txt\",\"ref_id\":\"synthetic-doc-v3\",\"source\":\"synthetic\"},\"source\":\"case_documents\",\"version\":\"v3\"},{\"availability\":\"generated\",\"content_hash\":\"98751933a7516c661b1770036039993d2206258302a21ddd35c0bfd989942de2\",\"kind\":\"ai_output\",\"metadata\":{\"license\":\"synthetic\",\"model_class\":\"generative_model\",\"provider\":\"synthetic-local\",\"role\":\"generator\"},\"source\":\"synthetic-extractor-v1\",\"version\":\"2026.1\"}],\"external_state_hash\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"snapshot_hash\":\"d2c3ccba856eec622aeb8847cc510c2a6dc1615213777e24ac23e30ac22c9825\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"count\":2,\"domain\":\"healthcare\",\"id\":\"oncology-tumor-board-governance\",\"model_id\":\"synthetic-extractor-v1\",\"name\":\"Oncology Tumor Board Governance\",\"pack\":\"oncology-tumor-board-governance\",\"pack_hash\":\"7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137\",\"packs\":[\"oncology_tumor_board_governance\",\"molecular_tumor_board_governance\"],\"provider\":\"synthetic-local\",\"subject_type\":\"subject\",\"version\":\"1.1.1\"},\"pre_ai_assessment\":{\"plan_structured\":{\"biomarker\":\"PD-L1 60%\",\"diagnosis\":\"stage IIIA NSCLC\",\"proposed_regimen\":\"Pembrolizumab + platinum-based chemotherapy\",\"task\":\"oncology_tumor_board_review\"},\"plan_text\":\"Before seeing the AI output, review the synthetic pathology/molecular report for stage IIIA NSCLC, verify PD-L1 60%, and decide whether adjuvant pembrolizumab plus platinum is appropriate.\",\"recorded_at\":\"2026-12-04T22:59:52.358830+00:00\",\"recorded_by_actor_id\":\"prof-weber\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-12-04T22:59:52.358830+00:00\",\"committed_by_actor_id\":\"prof-weber\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"97d9712b39edd74878ccaadcbb18ed18c2334442f53126c51ee10c743d4469ad\",\"plan_structured\":{\"biomarker\":\"PD-L1 60%\",\"diagnosis\":\"stage IIIA NSCLC\",\"proposed_regimen\":\"Pembrolizumab + platinum-based chemotherapy\",\"task\":\"oncology_tumor_board_review\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"97d9712b39edd74878ccaadcbb18ed18c2334442f53126c51ee10c743d4469ad\",\"schema_version\":\"pre_ai_commitment.v1\"},\"presentation_state\":{\"captured_at\":\"2026-12-04T23:00:08.043189+00:00\",\"context_signal\":null,\"exposure_class\":null,\"independence_class\":\"UNEXPOSED\",\"interaction_events\":[],\"presentation_ref\":null,\"presented_at\":null,\"presented_to_actor_id\":null,\"schema_version\":\"presentation_state.v1\",\"source\":\"unknown\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"prof-weber\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"07a9531057c3253d0470fee40633c25dfa8d1ad95e0a75c50c61f6c6da20b01d\",\"key_id\":\"5bd58d99-175e-4132-9e06-7c9b873da007\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"hybrid\",\"policy_require_anchor\":false,\"policy_require_both\":true,\"policy_suites\":[\"ed25519\",\"pure-ml-dsa-65\"],\"policy_updated_at\":\"2026-12-04T23:00:17.147812+00:00\",\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"07a9531057c3253d0470fee40633c25dfa8d1ad95e0a75c50c61f6c6da20b01d\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"treatment_intent\":{\"expected_outcomes\":[],\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"Pembrolizumab + platinum-based chemotherapy\"},\"structured_order\":{\"priority\":\"routine\"}},\"verifier_requirements\":{},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":null,\"version\":1}}",
+    "payload_canonical": "{\"actions\":[],\"agent_execution\":{},\"ai_bom_ref\":{\"artifact_id\":\"aibom-336ada3df08c\",\"content_hash\":\"49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214\",\"schema_version\":\"2026.1\",\"session_id\":\"pilot-sess-d24ea002\"},\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"b5b3544eb5e65c9041c412970049d96f2a09ca74e32717ace81462a8ec61dd16\",\"nodes\":[{\"generated_at\":\"2026-12-04T23:00:08.179076+00:00\",\"input_hash\":\"e00d58f0b25bee55b8fa816128e36ddcd2371408b24ef35f780b3bce421a5ddf\",\"kind\":\"generative_model\",\"model\":\"synthetic-extractor-v1\",\"model_identity_attestation\":\"declared_model_id\",\"model_version\":\"2026.1\",\"node_id\":\"gen-001\",\"output_hash\":\"98751933a7516c661b1770036039993d2206258302a21ddd35c0bfd989942de2\",\"prompt_hash\":\"dac0501c49d79d832ddee0a0f383431cf625fff1dbfda6460e7a4f5590bd62e7\",\"provenance_source\":\"synthetic_fixture\",\"provider\":\"synthetic-local\",\"retrieval_set_hash\":null,\"system_prompt_hash\":\"8fe9eaafd2d04fc0d8ec3ea90f5ef05c71f9cbca6016b7faf8d9677380914629\",\"weights_digest\":null}]},\"ai_recommendation\":{\"content\":null,\"domain\":null,\"model_fingerprint\":{\"attestation_level\":\"declared_model_id\",\"declared_model_id\":\"synthetic-extractor-v1\",\"digest_pin\":\"unpinned\",\"expected_digest\":null,\"model_id\":\"synthetic-extractor-v1\",\"provider\":\"synthetic-local\",\"provider_checkpoint_id\":null,\"resolved_at\":\"2026-12-04T23:00:07.364307+00:00\",\"weights_digest\":null},\"pack_hash\":\"7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137\",\"pack_id\":\"oncology-tumor-board-governance\",\"pack_version\":\"1.1.1\",\"policies\":[{\"actions\":[{\"action\":\"record\",\"assertion\":null,\"message\":\"Molecular target recorded with evidence.\",\"priority\":null,\"severity\":null},{\"action\":\"assert\",\"assertion\":{\"confidence\":0.9,\"object\":\"{target}\",\"predicate\":\"has_molecular_target\",\"subject\":\"{case_id}\"},\"message\":null,\"priority\":null,\"severity\":null}],\"autonomy\":{\"level\":\"approve\"},\"confidence_threshold\":0.75,\"decision\":{\"explanation\":\"Molecular target recorded.\",\"severity\":\"high\",\"type\":\"record\"},\"name\":\"record_molecular_target\",\"policy_id\":\"record_molecular_target\",\"reason\":\"signals ['molecular_target_identified'] present\"},{\"actions\":[{\"action\":\"observe\",\"assertion\":null,\"message\":\"Verify organ function before targeted therapy.\",\"priority\":null,\"severity\":null}],\"autonomy\":{\"level\":\"observe\"},\"confidence_threshold\":0.6,\"decision\":{\"explanation\":\"Targeted therapy \u2014 verify organ function.\",\"severity\":\"medium\",\"type\":\"observe\"},\"name\":\"require_organ_function_for_targeted_therapy\",\"policy_id\":\"require_organ_function_for_targeted_therapy\",\"reason\":\"signals ['targeted_therapy_proposed'] present\"}],\"provenance_node_ids\":[\"gen-001\"],\"response\":\"Recommend pembrolizumab plus platinum for stage IIIA NSCLC with PD-L1 60%.\",\"signals\":{\"biomarker_referenced\":[\"PD-L1 60%\"],\"molecular_reviewed\":[\"PD-L1\"],\"molecular_target_identified\":[\"PD-L1 60%\"],\"staging_discussed\":[\"stage III\"],\"targeted_therapy_proposed\":[\"pembrolizumab\"]},\"trace\":null},\"attribution\":{\"authority\":{\"capability\":\"write\",\"checked_at\":\"2026-12-04T23:00:08.078090+00:00\",\"constraints\":{},\"delegable\":false,\"delegated_from\":null,\"grant_id\":\"grant-synthetic-v3\",\"granted_by\":null,\"mandate\":{\"algorithm\":\"Ed25519\",\"key_id\":\"a2dfb3c8128c0e95\",\"payload\":{\"capability\":\"write\",\"constraints\":{},\"delegable\":false,\"delegated_from\":null,\"environment_id\":\"env-default-001\",\"grant_id\":\"grant-synthetic-v3\",\"granted_by\":null,\"issued_at\":\"2026-12-04T23:00:00+00:00\",\"mandate_id\":\"mandate-0e1de5fe9eb94717\",\"operator_id\":null,\"policy_version\":\"platform.v1\",\"principal_id\":\"prof-weber\",\"purpose\":\"Synthetic oncology tumor-board decision (fixture)\",\"schema_version\":\"mandate.v1\",\"scope\":null,\"valid_from\":\"2026-12-04T23:00:00+00:00\",\"valid_until\":\"2027-12-04T23:00:00+00:00\"},\"payload_hash\":\"4f32de7f2b39b533dad16b064d702e30716165c50c1f7055fa971fd8197841ce\",\"schema_version\":\"agent-mandate.v1\",\"signature\":\"ed25519:Y1wuIfs5/G9+TUCmHEU9EmosfNeMC7Rr31um5EpTJbggH8rGWMZv+E8YbJrcjbdH2FWB4hyBLIhWUlmWF3WcAg==\",\"signer_public_key\":\"h/bEYUv4MXOWjEu/UdVi743a6vPuGXDMLepJa62s3oo=\"},\"mandate_hash\":\"a00c94b938d68fc0f7d9637de50b7f08ad4bd2d5c7b85f531c3f5b7cebc3c374\",\"mandate_id\":\"mandate-0e1de5fe9eb94717\",\"mandate_valid_from\":\"2026-12-04T23:00:00+00:00\",\"mandate_valid_until\":\"2027-12-04T23:00:00+00:00\",\"operator_id\":null,\"principal_id\":\"prof-weber\",\"purpose\":\"Synthetic oncology tumor-board decision (fixture)\",\"revoked_at\":null,\"scope\":null,\"status\":\"recorded\",\"valid_from\":\"2026-12-04T23:00:00+00:00\",\"valid_until\":\"2027-12-04T23:00:00+00:00\"},\"case_authorization\":{\"authorized_packs\":[\"oncology-tumor-board-governance\",\"molecular-tumor-board-governance\"],\"case_id\":\"pilot-case-d24ea002\",\"case_type\":\"clinical_tumor_board\",\"complete\":true,\"snapshot_at\":\"2026-12-04T23:00:08.077880+00:00\"},\"errors\":[],\"incomplete\":false,\"mismatch\":{\"detected\":false,\"unauthorized_packs\":[]},\"packs\":[{\"authorized_by_case\":true,\"pack_hash\":\"7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137\",\"pack_id\":\"oncology-tumor-board-governance\",\"role\":\"primary\",\"version\":\"1.1.1\"},{\"authorized_by_case\":true,\"pack_hash\":\"252e0aa4589f3a3738afa833694285eea3fee7fd225a9df74de31b9460e91769\",\"pack_id\":\"molecular-tumor-board-governance\",\"role\":\"participant\",\"version\":\"1.0.0\"}],\"schema_version\":\"attribution.v1\"},\"connectivity\":{\"consequences_acknowledged\":true,\"consequences_version\":\"connectivity_consequences.v1\",\"mode\":\"hybrid\",\"not_claimed\":[\"That no data left the host; this is an application-level mode, not firewall, DNS or OS enforcement.\",\"That an external path was technically blocked on a given turn unless a separate gate is cited.\",\"That the chosen mode was appropriate for the decision or that the decision was correct.\",\"That this block is a receipt by itself; it binds only as part of the chair-signed CDO.\"],\"policy_ceiling\":\"hybrid\",\"schema_version\":\"connectivity.v1\",\"selected_at\":\"2026-12-04T22:59:50.000000+00:00\",\"selected_by_actor_id\":\"prof-weber\",\"source\":\"studio_user_toggle\"},\"consent\":{\"authority_ref_kind\":\"fhir_consent\",\"consenter_id\":\"synthetic-consent-v3\",\"consenter_role\":\"patient\",\"fixture_only\":true,\"legal_basis\":\"Synthetic fixture consent; no real patient data or treatment.\",\"manager_uri\":null,\"note\":\"Synthetic fixture consent; not evidence of real patient consent or authorization.\",\"period\":null,\"policy_rule\":\"oncology-tumor-board-governance\",\"ref_hash\":\"7a5aa2d70f41c0a0c4b9df1215e5c29b3cab213d9861be382b6f6c959e5daeb9\",\"ref_id\":\"synthetic-consent-v3\",\"ref_kind\":\"fhir_consent\",\"scope\":\"clinical_tumor_board\",\"status_at_decision\":\"active\",\"subject_id\":\"P-PILOT-d24ea002\"},\"context_plan\":{},\"decision_chain\":{\"chain_id\":\"6aad6197b6b0bb99efb58508f53cd7b9471236c06aebeffe4a1828c21d23fc4a\",\"chain_key\":{\"case_id\":\"pilot-case-d24ea002\",\"environment_id\":\"env-default-001\",\"subject_id\":\"P-PILOT-d24ea002\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\",\"subject_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_links\":{},\"decision_plan\":{\"treatment_intent\":{\"expected_outcomes\":[{\"due_by\":\"2027-04-15T00:00:00+00:00\",\"signal_type\":\"clinical_observation\",\"what\":\"Toxicity review after cycle 2\"},{\"due_by\":\"2027-05-01T00:00:00+00:00\",\"signal_type\":\"imaging_response\",\"what\":\"Response assessment after 4 cycles\"}],\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"Pembrolizumab + platinum-based chemotherapy\"},\"structured_order\":{\"priority\":\"routine\"}}},\"deliberation_metrics\":{\"ai_contribution_count\":1,\"ai_contributions_by_role\":{\"generator\":1},\"ai_failure_count\":0,\"ai_failure_rate\":0.0,\"ai_response_seconds\":{\"median\":0.8,\"p95\":0.8,\"sample_size\":1},\"chair_override_rate\":0.0,\"computed_at\":\"2026-12-04T23:00:17.000000+00:00\",\"dissent_count\":1,\"dissent_rate\":0.25,\"ruling_counts\":{\"admit\":4},\"schema_version\":\"deliberation_metrics.v1\",\"session_duration_seconds\":25.0},\"environment\":{\"environment_id\":\"env-default-001\",\"parent_environment_id\":null,\"tenant_name\":\"Default Sovereign Environment\",\"tenant_type\":\"standard\"},\"human_decision\":{\"approval_type\":\"approved\",\"content\":{\"decision_details\":{\"decision_type\":\"clinical_recommendation\",\"expected_outcomes\":[{\"due_by\":\"2027-04-15T00:00:00+00:00\",\"signal_type\":\"clinical_observation\",\"what\":\"Toxicity review after cycle 2\"},{\"due_by\":\"2027-05-01T00:00:00+00:00\",\"signal_type\":\"imaging_response\",\"what\":\"Response assessment after 4 cycles\"}],\"plan\":\"Proceed with 4 cycles of adjuvant pembrolizumab plus platinum-based chemotherapy, starting 2027-03-01; review toxicity and response after cycle 2.\",\"rationale\":\"Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.\",\"recommendation\":\"Accept the AI suggestion: adjuvant pembrolizumab plus platinum-based chemotherapy for stage IIIA NSCLC with PD-L1 60%.\",\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"Pembrolizumab + platinum-based chemotherapy\"},\"structured_order\":{\"priority\":\"routine\"}},\"decision_type\":\"clinical_recommendation\",\"plan\":\"Proceed with 4 cycles of adjuvant pembrolizumab plus platinum-based chemotherapy, starting 2027-03-01; review toxicity and response after cycle 2.\",\"rationale\":\"Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.\",\"recommendation\":\"Accept the AI suggestion: adjuvant pembrolizumab plus platinum-based chemotherapy for stage IIIA NSCLC with PD-L1 60%.\"},\"decided_at\":\"2026-12-04T23:00:16.841759+00:00\",\"decision_owner_actor_id\":\"prof-weber\"},\"human_deliberation\":{\"alternatives\":[{\"alternative_id\":\"observation_with_interval_imaging\",\"content\":\"Observation with interval imaging instead of adjuvant systemic therapy.\",\"proposed_by\":\"chair\",\"reason_rejected\":\"Stage IIIA disease with PD-L1 60% favors adjuvant systemic therapy in this synthetic case; observation would delay treatment of high-risk disease.\",\"seq\":null}],\"dissent\":[{\"dissenter\":\"dr-synthetic-oncologist\",\"evidence\":{\"raised_on_proposal_seq\":2,\"resolution\":\"Chair approved adjuvant therapy; dissent preserved.\"},\"grounds\":\"Preferred observation with interval imaging because of potential toxicity; recorded for review.\",\"recorded_at\":\"2026-12-04T23:00:10.000000+00:00\",\"seq\":3}],\"follow_up\":[{\"commitment_id\":\"followup-synthetic-v3\",\"due_by\":\"2027-04-15T00:00:00+00:00\",\"expected_evidence\":{\"type\":\"toxicity_and_response_review\"},\"owner_actor_id\":\"prof-weber\",\"signal_type\":\"clinical_observation\",\"status\":\"open\",\"what\":\"Review treatment toxicity and response after cycle 2.\",\"window_end\":\"2027-04-15T00:00:00+00:00\",\"window_start\":\"2027-03-01T00:00:00+00:00\"}],\"participants\":[{\"actor_id\":\"prof-weber\",\"actor_type\":\"human\",\"joined_at\":\"2026-12-04T22:59:52.000000+00:00\",\"name\":\"Prof. Weber (synthetic fixture)\",\"role\":\"chair\",\"role_in_session\":\"chair\"},{\"actor_id\":\"dr-synthetic-oncologist\",\"actor_type\":\"human\",\"joined_at\":\"2026-12-04T22:59:52.500000+00:00\",\"name\":\"Synthetic Medical Oncology Consultant (fixture)\",\"role\":\"medical_oncologist\",\"role_in_session\":\"participant\"}],\"participants_hash\":\"240ac0efc9ddae5a5264f6341391534a84a9d9492f5112db19a4882827ddbddd\",\"proposals\":[{\"content\":\"Consider observation with interval imaging as an alternative to adjuvant systemic therapy.\",\"proposed_at\":\"2026-12-04T23:00:05.000000+00:00\",\"proposer\":\"dr-synthetic-oncologist\",\"seq\":2,\"source_ref\":{\"ref_id\":\"2\",\"ref_kind\":\"deliberation_message\",\"source_id\":\"transcript-a0edbbe64265\",\"source_type\":\"synthetic_transcript\"}}],\"rationale\":\"Synthetic chair review: the extraction matches the synthetic pathology/molecular report. Adjuvant pembrolizumab plus platinum is appropriate for this synthetic stage IIIA, PD-L1 60% case; observation alone was considered and rejected because of stage and biomarker profile.\",\"transcript_artifact_id\":\"transcript-a0edbbe64265\",\"transcript_hash\":\"24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef\"},\"incomplete\":null,\"knowledge_state\":{\"captured_at\":\"2026-12-04T23:00:07.263673+00:00\",\"completeness_attestation\":{\"declared_universe_hash\":\"0780bc93cc563eb90f85bcc8ee283c88e102c94c09f8ca98c82e962644ba4884\",\"schema_version\":\"completeness_attestation.v1\",\"sequence\":[\"synthetic-doc-v3\"],\"source\":\"deterministic_rule\",\"terminal_marker\":\"artifact:artifact-0d3a3ea7c3e3\"},\"declared_universe\":{\"available_count\":1,\"expected_refs\":[\"synthetic-doc-v3\"],\"record_types\":[\"source_document\"],\"repositories\":[\"case_documents\"],\"retrieval_rules\":{\"scope\":\"case_documents_joined\"},\"retrieved_count\":1,\"time_window\":{\"end\":null,\"start\":null}},\"entries\":[{\"availability\":\"available\",\"content_hash\":\"e00d58f0b25bee55b8fa816128e36ddcd2371408b24ef35f780b3bce421a5ddf\",\"kind\":\"case_document\",\"metadata\":{\"document_id\":\"doc-synthetic-v3\",\"filename\":\"synthetic-oncology-report-v3.txt\",\"ref_id\":\"synthetic-doc-v3\",\"source\":\"synthetic\"},\"source\":\"case_documents\",\"version\":\"v3\"},{\"availability\":\"generated\",\"content_hash\":\"98751933a7516c661b1770036039993d2206258302a21ddd35c0bfd989942de2\",\"kind\":\"ai_output\",\"metadata\":{\"license\":\"synthetic\",\"model_class\":\"generative_model\",\"provider\":\"synthetic-local\",\"role\":\"generator\"},\"source\":\"synthetic-extractor-v1\",\"version\":\"2026.1\"}],\"external_state_hash\":\"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\",\"snapshot_hash\":\"d2c3ccba856eec622aeb8847cc510c2a6dc1615213777e24ac23e30ac22c9825\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"count\":2,\"domain\":\"healthcare\",\"id\":\"oncology-tumor-board-governance\",\"model_id\":\"synthetic-extractor-v1\",\"name\":\"Oncology Tumor Board Governance\",\"pack\":\"oncology-tumor-board-governance\",\"pack_hash\":\"7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137\",\"packs\":[\"oncology_tumor_board_governance\",\"molecular_tumor_board_governance\"],\"provider\":\"synthetic-local\",\"subject_type\":\"subject\",\"version\":\"1.1.1\"},\"pre_ai_assessment\":{\"plan_structured\":{\"biomarker\":\"PD-L1 60%\",\"diagnosis\":\"stage IIIA NSCLC\",\"proposed_regimen\":\"Pembrolizumab + platinum-based chemotherapy\",\"task\":\"oncology_tumor_board_review\"},\"plan_text\":\"Before seeing the AI output, review the synthetic pathology/molecular report for stage IIIA NSCLC, verify PD-L1 60%, and decide whether adjuvant pembrolizumab plus platinum is appropriate.\",\"recorded_at\":\"2026-12-04T22:59:52.358830+00:00\",\"recorded_by_actor_id\":\"prof-weber\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-12-04T22:59:52.358830+00:00\",\"committed_by_actor_id\":\"prof-weber\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"97d9712b39edd74878ccaadcbb18ed18c2334442f53126c51ee10c743d4469ad\",\"plan_structured\":{\"biomarker\":\"PD-L1 60%\",\"diagnosis\":\"stage IIIA NSCLC\",\"proposed_regimen\":\"Pembrolizumab + platinum-based chemotherapy\",\"task\":\"oncology_tumor_board_review\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"97d9712b39edd74878ccaadcbb18ed18c2334442f53126c51ee10c743d4469ad\",\"schema_version\":\"pre_ai_commitment.v1\"},\"presentation_state\":{\"captured_at\":\"2026-12-04T23:00:08.043189+00:00\",\"context_signal\":null,\"exposure_class\":null,\"independence_class\":\"UNEXPOSED\",\"interaction_events\":[],\"presentation_ref\":null,\"presented_at\":null,\"presented_to_actor_id\":null,\"schema_version\":\"presentation_state.v1\",\"source\":\"unknown\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"prof-weber\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"53a47c877895dd40962b4616da4ff1860a78243fb2edd366fa7f66dd10ebb8eb\",\"key_id\":\"5bd58d99-175e-4132-9e06-7c9b873da007\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"hybrid\",\"policy_require_anchor\":false,\"policy_require_both\":true,\"policy_suites\":[\"ed25519\",\"pure-ml-dsa-65\"],\"policy_updated_at\":\"2026-12-04T23:00:17.147812+00:00\",\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"53a47c877895dd40962b4616da4ff1860a78243fb2edd366fa7f66dd10ebb8eb\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"treatment_intent\":{\"expected_outcomes\":[{\"due_by\":\"2027-04-15T00:00:00+00:00\",\"signal_type\":\"clinical_observation\",\"what\":\"Toxicity review after cycle 2\"},{\"due_by\":\"2027-05-01T00:00:00+00:00\",\"signal_type\":\"imaging_response\",\"what\":\"Response assessment after 4 cycles\"}],\"recommended_at\":\"2026-12-04T23:00:16.841759+00:00\",\"recommended_by_actor_id\":\"prof-weber\",\"regimen\":{\"cycles_planned\":4,\"expected_duration_days\":60,\"expected_start\":\"2027-03-01\",\"intent\":\"adjuvant\",\"name\":\"Pembrolizumab + platinum-based chemotherapy\"},\"structured_order\":{\"priority\":\"routine\"}},\"verifier_requirements\":{},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":null,\"version\":1}}",
     "payload_canonicalization": "sorted-keys-compact-rfc8785-subset"
   },
   "schema_version": "cdr.v1",
@@ -1166,7 +1380,7 @@
     "algorithm": "Ed25519",
     "body": {
       "action": {
-        "input_hash": "c555bdd3eeae5a1c398f7d57cdaabd5afed8c0dbc32b1a855970a1a424f6fdcc",
+        "input_hash": "6178e3aa6c776b36cde795e5e0d86c9ba782f9973041202796eac9b32bfc9980",
         "type": "governance_deliberation"
       },
       "context": {
@@ -1181,7 +1395,7 @@
       },
       "evidence": {
         "aibom_hash": "49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214",
-        "artifact_hash": "c555bdd3eeae5a1c398f7d57cdaabd5afed8c0dbc32b1a855970a1a424f6fdcc",
+        "artifact_hash": "6178e3aa6c776b36cde795e5e0d86c9ba782f9973041202796eac9b32bfc9980",
         "artifact_id": "artifact-0d3a3ea7c3e3"
       },
       "extensions": {
@@ -1193,7 +1407,7 @@
         "key_id": "5bd58d99-175e-4132-9e06-7c9b873da007",
         "metadata": {
           "completeness_attestation_hash": "fee53ec053e1b6241ea3b110e55ad784669f417cf4abddd4513d61e99822431b",
-          "dqi_snapshot_hash": "4b78cd790b858244941a57f118238b4d07af9ef898ba40be6ee199161ad79b4b",
+          "dqi_snapshot_hash": "dd587b18186c0c167429b896209434f607ddb4f2210c5d73c1b6dbf2c89da124",
           "signed_by_chair": true
         },
         "policy_id": "oncology-tumor-board-governance",
@@ -1204,10 +1418,10 @@
       },
       "proof": {
         "algorithm": "Ed25519",
-        "canonical_hash": "9ad7e9ee6a99dfb95a4790332cbef92048110955573726ce29bec9fc1785180d",
-        "merkle_root": "be9b687f2b3aff09a9ec564f0463ce66d071f6acb68300326958086400dc74b1",
-        "signature": "ed25519:9b9bO5R10myy3xhL58LS5D8YQocAnQ1V+M/bAGs2oIA/yFk6SZHEVOo80n7sSVUcMvsyDO1Vt1qt/4WDVQ8cCQ==",
-        "signer_public_key": "72+Vo9LPbPc9AWVhohjsHLzjlkLKaDAx1YG3jwO9gps="
+        "canonical_hash": "97f2dd9afb09ab4d4e99291fbbb10440cc6dfbc08badd30c7a1b58a31d8c2fc6",
+        "merkle_root": "1315e65e2857b29ec448090d9c26a371caf1dc1b66412fdd1cbba0b165f03339",
+        "signature": "ed25519:jmF83HkdGa9KXCRtmz9GAxZNu0/ueHyG6ycaeOLWylEAhMWv4BDKQer2f78r7CoGef4cx85BnOal+rbkQdqyAw==",
+        "signer_public_key": "3uHXivh/hYotQuGqFbvvKvEf6rQ4u7Zkw/KniAzwEww="
       },
       "receipt_id": "rcpt-44bae9dff0062210",
       "system_state": {
@@ -1218,9 +1432,9 @@
       },
       "version": "1.0"
     },
-    "body_canonical": "{\"action\":{\"input_hash\":\"c555bdd3eeae5a1c398f7d57cdaabd5afed8c0dbc32b1a855970a1a424f6fdcc\",\"type\":\"governance_deliberation\"},\"context\":{\"actor_id_hash\":\"c66a87e455c57de6225559880c2a7cec6084e2d333db304df5de9f286e3ee440\",\"actor_type\":\"deliberation_chair\",\"policy_id\":\"oncology-tumor-board-governance\",\"timestamp\":\"2026-12-04T23:00:17.149974+00:00\"},\"decision\":{\"confidence\":1.0,\"verdict\":\"attested\"},\"evidence\":{\"aibom_hash\":\"49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214\",\"artifact_hash\":\"c555bdd3eeae5a1c398f7d57cdaabd5afed8c0dbc32b1a855970a1a424f6fdcc\",\"artifact_id\":\"artifact-0d3a3ea7c3e3\"},\"extensions\":{\"actor_id\":\"prof-weber\",\"artifact_id\":\"artifact-0d3a3ea7c3e3\",\"audio_manifest_hash\":null,\"case_id\":\"pilot-case-d24ea002\",\"environment_id\":\"env-default-001\",\"key_id\":\"5bd58d99-175e-4132-9e06-7c9b873da007\",\"metadata\":{\"completeness_attestation_hash\":\"fee53ec053e1b6241ea3b110e55ad784669f417cf4abddd4513d61e99822431b\",\"dqi_snapshot_hash\":\"4b78cd790b858244941a57f118238b4d07af9ef898ba40be6ee199161ad79b4b\",\"signed_by_chair\":true},\"policy_id\":\"oncology-tumor-board-governance\",\"session_id\":\"pilot-sess-d24ea002\",\"subject_id\":\"P-PILOT-d24ea002\",\"trace_id\":\"1b1ffe67-bae1-4271-af24-d308f5ddcb66\",\"transcript_hash\":\"24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef\"},\"receipt_id\":\"rcpt-44bae9dff0062210\",\"system_state\":{\"agent_version\":\"2026.1\",\"aibom_id\":\"aibom-49b98707\",\"model_hash\":\"49b98707c1c64e5c\",\"model_name\":\"personavault-sovereign\"},\"version\":\"1.0\"}",
-    "signature": "ed25519:9b9bO5R10myy3xhL58LS5D8YQocAnQ1V+M/bAGs2oIA/yFk6SZHEVOo80n7sSVUcMvsyDO1Vt1qt/4WDVQ8cCQ==",
-    "signer_public_key": "72+Vo9LPbPc9AWVhohjsHLzjlkLKaDAx1YG3jwO9gps="
+    "body_canonical": "{\"action\":{\"input_hash\":\"6178e3aa6c776b36cde795e5e0d86c9ba782f9973041202796eac9b32bfc9980\",\"type\":\"governance_deliberation\"},\"context\":{\"actor_id_hash\":\"c66a87e455c57de6225559880c2a7cec6084e2d333db304df5de9f286e3ee440\",\"actor_type\":\"deliberation_chair\",\"policy_id\":\"oncology-tumor-board-governance\",\"timestamp\":\"2026-12-04T23:00:17.149974+00:00\"},\"decision\":{\"confidence\":1.0,\"verdict\":\"attested\"},\"evidence\":{\"aibom_hash\":\"49b98707c1c64e5ccb25dd3ca441a2362fdb8ef82a1569ac956bf89c55c13214\",\"artifact_hash\":\"6178e3aa6c776b36cde795e5e0d86c9ba782f9973041202796eac9b32bfc9980\",\"artifact_id\":\"artifact-0d3a3ea7c3e3\"},\"extensions\":{\"actor_id\":\"prof-weber\",\"artifact_id\":\"artifact-0d3a3ea7c3e3\",\"audio_manifest_hash\":null,\"case_id\":\"pilot-case-d24ea002\",\"environment_id\":\"env-default-001\",\"key_id\":\"5bd58d99-175e-4132-9e06-7c9b873da007\",\"metadata\":{\"completeness_attestation_hash\":\"fee53ec053e1b6241ea3b110e55ad784669f417cf4abddd4513d61e99822431b\",\"dqi_snapshot_hash\":\"dd587b18186c0c167429b896209434f607ddb4f2210c5d73c1b6dbf2c89da124\",\"signed_by_chair\":true},\"policy_id\":\"oncology-tumor-board-governance\",\"session_id\":\"pilot-sess-d24ea002\",\"subject_id\":\"P-PILOT-d24ea002\",\"trace_id\":\"1b1ffe67-bae1-4271-af24-d308f5ddcb66\",\"transcript_hash\":\"24ada28d874d86d08fe58605c4e51c1546c769b18dcf9c10db60110afe3df1ef\"},\"receipt_id\":\"rcpt-44bae9dff0062210\",\"system_state\":{\"agent_version\":\"2026.1\",\"aibom_id\":\"aibom-49b98707\",\"model_hash\":\"49b98707c1c64e5c\",\"model_name\":\"personavault-sovereign\"},\"version\":\"1.0\"}",
+    "signature": "ed25519:jmF83HkdGa9KXCRtmz9GAxZNu0/ueHyG6ycaeOLWylEAhMWv4BDKQer2f78r7CoGef4cx85BnOal+rbkQdqyAw==",
+    "signer_public_key": "3uHXivh/hYotQuGqFbvvKvEf6rQ4u7Zkw/KniAzwEww="
   },
   "transcript": {
     "artifact_id": "transcript-a0edbbe64265",

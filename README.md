@@ -22,6 +22,7 @@ This repository is the **public evidence layer** for PersonaVault: the papers, s
 | Trace how a learned belief came to exist | [Knowledge Provenance Graph](references/knowledge-provenance.md) |
 | See what a receipt proves and does not | [The horizontal claim](references/claim-boundaries.md) and [claim matrix](references/claim-matrix.md) |
 | See which AI-risk mitigations we report | [Mitigation register (PRIMER)](references/mitigation-register.md) |
+| Understand receipt status and mandatory quality gates | [Receipt quality specification](references/receipt-quality-specification.md) |
 | Compare our record shape with current self-improvement research | [Continual RSI research note](references/continual-rsi-research-note.md) |
 | See the record format for governed learned rules | [Attempted-change library](references/attempted-change-library.md) |
 | Verify something yourself | [Run the benchmark](#run-the-benchmark) or [challenge the verifier](#challenge-the-verifier) |

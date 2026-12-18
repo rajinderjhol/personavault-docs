@@ -1,0 +1,142 @@
+{
+  "advisories": {
+    "adequacy": [],
+    "completeness": []
+  },
+  "blockers": [],
+  "cdo_hash": "c555bdd3eeae5a1c398f7d57cdaabd5afed8c0dbc32b1a855970a1a424f6fdcc",
+  "governance": {
+    "attribution": {
+      "case_authorization_complete": true,
+      "incomplete": false,
+      "mismatch_detected": false,
+      "packs": [
+        {
+          "authorized_by_case": true,
+          "pack_hash": "7e6b61d460f6a1ad2f005ef42d45448b8d7e9e391ffc7559059f40f782ac6137",
+          "pack_id": "oncology-tumor-board-governance",
+          "version": "1.1.1"
+        },
+        {
+          "authorized_by_case": true,
+          "pack_hash": "252e0aa4589f3a3738afa833694285eea3fee7fd225a9df74de31b9460e91769",
+          "pack_id": "molecular-tumor-board-governance",
+          "version": "1.0.0"
+        }
+      ],
+      "present": true
+    },
+    "consent": {
+      "ref_hash": "7a5aa2d70f41c0a0c4b9df1215e5c29b3cab213d9861be382b6f6c959e5daeb9",
+      "ref_id": "synthetic-consent-v3",
+      "ref_kind": "fhir_consent",
+      "status_at_decision": "active",
+      "synthetic_fixture_marked": false
+    },
+    "deliberation_metrics": {
+      "ai_contribution_count": 0,
+      "ai_contributions_by_role": {},
+      "ai_failure_count": 0,
+      "ai_failure_rate": 0.0,
+      "ai_response_seconds": {
+        "median": null,
+        "p95": null,
+        "sample_size": 0
+      },
+      "chair_override_rate": 0.0,
+      "computed_at": "2026-12-04T23:00:08.000585+00:00",
+      "dissent_count": 0,
+      "dissent_rate": 0.0,
+      "ruling_counts": {},
+      "schema_version": "deliberation_metrics.v1",
+      "session_duration_seconds": 0.9
+    },
+    "human_decision": {
+      "alternatives": 0,
+      "approval_type": "approved",
+      "dissent": 0,
+      "participants": 1,
+      "plan_present": true,
+      "proposals": 0,
+      "recommendation_present": true
+    },
+    "pre_ai": {
+      "assessment_present": true,
+      "commitment_present": true
+    }
+  },
+  "limits": [
+    "Integrity and declared provenance, not clinical or factual correctness.",
+    "Identity is anchored only when a trusted signer anchor is supplied; otherwise UNPROVEN.",
+    "Browser verifiers fail closed on ML-DSA; use the Python verifier for PQ co-signatures.",
+    "A signature is not proof of clinical appropriateness, legal admissibility or regulatory compliance.",
+    "Completeness is relative to the declared evidence universe."
+  ],
+  "receipt_id": "rcpt-44bae9dff0062210",
+  "report_tool": "tools/receipt_status.py",
+  "schema_version": "receipt_status.v1",
+  "source_sha256": "9c49c8d309ce1d63826954a9f6537d844237f4271798e79d6ec377401eb6eb96",
+  "status": "verified",
+  "status_meaning": "integrity and mandatory governance/evidence gates passed",
+  "superseded_by": null,
+  "verification": {
+    "anchor_supplied": false,
+    "assurance_level": "key_bound",
+    "chair_signature": {
+      "algorithm": "Ed25519",
+      "check": "Ed25519 signature",
+      "verified": true
+    },
+    "failure": null,
+    "identity": "unproven",
+    "passed": [
+      "Signature requirements",
+      "Schema version",
+      "CDO hash",
+      "Environment binding",
+      "knowledge_state.snapshot_hash",
+      "knowledge_state.entries",
+      "knowledge_state.external_state_hash",
+      "presentation_state",
+      "connectivity",
+      "attribution",
+      "completeness_attestation",
+      "Provenance completeness",
+      "Consent reference (unresolved)",
+      "Attestation signed payload hash",
+      "Ed25519 signature",
+      "PQ co-signature (pure-ml-dsa-65)",
+      "System receipt signature",
+      "Frozen DQI snapshot",
+      "Execution evidence",
+      "Transcript hash",
+      "Transcript binding",
+      "Pre-AI commitment",
+      "Record hash",
+      "Record binding",
+      "Version chain",
+      "Attestation timestamp",
+      "AI provenance graph"
+    ],
+    "passed_checks": 27,
+    "policy_version": "2026-12-13",
+    "pq_co_signature": {
+      "check": "PQ co-signature (pure-ml-dsa-65)",
+      "policy_mode": "hybrid",
+      "present": true,
+      "role": "institution",
+      "suite": "pure-ml-dsa-65",
+      "verified": true
+    },
+    "ran": true,
+    "require_anchor": false,
+    "skipped": [
+      "Archive countersignature (absent)",
+      "Signer anchor (no anchor document supplied)",
+      "Audio manifest (none bound at signing)",
+      "Signed mandate (none bound at signing)",
+      "Outcome receipt (absent; decision may predate outcome)"
+    ],
+    "valid": true
+  }
+}
