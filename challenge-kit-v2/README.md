@@ -10,6 +10,20 @@ The v1 kit is the companion 18-check snapshot. This v2 kit exercises the
 verifier; the frozen v2 standalone HTML also reports 26 checks for this
 fixture.
 
+## Fixture provenance — adversarial test data, not a clinical record
+
+This v2 fixture is a synthetic adversarial verifier test vector generated
+from a pilot-acceptance test flow. It intentionally contains placeholder
+test content (including the pre-AI plan, human decision fields such as
+`recommendation`/`plan`, placeholder model identity and incomplete case
+authorization/packs). Those fields are **not** a valid clinical decision or
+treatment authorization and must not be interpreted as a product output.
+
+Use this kit to test the verifier's hash, signature, tamper-rejection and
+optional cdo.v2 checks. For a coherent hybrid PQ example see
+[`../challenge-kit-v3/README.md`](../challenge-kit-v3/README.md). The DQI
+score is documentation quality, not clinical quality or correctness.
+
 ## Kit files
 
 | File | Role |

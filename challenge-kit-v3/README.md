@@ -11,6 +11,23 @@ co-signature over the same canonical CDO and CDO hash. The signed
 `signature_requirements.v2` block declares `policy_mode: hybrid`,
 `policy_suites: [ed25519, pure-ml-dsa-65]`, and `policy_require_both: true`.
 
+## Fixture provenance — synthetic verifier test vector, not a clinical record
+
+This receipt is synthetic test data. It is **not** a real patient record, a
+clinical recommendation, a treatment authorization or a compliance
+certificate. It exists to exercise the offline verifier: hashes, Ed25519
+signature, pure ML-DSA-65 co-signature, tamper rejection and the optional
+cdo.v2 checks.
+
+The record is internally coherent for a synthetic oncology case and carries
+a declared synthetic model (`synthetic-extractor-v1`), a synthetic source
+document, authorized pack hashes, a synthetic consent reference, a recorded
+mandate and acknowledged connectivity. The DQI score is a
+**documentation-quality score** (completeness, coherence, rationale depth,
+temporal integrity, knowledge adequacy), not a clinical quality, outcome or
+correctness measure. A valid verifier result proves integrity and declared
+provenance, not that any clinical decision is right.
+
 The Ed25519 signature and ML-DSA co-signature are **two signatures, two
 roles** — not a post-quantum chair signature. The fixture reports
 `ASSURANCE: key_bound`; identity remains `UNPROVEN` without a supplied
@@ -75,7 +92,8 @@ at `PQ co-signature`.
 
 The same limits as v1/v2 apply: integrity and declared provenance, not
 clinical or factual correctness, execution, completeness, signer identity
-without a trusted anchor, or court admissibility. It does not make the
+without a trusted anchor, or court admissibility. The synthetic case is
+coherent but is not medical advice or evidence of clinical validity. It does not make the
 chair signature post-quantum; the chair signs Ed25519 and the institution
 co-signs with ML-DSA-65. Browser verification of ML-DSA is not available;
 “post-quantum” is not claimed as verified in every verifier.
