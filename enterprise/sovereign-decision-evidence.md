@@ -124,7 +124,7 @@ cd challenge-kit
 shasum -a 256 -c CHECKSUMS.sha256
 
 # 2. Open verify_cdr_standalone.html with no network connection.
-#    Load receipt-valid.json   -> DECISION INTEGRITY: VALID (16 pass-labels)
+#    Load receipt-valid.json   -> DECISION INTEGRITY: VALID (18 pass-labels)
 #    Load receipt-tampered.json -> fails at knowledge_state.entry.content_hash
 
 # 3. Reproduce the benchmark's artifact-class results.

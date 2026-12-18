@@ -17,15 +17,16 @@ python verifier/verify_cdr.py challenge-kit/receipt-tampered.json
 
 python verifier/verify_cdr.py challenge-kit-v2/receipt-valid.json
 # current verifier: 26 checks on the cdo.v2 fixture
+# see ../challenge-kit-v2/README.md for the v2 kit details
 
 python verifier/verify_cdr.py challenge-kit/receipt-valid.json \\
   --anchor verifier/anchor-example.json --require-anchor
 # IDENTITY: CHAIR ANCHORED (under the supplied anchor)
 ```
 
-The frozen v1 HTML snapshot reports its historical 16-check count. The
-current verifier reports 18 checks on the same v1 fixture because checks
-were added after the frozen snapshot was cut. Both numbers are expected.
+The frozen v1 HTML and the current verifier both report 18 checks on
+the v1 fixture; the frozen v2 HTML and current verifier report 26 checks
+on the `cdo.v2` fixture.
 
 ## Anchor example
 

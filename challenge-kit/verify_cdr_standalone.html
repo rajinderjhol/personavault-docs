@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PersonaVault — Offline CDR Verifier</title>
+<title>Independent Verifier Challenge Kit</title>
 <style>
   :root { color-scheme: light dark; }
   body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; background: #0f1115; color: #e6e8ec; }
@@ -29,14 +29,28 @@
   code { background: #12151b; padding: 1px 5px; border-radius: 4px; }
   .notice { font-size: 13px; color: #9aa3b2; border-left: 3px solid #2f6fed; padding-left: 12px; margin-top: 18px; }
   .contact { font-size: 12px; color: #9aa3b2; border-top: 1px solid #2a2f3a; padding-top: 14px; margin-top: 24px; }
+  .trust-row { padding: 8px 0; border-bottom: 1px solid #242833; }
+  .trust-row:last-child { border-bottom: 0; }
+  .trust-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .trust-label { font-weight: 600; }
+  .trust-status { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+  .trust-status.ok { color: #7ee2a8; }
+  .trust-status.warn { color: #e6c07b; }
+  .trust-status.bad { color: #ff9aa2; }
+  .trust-status.neutral { color: #c7cdd8; }
+  .trust-detail { font-size: 12px; color: #9aa3b2; margin-top: 3px; line-height: 1.45; }
+  .trust-facts { font-size: 12px; color: #c7cdd8; margin-top: 8px; display: grid; gap: 4px; }
+  .trust-fact { display: grid; grid-template-columns: minmax(140px, 190px) 1fr; gap: 8px; }
+  .trust-fact span:first-child { color: #9aa3b2; }
+  .cardTitle { font-weight: 600; margin-bottom: 6px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>PersonaVault — Independent Verifier Challenge Kit</h1>
+  <h1>Independent Verifier Challenge Kit</h1>
   <div class="sub">Nothing is uploaded. All checks run in this browser, with no network access,
   no account, and no trust in PersonaVault. Open the two supplied receipts: the valid one
-  passes; the one-byte-tampered one fails at the content hash.</div>
+  passes; the one-byte-tampered one fails at the CDO integrity check.</div>
 
   <div class="card">
     <label for="file">Load a CDR document (<code>receipt.cdr.json</code>)</label>
@@ -49,17 +63,25 @@
   <div id="result"></div>
 
   <div class="notice">
-    <strong>What this proves.</strong> The record's bytes are unchanged since the chair signed
-    them; the chair's key produced the signature; the frozen DQI snapshot and any signed
+    <strong>What this proves.</strong> The record's bytes are unchanged since the
+    embedded key signed them; that key produced the signature. This 3-file kit has
+    no signer-anchor input, so identity is unbound: it proves bytes and signature,
+    not that the key belongs to the named chair. The frozen DQI snapshot and any signed
     mandate or outcome receipt are bound to this exact decision.
     <br><br>
     <strong>What this does not prove.</strong> Integrity is not adequacy. This verifier does
     not re-execute the decision path, does not check that the recorded claim matches its
     source span or its operative order, does not check that consent was current, does not
     carry an independent receiver's attestation, and does not prove that no receipt is
-    missing. It also does not prove clinical correctness, that the evidence was true, or
+    missing. It also does not prove substantive or legal correctness, that the evidence was true, or
     that an outcome was accurately reported. Those are separate questions, and this page
     makes no claim about them.
+    <br><br>
+    <strong>Record properties and statutory presumptions.</strong> Under Singapore,
+    signed, canonical and timestamped record properties can be structured to engage
+    Evidence Act s 116A / Electronic Transactions Act ss 17–19; admission and weight
+    are for the court or tribunal. This is legal information, not legal advice; a
+    Singapore-qualified practitioner should confirm scope before external use.
     <br><br>
     <strong>Why the review panels are advisory.</strong> If a contradiction failed the
     receipt, an operator would be tempted to suppress it and lose the immutable record.
@@ -69,7 +91,7 @@
     <strong>A concrete example in the supplied valid receipt.</strong> Its adopted item says
     “Recommend targeted therapy as the primary treatment option”, while the operative order
     names <code>carboplatin</code>, and the pre-AI commitment's structured plan is empty.
-    All 16 checks still pass. That is the exact boundary between byte integrity and
+    All 18 checks still pass. That is the exact boundary between byte integrity and
     semantic adequacy — not a defect in the verifier, but a limit it states rather than hides.
   </div>
 
@@ -110,6 +132,9 @@ const AVAIL = new Set([
 ]);
 const EVIDENCE_KINDS = new Set([
   'case_document', 'policy', 'clinical_record', 'guideline', 'precedent', 'context',
+]);
+const SUPPORTED_CANONICALIZATIONS = new Set([
+  'sorted-keys-compact-rfc8785-subset',
 ]);
 
 class VerifyFailure extends Error {
@@ -157,6 +182,16 @@ async function verifyInclusion(chunkHash, path, root) {
   return current === root;
 }
 
+function compareCodePoints(a, b) {
+  const ac = Array.from(a, (ch) => ch.codePointAt(0));
+  const bc = Array.from(b, (ch) => ch.codePointAt(0));
+  const n = Math.min(ac.length, bc.length);
+  for (let i = 0; i < n; i++) {
+    if (ac[i] !== bc[i]) return ac[i] - bc[i];
+  }
+  return ac.length - bc.length;
+}
+
 function canonicalize(value) {
   if (value === null || value === undefined) return 'null';
   if (typeof value === 'string') return JSON.stringify(value);
@@ -167,7 +202,7 @@ function canonicalize(value) {
   }
   if (Array.isArray(value)) return '[' + value.map(canonicalize).join(',') + ']';
   if (typeof value === 'object') {
-    const keys = Object.keys(value).sort();
+    const keys = Object.keys(value).sort(compareCodePoints);
     return '{' + keys.map((k) => JSON.stringify(k) + ':' + canonicalize(value[k])).join(',') + '}';
   }
   fail('Canonicalization', 'unsupported value type');
@@ -181,13 +216,28 @@ async function sha256Hex(text) {
 async function canonicalHash(value) { return sha256Hex(canonicalize(value)); }
 
 function b64ToBytes(s) {
-  const bin = atob(s);
+  if (typeof s !== 'string' || !s) {
+    fail('Base64', 'missing or non-string base64 value');
+  }
+  const cleaned = s.replace(/\s+/g, '');
+  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(cleaned) || cleaned.length % 4 !== 0) {
+    fail('Base64', 'value is not standard padded base64');
+  }
+  let bin;
+  try {
+    bin = atob(cleaned);
+  } catch (e) {
+    fail('Base64', 'value is not valid base64');
+  }
   const out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
 }
 
 async function verifyEd25519(publicKeyB64, signatureBytes, messageBytes, check) {
+  if (!crypto || !crypto.subtle) {
+    fail(check, 'this browser does not expose Web Crypto; use a current browser or the Python verifier');
+  }
   try {
     const key = await crypto.subtle.importKey(
       'raw', b64ToBytes(publicKeyB64), { name: 'Ed25519' }, false, ['verify'],
@@ -196,6 +246,9 @@ async function verifyEd25519(publicKeyB64, signatureBytes, messageBytes, check) 
     if (!ok) fail(check, 'signature does not verify against the provided public key');
   } catch (e) {
     if (e instanceof VerifyFailure) throw e;
+    if (e && (e.name === 'NotSupportedError' || /Ed25519/i.test(String(e.message || '')))) {
+      fail(check, 'this browser does not support Ed25519 verification; use a current browser or the Python verifier');
+    }
     fail(check, String(e && e.message ? e.message : e));
   }
 }
@@ -210,7 +263,13 @@ function verifierRequirements(cdo) {
 }
 
 /** Standalone mandate envelope verification (mirrors tools/verify_mandate.py). */
-async function verifyMandate(envelope) {
+function parseIsoMillis(value) {
+  if (typeof value !== 'string' || !value) return null;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+async function verifyMandate(envelope, atMs = null) {
   const errors = [];
   if (!envelope || envelope.schema_version !== 'agent-mandate.v1') errors.push('unsupported envelope schema');
   const payload = (envelope && envelope.payload) || {};
@@ -228,7 +287,9 @@ async function verifyMandate(envelope) {
       errors.push(e.reason || String(e.message || e));
     }
   }
-  const now = Date.now();
+  // Check the mandate's validity at the signing time, not "now": a sealed
+  // historical record must verify even after the mandate has expired.
+  const now = atMs === null ? Date.now() : atMs;
   if (payload.valid_from && Date.parse(payload.valid_from) > now) errors.push('mandate not yet active');
   if (payload.valid_until && Date.parse(payload.valid_until) < now) errors.push('mandate expired');
   return { valid: errors.length === 0, errors };
@@ -295,7 +356,10 @@ async function verifySystemBindings(receipt, cdoHash, passed, skipped) {
     if ((envelope.payload || {}).mandate_id !== mandateId) {
       fail('Signed mandate', 'mandate id mismatch between receipt and envelope');
     }
-    const result = await verifyMandate(envelope);
+    const sysBody = ((receipt.system_receipt || {}).body || {});
+    const signingMs = parseIsoMillis(((sysBody.context || {}).timestamp))
+      || parseIsoMillis((receipt.attestation || {}).attested_at);
+    const result = await verifyMandate(envelope, signingMs);
     if (!result.valid) fail('Signed mandate', result.errors.join('; '));
     passed.push('Signed mandate');
   }
@@ -352,11 +416,39 @@ async function verifyReceipt(receipt) {
     passed.push('Schema version');
 
     const canonicalStr = receipt.cdo_payload_canonical;
-    const cdoHash = typeof canonicalStr === 'string'
-      ? await sha256Hex(canonicalStr)
-      : await canonicalHash(cdo);
+    if (typeof canonicalStr !== 'string') {
+      fail('CDO canonicalization',
+        'legacy record without cdo_payload_canonical; use the Python verifier');
+    }
+    if (!SUPPORTED_CANONICALIZATIONS.has(receipt.cdo_payload_canonicalization)) {
+      fail('CDO canonicalization', 'unsupported or missing cdo_payload_canonicalization');
+    }
+    const cdoHash = await sha256Hex(canonicalStr);
+    if (typeof canonicalStr === 'string') {
+      // The canonical string is what was signed; `cdo` is what every
+      // downstream check reads. They must describe the same object.
+      let parsed;
+      try { parsed = JSON.parse(canonicalStr); }
+      catch { fail('CDO hash', 'cdo_payload_canonical is not valid JSON'); }
+      if (canonicalize(parsed) !== canonicalize(cdo)) {
+        fail('CDO hash', 'cdo_payload does not match cdo_payload_canonical');
+      }
+    }
     if (cdoHash !== receipt.cdo_hash) fail('CDO hash', 'recomputed hash does not match receipt');
     passed.push('CDO hash');
+
+    // Environment binding: the top-level, CDO and signed system extension
+    // must not disagree. One authoritative source per field is the rule.
+    const envValues = new Set([
+      receipt.environment_id,
+      ((cdo.environment || {}).environment_id),
+      ((((receipt.system_receipt || {}).body || {}).extensions || {}).environment_id),
+    ].filter((v) => v !== undefined && v !== null && v !== ''));
+    if (envValues.size > 1) {
+      fail('Environment binding',
+        'environment ids disagree: ' + Array.from(envValues).sort().join(', '));
+    }
+    passed.push('Environment binding');
 
     const ks = cdo.knowledge_state || {};
     const entries = ks.entries || [];
@@ -403,8 +495,9 @@ async function verifyReceipt(receipt) {
         }
         const root = await merkleRoot(hashes);
         if (root !== le.canonical_root) fail('Local evidence', 'canonical root mismatch');
-        const idx = le.chunk_index || 0;
-        if (!await verifyInclusion(hashes[idx] || '', le.inclusion_proof || [], le.canonical_root || '')) {
+        const idx = Number.isInteger(le.chunk_index) ? le.chunk_index : 0;
+        if (idx < 0 || idx >= hashes.length) fail('Local evidence', 'chunk_index is out of range');
+        if (!await verifyInclusion(hashes[idx], le.inclusion_proof || [], le.canonical_root || '')) {
           fail('Local evidence', 'Merkle inclusion proof failed');
         }
         if (!String(le.signature || '').startsWith('ed25519:')) {
@@ -438,7 +531,7 @@ async function verifyReceipt(receipt) {
 
     const consent = cdo.consent || {};
     if (consent.ref_kind === 'fhir_consent') {
-      if (['inactive', 'revoked', 'rejected'].includes(consent.status_at_decision)) {
+      if (consent.status_at_decision !== 'active') {
         fail('Consent', `consent status at decision was ${consent.status_at_decision}`);
       }
       passed.push(consent.ref_hash ? 'Consent reference (unresolved)' : 'Consent reference');
@@ -470,8 +563,16 @@ async function verifyReceipt(receipt) {
       if (audioManifest.content_hash !== audioClaim) {
         fail('Audio manifest', 'manifest hash does not match the signed receipt binding');
       }
+      if (payload.captures !== undefined && !Array.isArray(payload.captures)) {
+        fail('Audio manifest', 'captures is not an array');
+      }
       let segments = [];
-      for (const cap of (payload.captures || [])) segments = segments.concat(cap.segments || []);
+      for (const cap of (payload.captures || [])) {
+        if (!cap || !Array.isArray(cap.segments)) {
+          fail('Audio manifest', 'a capture is missing its segments array');
+        }
+        segments = segments.concat(cap.segments);
+      }
       for (const seg of segments) {
         if (!seg.audio_hash || String(seg.audio_hash).length !== 64) {
           fail('Audio manifest', 'a segment is missing its sha256 audio_hash');
@@ -547,6 +648,13 @@ async function verifyReceipt(receipt) {
         }
       }
       passed.push('Record hash');
+
+      if (record.payload !== undefined && record.payload !== null) {
+        if (canonicalize(record.payload) !== canonicalize(cdo)) {
+          fail('Record binding', 'record.payload does not match cdo_payload');
+        }
+        passed.push('Record binding');
+      }
     }
 
     const vc = receipt.version_chain || cdo.version_chain || {};
@@ -560,8 +668,14 @@ async function verifyReceipt(receipt) {
 
     const attestedAt = att.attested_at;
     if (!attestedAt) fail('Attestation timestamp', 'attestation.attested_at is missing from the CDR');
+    const attestedMs = parseIsoMillis(attestedAt);
+    if (attestedMs === null) fail('Attestation timestamp', 'attestation.attested_at is not ISO 8601');
     const decidedAt = ((cdo.human_decision || {}).decided_at);
-    if (decidedAt && attestedAt < decidedAt) fail('Attestation timestamp', 'attested_at is before decided_at');
+    if (decidedAt) {
+      const decidedMs = parseIsoMillis(decidedAt);
+      if (decidedMs === null) fail('Attestation timestamp', 'human_decision.decided_at is not ISO 8601');
+      if (attestedMs < decidedMs) fail('Attestation timestamp', 'attested_at is before decided_at');
+    }
     passed.push('Attestation timestamp');
 
     const provenance = cdo.ai_provenance || {};
@@ -728,14 +842,231 @@ function auditCompleteness(receipt) {
     jsonBox.value = await f.text();
   });
 
-  function render(v, reviews) {
+  const hasValue = (value) => {
+    if (value === null || value === undefined) return false;
+    if (typeof value === 'string') return value.trim().length > 0;
+    if (Array.isArray(value)) return value.length > 0;
+    if (typeof value === 'object') return Object.keys(value).length > 0;
+    return Boolean(value);
+  };
+
+  const shortHash = (value, n) => {
+    if (!value) return '';
+    const size = n || 20;
+    return value.length > size ? value.slice(0, size) + '…' : value;
+  };
+
+  const trustDimensions = (v, receipt) => {
+    const cdo = (receipt && receipt.cdo_payload) || {};
+    const passed = Array.isArray(v.passed) ? v.passed : [];
+    const skipped = Array.isArray(v.skipped) ? v.skipped : [];
+    const consent = cdo.consent || {};
+    const authority = (cdo.attribution && cdo.attribution.authority) || {};
+    const docMandate = receipt.mandate || {};
+    const attrMandate = authority.mandate;
+    const referencedDocument = consent.ref_id
+      ? String(consent.authority_ref_kind || consent.ref_kind || 'authority').replace(/[_-]+/g, ' ')
+        + ' · ' + String(consent.ref_id)
+      : null;
+    const signedMandateId = authority.mandate_id || docMandate.mandate_id
+      || (attrMandate && typeof attrMandate === 'object' && attrMandate.payload && attrMandate.payload.mandate_id)
+      || null;
+    const signedMandatePresent = Boolean(
+      docMandate.envelope
+      || (attrMandate && typeof attrMandate === 'object' && hasValue(attrMandate))
+      || (authority.status === 'recorded' && signedMandateId)
+    );
+    const signedMandateChecked = passed.includes('Signed mandate');
+    const trustAnchorVerified = Boolean(
+      signedMandatePresent && signedMandateChecked && passed.includes('Signer anchor')
+    );
+    const bounded = Boolean(consent.ref_id || consent.ref_hash || signedMandateId || authority.grant_id);
+    const missing = [];
+    if (!(cdo.pre_ai_commitment && (hasValue(cdo.pre_ai_commitment.plan_hash)
+      || hasValue(cdo.pre_ai_commitment.committed_at)
+      || hasValue((cdo.pre_ai_assessment || {}).plan_text)))) {
+      missing.push('pre-AI commitment');
+    }
+    if (!(Array.isArray((cdo.knowledge_state || {}).entries)
+      && cdo.knowledge_state.entries.length > 0)) {
+      missing.push('bound evidence');
+    }
+    if (!(cdo.ai_recommendation && (hasValue(cdo.ai_recommendation.content)
+      || hasValue(cdo.ai_recommendation.response)
+      || hasValue(cdo.ai_recommendation.proposal_seqs)))) {
+      missing.push('AI contribution');
+    }
+    if (!(cdo.human_decision && (cdo.human_decision.approval_type
+      && cdo.human_decision.approval_type !== 'pending'
+      || hasValue(cdo.human_decision.content)))) {
+      missing.push('human decision');
+    }
+    if (!(receipt.transcript && (receipt.transcript.artifact_id
+      || receipt.transcript.content_hash)
+      || (cdo.human_deliberation || {}).transcript_hash)) {
+      missing.push('transcript');
+    }
+    const outcome = receipt.outcome || null;
+    const outcomeReceipt = receipt.outcome_receipt || null;
+    const outcomePayload = (outcomeReceipt && outcomeReceipt.payload) || null;
+    const outcomeHash = (outcome && outcome.decision_cdo_hash)
+      || (outcomePayload && outcomePayload.decision_cdo_hash) || null;
+    const outcomeArtifactId = (outcome && outcome.outcome_artifact_id)
+      || (outcomeReceipt && outcomeReceipt.artifact_id) || null;
+    const outcomeMatches = Boolean(outcomeHash && receipt.cdo_hash && outcomeHash === receipt.cdo_hash);
+    const outcomeVerified = passed.includes('Outcome receipt');
+
+    let authorityNote;
+    if (!signedMandatePresent) {
+      authorityNote = authority.status === 'grant_without_mandate'
+        ? 'No signed mandate envelope is bound. A grant is recorded without a signed mandate envelope.'
+        : 'No signed mandate envelope is bound to this record.';
+    } else if (trustAnchorVerified) {
+      authorityNote = 'Signed authority envelope verified against the supplied trust anchor.';
+    } else if (signedMandateChecked) {
+      authorityNote = 'Signed envelope was cryptographically checked, but no trust anchor was supplied to bind its issuer.';
+    } else {
+      authorityNote = 'Signed envelope is present but was not verified in this run.';
+    }
+
+    const dimensions = [
+      {
+        label: 'Integrity verified',
+        status: v.valid ? 'Verified' : 'Not verified',
+        tone: v.valid ? 'ok' : (v.failure && v.failure.check === 'Signer anchor' ? 'warn' : 'bad'),
+        detail: v.valid
+          ? passed.length + ' offline checks passed. Establishes bytes, hashes and signature only — not truth or correctness.'
+          : 'Failed at ' + ((v.failure && v.failure.check) || 'unknown check') + ' — ' + ((v.failure && v.failure.reason) || 'not verified'),
+      },
+      {
+        label: 'Process recorded',
+        status: missing.length === 0 ? 'Recorded' : 'Partial',
+        tone: missing.length === 0 ? 'neutral' : 'warn',
+        detail: missing.length === 0
+          ? 'Declared process artifacts are present: pre-AI commitment, bound evidence, AI contribution, human decision and transcript.'
+          : 'Declared process artifacts missing: ' + missing.join(', ') + '.',
+      },
+      {
+        label: 'Authority bound',
+        status: bounded ? 'Bound' : 'Not bound',
+        tone: bounded ? 'neutral' : 'warn',
+        detail: referencedDocument
+          ? 'Included in the signed record: ' + referencedDocument
+            + (consent.ref_hash ? ' · hash ' + shortHash(String(consent.ref_hash)) : '')
+            + (consent.legal_basis ? ' Legal basis recorded: ' + consent.legal_basis + '.' : '')
+          : signedMandateId
+            ? 'Signed mandate ' + signedMandateId + ' is referenced in the signed record.'
+            : 'No authority reference is included in the signed record.',
+      },
+      {
+        label: 'Authority verified',
+        status: trustAnchorVerified ? 'Verified' : 'Not verified',
+        tone: trustAnchorVerified ? 'ok' : (signedMandatePresent ? 'warn' : 'neutral'),
+        detail: authorityNote,
+      },
+      {
+        label: 'Correctness',
+        status: 'Not assessed',
+        tone: 'neutral',
+        detail: 'PersonaVault does not adjudicate substantive or legal correctness. The record evidences properties — bytes, attribution, sequence, time and integrity — not that the decision was correct or legally sufficient.',
+      },
+      {
+        label: 'Outcome',
+        status: (outcome || outcomeReceipt)
+          ? (outcomeMatches ? 'Separately recorded' : 'Recorded — join mismatch')
+          : 'Not recorded',
+        tone: (outcome || outcomeReceipt) && !outcomeMatches ? 'bad' : 'neutral',
+        detail: (outcome || outcomeReceipt)
+          ? (outcomeMatches
+              ? 'Hash-linked outcome artifact ' + (outcomeArtifactId || 'unknown')
+                + (outcomeVerified ? '; offline verifier confirmed the outcome payload hash and join' : '')
+                + '. This does not establish causation or correctness.'
+              : 'Outcome artifact ' + (outcomeArtifactId || 'unknown') + ' does not hash-join to this decision.')
+          : 'No separately recorded outcome artifact is linked to this decision yet.',
+      },
+    ];
+    return { dimensions, consent, authority, docMandate, referencedDocument, signedMandateId, signedMandatePresent, trustAnchorVerified, authorityNote, grantId: authority.grant_id || null };
+  };
+
+  const appendTrustPanel = (container, v, receipt) => {
+    if (!receipt) return;
+    const t = trustDimensions(v, receipt);
+    const panel = document.createElement('div');
+    panel.className = 'card';
+    const heading = document.createElement('div');
+    heading.className = 'cardTitle';
+    heading.textContent = 'Trust dimensions — independent statuses';
+    panel.appendChild(heading);
+    const intro = document.createElement('div');
+    intro.className = 'meta';
+    intro.textContent = 'Each dimension is reported independently from the signed document and offline verifier. One dimension never promotes another.';
+    panel.appendChild(intro);
+    for (const d of t.dimensions) {
+      const row = document.createElement('div');
+      row.className = 'trust-row';
+      const head = document.createElement('div');
+      head.className = 'trust-head';
+      const label = document.createElement('span');
+      label.className = 'trust-label';
+      label.textContent = d.label;
+      const status = document.createElement('span');
+      status.className = 'trust-status ' + d.tone;
+      status.textContent = d.status;
+      head.appendChild(label);
+      head.appendChild(status);
+      row.appendChild(head);
+      const detail = document.createElement('div');
+      detail.className = 'trust-detail';
+      detail.textContent = d.detail;
+      row.appendChild(detail);
+      panel.appendChild(row);
+    }
+    const authHeading = document.createElement('div');
+    authHeading.className = 'cardTitle';
+    authHeading.style.marginTop = '12px';
+    authHeading.textContent = 'Authority transparency';
+    panel.appendChild(authHeading);
+    const facts = document.createElement('div');
+    facts.className = 'trust-facts';
+    const rows = [
+      ['Referenced document', t.referencedDocument || 'None recorded'],
+      ['Bound in signed record', t.consent.ref_id || t.consent.ref_hash || t.signedMandateId || t.grantId ? 'Yes' : 'No'],
+      ['Legal basis recorded', t.consent.legal_basis || '—'],
+      ['Signed mandate envelope', t.signedMandatePresent
+        ? (t.signedMandateId ? 'Bound · ' + t.signedMandateId : 'Bound')
+        : 'Not bound'],
+      ['Authority verification', t.authorityNote],
+      ['Legal sufficiency', 'Not adjudicated by this system — separate legal question for qualified counsel under applicable law'],
+    ];
+    for (const [label, value] of rows) {
+      const line = document.createElement('div');
+      line.className = 'trust-fact';
+      const a = document.createElement('span');
+      a.textContent = label;
+      const b = document.createElement('span');
+      b.textContent = value;
+      line.appendChild(a);
+      line.appendChild(b);
+      facts.appendChild(line);
+    }
+    panel.appendChild(facts);
+    const note = document.createElement('div');
+    note.className = 'meta';
+    note.textContent = 'A bound reference proves what was included in the signed record, not that the authorization was legally sufficient. Authority verification requires a signed mandate envelope checked against a supplied trust anchor. Record properties only: signed, canonical and timestamped records can be structured to engage statutory presumptions (e.g., Singapore Evidence Act s 116A / Electronic Transactions Act ss 17–19); admission and weight remain for the court or tribunal. This is legal information, not legal advice; a qualified practitioner should confirm scope before external use.';
+    panel.appendChild(note);
+    container.appendChild(panel);
+  };
+
+  function render(v, reviews, receipt) {
     result.innerHTML = '';
     const box = document.createElement('div');
     box.className = 'card';
 
     const verdict = document.createElement('div');
     verdict.className = 'verdict ' + (v.valid ? 'valid' : 'invalid');
-    verdict.textContent = v.valid ? 'DECISION INTEGRITY: VALID' : 'DECISION INTEGRITY: INVALID';
+    verdict.textContent = v.valid
+      ? 'IDENTITY: UNPROVEN — DECISION INTEGRITY: VALID (bytes + signature only)'
+      : 'DECISION INTEGRITY: INVALID';
     box.appendChild(verdict);
 
     if (v.failure) {
@@ -767,6 +1098,7 @@ function auditCompleteness(receipt) {
     box.appendChild(meta);
 
     result.appendChild(box);
+    appendTrustPanel(result, v, receipt);
 
     // Advisory review — deliberately separate from the integrity verdict.
     // These findings never change the 16-check result above.
@@ -814,7 +1146,18 @@ function auditCompleteness(receipt) {
     try {
       receipt = JSON.parse(jsonBox.value);
     } catch (e) {
-      result.innerHTML = '<div class="card"><div class="verdict invalid">INVALID JSON</div><div class="fail">' + e.message + '</div></div>';
+      result.innerHTML = '';
+      const card = document.createElement('div');
+      card.className = 'card';
+      const verdict = document.createElement('div');
+      verdict.className = 'verdict invalid';
+      verdict.textContent = 'INVALID JSON';
+      const fail = document.createElement('div');
+      fail.className = 'fail';
+      fail.textContent = e.message;
+      card.appendChild(verdict);
+      card.appendChild(fail);
+      result.appendChild(card);
       return;
     }
     runBtn.disabled = true;
@@ -824,9 +1167,9 @@ function auditCompleteness(receipt) {
       render(v, {
         adequacy: auditAdequacy(receipt),
         completeness: auditCompleteness(receipt),
-      });
+      }, receipt);
     } catch (e) {
-      render({ valid: false, passed: [], skipped: [], failure: { check: 'Verifier error', reason: String(e.message || e) } }, null);
+      render({ valid: false, passed: [], skipped: [], failure: { check: 'Verifier error', reason: String(e.message || e) } }, null, receipt);
     } finally {
       runBtn.disabled = false;
       runBtn.textContent = 'Verify';

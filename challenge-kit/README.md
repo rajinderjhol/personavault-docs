@@ -6,7 +6,7 @@ In this README, *CDR* means the signed receipt, *CDO* means the decision object 
 
 **Offline by design.** Download the kit, disconnect from the network, open `verify_cdr_standalone.html`, and load a receipt. The verifier runs entirely in the browser: nothing is uploaded, fetched, or sent to a server. No web server, account, API key, or original AI vendor service is required.
 
-The kit is **domain-neutral in its checks and specific in its fixture**: the bundled test record is a clinical tumor-board case, but the 16 checks reported for this receipt test the record's structure, sequence, provenance, and signatures — not its clinical content. A legal, insurance, procurement, security, robotics, or other governed decision recorded in the same `cdr.v1` shape can be checked by the same verifier when it carries the required fields. [Domain extensions](#domain-extensions) describes how that works and proposes an underwriting fixture for a future kit version.
+The kit is **domain-neutral in its checks and specific in its fixture**: the bundled test record is a clinical tumor-board case, but the 18 checks reported for this receipt test the record's structure, sequence, provenance, and signatures — not its clinical content. A legal, insurance, procurement, security, robotics, or other governed decision recorded in the same `cdr.v1` shape can be checked by the same verifier when it carries the required fields. [Domain extensions](#domain-extensions) describes how that works and proposes an underwriting fixture for a future kit version.
 
 This is the canonical kit. The copies in `academic/defensible-autonomy/exhibits/` are frozen paper exhibits and are not updated when this kit changes.
 
@@ -22,10 +22,10 @@ This is the canonical kit. The copies in `academic/defensible-autonomy/exhibits/
 ## Try it
 
 1. Disconnect from the network, then open `verify_cdr_standalone.html` in a local browser.
-2. Load `receipt-valid.json`. Expected: `DECISION INTEGRITY: VALID`, 16 passed checks.
-3. Load `receipt-tampered.json`. Expected: integrity failure at `knowledge_state.entry.content_hash`.
+2. Load `receipt-valid.json`. Expected: `DECISION INTEGRITY: VALID`, 18 passed checks.
+3. Load `receipt-tampered.json`. Expected: integrity failure at `CDO hash`.
 
-The implementation repository's `tests/test_challenge_kit.py` runs a Node-based check of the same verifier logic. It asserts exactly 16 passes for the valid receipt, rejection of the tampered receipt at `knowledge_state.entry.content_hash`, and that the two receipts differ by exactly one character in canonical JSON.
+The implementation repository's `tests/test_challenge_kit.py` runs Node-based checks of the same verifier logic and asserts 18 passes for the valid receipt, rejection of the tampered receipt at `CDO hash`, and that the two receipts differ by exactly one character in canonical JSON.
 
 ### Verify the frozen files (optional)
 
@@ -38,13 +38,13 @@ shasum -a 256 -c CHECKSUMS.sha256
 
 ### A known mismatch — read before using the Python verifier
 
-`benchmark/verify_cdr.py` is an **older, frozen snapshot** of the verifier. It predates the `knowledge_state.entry.content_hash` check and therefore reports `DECISION INTEGRITY: VALID` for `receipt-tampered.json`. Use the bundled HTML verifier — or the **current verifier in [`../verifier/verify_cdr.py`](../verifier/verify_cdr.py)** — when testing this kit. The current verifier reports 18 checks on this v1 fixture (the frozen HTML snapshot reports its historical 16); the newer `../challenge-kit-v2/` fixture reports 26 checks and exercises the `cdo.v2` signature-requirements path. The stale benchmark snapshot is logged as `KIT-001` in `FINDINGS.md`.
+`benchmark/verify_cdr.py` is an **older, frozen snapshot** of the verifier. It predates the `knowledge_state.entry.content_hash` and CDO/record-binding checks and therefore reports `DECISION INTEGRITY: VALID` for `receipt-tampered.json`. Use the bundled HTML verifier — or the **current verifier in [`../verifier/verify_cdr.py`](../verifier/verify_cdr.py)** — when testing this kit. Both the frozen v1 HTML and the current verifier report 18 checks on this v1 fixture; the newer [`../challenge-kit-v2/`](../challenge-kit-v2/README.md) fixture reports 26 checks and exercises the `cdo.v2` signature-requirements path. The stale benchmark snapshot is logged as `KIT-001` in `FINDINGS.md`.
 
 ## What the verifier checks
 
-For the bundled receipt, the verifier reports 16 pass-labels. Those checks are domain-neutral. They cover:
+For the bundled receipt, the verifier reports 18 pass-labels. Those checks are domain-neutral. They cover:
 
-- schema version, CDO hash, and `knowledge_state.snapshot_hash`;
+- schema version, CDO hash, environment binding, record binding, and `knowledge_state.snapshot_hash`;
 - knowledge-state entries and provenance completeness;
 - consent basis and pre-AI commitment;
 - attestation payload hash, Ed25519 signature, and system receipt signature;
@@ -77,7 +77,7 @@ They test the integrity of the record, not the quality or truth of the decision 
 
 ## Scope limits of this particular kit
 
-- It is **frozen**. The standalone verifier does not include checks added to the implementation after the freeze; new checks need a new kit version.
+- It is **frozen**. The standalone verifier is a versioned snapshot; new checks need a new kit version.
 - The bundled receipt is a **synthetic clinical adoption case generated by the test harness**. The chair adopted the AI's item while ordering a different treatment regimen; this is an internal inconsistency, not a defensible override. See Exhibit B in the paper for a signed override scenario. These are properties of this fixture, not of the record format.
 - Its pre-AI `plan_text` is a test plan from the harness, and some AI-provenance fields are `unspecified` placeholders. These are honest fixture artifacts, not hidden defects.
 - It tests **one tamper class**: a single-character change to a content hash. It is not a general robustness suite. The [domain extensions](#domain-extensions) section lists tamper classes a later, separately checksummed kit could add.
@@ -134,7 +134,7 @@ The three patterns recur across the matrix:
 
 The labels change; the check chain does not.
 
-The boundary is deliberate: a domain rule that cannot be checked against the record's bytes, sequence, provenance, or authority belongs in a separate advisory review, not in the 16 integrity checks. That is what lets one verifier cover many domains without pretending to judge the decision itself.
+The boundary is deliberate: a domain rule that cannot be checked against the record's bytes, sequence, provenance, or authority belongs in a separate advisory review, not in the 18 integrity checks. That is what lets one verifier cover many domains without pretending to judge the decision itself.
 
 Each domain keeps its own scope boundary. A valid receipt proves what was attested before the decision. It does not prove:
 

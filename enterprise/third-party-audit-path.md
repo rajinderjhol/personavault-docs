@@ -48,7 +48,7 @@ shasum -a 256 -c CHECKSUMS.sha256
 
 # B. Verify offline in a browser with the network disabled.
 #    Open verify_cdr_standalone.html, then:
-#      receipt-valid.json    -> DECISION INTEGRITY: VALID (16 pass-labels)
+#      receipt-valid.json    -> DECISION INTEGRITY: VALID (18 pass-labels)
 #      receipt-tampered.json -> fails at knowledge_state.entry.content_hash
 
 # C. Reproduce the artifact-class benchmark.

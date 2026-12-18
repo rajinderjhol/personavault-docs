@@ -864,6 +864,97 @@ def verify(
         )
     if check_cdo_signature_requirements(receipt, cdo):
         passed.append("Signature requirements")
+    ref = cdo.get("process_trace_ref")
+    if ref is not None:
+        if not isinstance(ref, dict):
+            raise Failure("Process trace reference", "process_trace_ref must be an object")
+        if ref.get("schema_version") != "process_trace_ref.v1":
+            raise Failure(
+                "Process trace reference",
+                f"unsupported process_trace_ref schema: {ref.get('schema_version')!r}",
+            )
+        trace_hash = ref.get("trace_hash")
+        if (
+            not isinstance(trace_hash, str)
+            or len(trace_hash) != 64
+            or any(ch not in "0123456789abcdef" for ch in trace_hash)
+        ):
+            raise Failure("Process trace reference", "trace_hash must be a 64-character lowercase hex digest")
+        if not ref.get("run_id"):
+            raise Failure("Process trace reference", "run_id is required")
+        passed.append("Process trace reference")
+    skill_refs = cdo.get("skill_refs")
+    if skill_refs is not None:
+        if not isinstance(skill_refs, list):
+            raise Failure("Skill references", "skill_refs must be a list")
+        seen_invocations: set[str] = set()
+        for index, ref in enumerate(skill_refs):
+            label = f"skill_refs[{index}]"
+            if not isinstance(ref, dict):
+                raise Failure("Skill references", f"{label} must be an object")
+            allowed_ref_fields = {
+                "schema_version", "invocation_id", "pack_id", "skill_name",
+                "version", "content_hash", "pack_hash", "resource_hashes",
+                "tool_ceiling", "resolved_tools_hash", "input_hash",
+                "output_hash", "actor_id", "invocation_hash",
+            }
+            unknown_ref_fields = sorted(set(ref) - allowed_ref_fields)
+            if unknown_ref_fields:
+                raise Failure(
+                    "Skill references",
+                    f"{label} has unexpected field(s): {unknown_ref_fields}",
+                )
+            if ref.get("schema_version") != "skill_ref.v1":
+                raise Failure(
+                    "Skill references",
+                    f"{label}.schema_version unsupported: {ref.get('schema_version')!r}",
+                )
+            for field in (
+                "invocation_id", "pack_id", "skill_name", "version",
+                "content_hash", "input_hash", "resolved_tools_hash",
+            ):
+                if not isinstance(ref.get(field), str) or not ref.get(field):
+                    raise Failure("Skill references", f"{label}.{field} is required")
+            if not _is_sha256_hex(ref.get("content_hash")):
+                raise Failure("Skill references", f"{label}.content_hash is not a SHA-256 hex digest")
+            if not _is_sha256_hex(ref.get("input_hash")):
+                raise Failure("Skill references", f"{label}.input_hash is not a SHA-256 hex digest")
+            if ref.get("output_hash") is not None and not _is_sha256_hex(ref.get("output_hash")):
+                raise Failure("Skill references", f"{label}.output_hash is not a SHA-256 hex digest")
+            if not _is_sha256_hex(ref.get("resolved_tools_hash")):
+                raise Failure("Skill references", f"{label}.resolved_tools_hash is not a SHA-256 hex digest")
+            resources = ref.get("resource_hashes")
+            if not isinstance(resources, list):
+                raise Failure("Skill references", f"{label}.resource_hashes must be a list")
+            for ridx, resource in enumerate(resources):
+                if (
+                    not isinstance(resource, dict)
+                    or not isinstance(resource.get("path"), str)
+                    or not _is_sha256_hex(resource.get("content_hash"))
+                ):
+                    raise Failure(
+                        "Skill references",
+                        f"{label}.resource_hashes[{ridx}] is malformed",
+                    )
+            if not isinstance(ref.get("tool_ceiling"), list):
+                raise Failure("Skill references", f"{label}.tool_ceiling must be a list")
+            invocation_id = ref["invocation_id"]
+            if invocation_id in seen_invocations:
+                raise Failure("Skill references", f"duplicate invocation_id {invocation_id!r}")
+            seen_invocations.add(invocation_id)
+            expected_hash = ref.get("invocation_hash")
+            if not _is_sha256_hex(expected_hash):
+                raise Failure("Skill references", f"{label}.invocation_hash is required")
+            material = {
+                key: value for key, value in ref.items()
+                if key != "invocation_hash"
+            }
+            if canonical_hash(material) != expected_hash:
+                raise Failure(
+                    "Skill references",
+                    f"{label}.invocation_hash does not match the referenced fields",
+                )
+        passed.append("Skill references")
     passed.append("Schema version")
 
     # 1b. The knowledge state's snapshot — the entries' sorted
