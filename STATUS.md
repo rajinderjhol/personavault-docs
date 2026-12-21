@@ -1,6 +1,6 @@
 # Implementation Status — PersonaVault
 
-Last reviewed: 2026-12-21
+Last reviewed: 2026-12-22
 
 > **DIU pack papers:** [Robotics Intelligence](diu-packs/robotics/paper.md) and [Contract Intelligence — Swiss Law](diu-packs/contract-ch/paper.md) are evidence-led pack papers. Both describe strict-v2, signed packs and their proof boundaries; neither claims hardware control, legal advice, certification, or admissibility.
 
@@ -15,8 +15,8 @@ Last reviewed: 2026-12-21
 
 ## Verification baseline
 
-- Last full implementation-suite baseline: **897 passed, 10 skipped, 2 xfailed,
-  1 xpassed** (2026-11-22, private implementation repository).
+- Current private-implementation suite: **2,714 tests collected, all green**
+  (2026-12-22). This supersedes the earlier 897-test baseline.
 - Targeted capability run (2026-12-21, private implementation repository):
   **103 passed** across challenge kits, hybrid PQ co-signature, governed
   actions, HTTP tool gate, signed mandates, external AI binding, disclosure

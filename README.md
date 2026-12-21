@@ -8,7 +8,7 @@ The substrate is the foundation. The product is the packs: fifteen Domain Intell
 
 This repository is the **public evidence layer** for PersonaVault: the papers, specification, benchmark, challenge kits, and evaluator guides. The implementation lives in a separate private repository.
 
-> **Current implementation status:** [STATUS.md](STATUS.md) (reviewed 2026-12-21). It supersedes older claims in the paper and benchmark material. PersonaVault is a separate system from VeriLinkOS; no interoperation is defined or claimed.
+> **Current implementation status:** [STATUS.md](STATUS.md) (reviewed 2026-12-22). It supersedes older claims in the paper and benchmark material. PersonaVault is a separate system from VeriLinkOS; no interoperation is defined or claimed.
 
 ## Start here
 
