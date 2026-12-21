@@ -4,7 +4,7 @@
 
 PersonaVault lets AI assist high-stakes decisions without letting it own them. Each deliberation produces a **Cryptographic Decision Receipt (CDR)**: a signed, offline-verifiable record of what the human knew before the AI spoke, the exact advice the AI gave, the evidence available at that moment, and what the human did with that advice. Models generate intelligence; PersonaVault accumulates it. The customer's own experts are the reward signal, and the provenance-backed knowledge they create becomes more valuable the longer the system is used.
 
-The substrate is the foundation. The product is the packs: thirteen Domain Intelligence Units that give each domain its own vocabulary, form, decision kinds, and AI action perimeter — clinical, legal, insurance, compliance, security, procurement, tax, and robotics.
+The substrate is the foundation. The product is the packs: fifteen Domain Intelligence Units that give each domain its own vocabulary, form, decision kinds, and AI action perimeter — clinical, legal, insurance, compliance, security, procurement, tax, robotics, employment and education.
 
 This repository is the **public evidence layer** for PersonaVault: the papers, specification, benchmark, challenge kits, and evaluator guides. The implementation lives in a separate private repository.
 
@@ -73,7 +73,7 @@ It does not claim that a conforming record documents a good decision. Cryptograp
 
 ## Repository structure
 
-See [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md) for the full taxonomy and naming rules: `academic/` for papers, `enterprise/` for evaluator and buyer guides, `whitepapers/` for long-form arguments, `protocols/` for versioned specifications, `references/` for claim-boundary documents, `benchmark/` for the ten-record suite, and `challenge-kit/` for the frozen adversarial challenge.
+See [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md) for the full taxonomy and naming rules: `academic/` for papers, `enterprise/` for evaluator and buyer guides, `diu-packs/` for Domain Intelligence Unit papers, `whitepapers/` for long-form arguments, `protocols/` for versioned specifications, `references/` for claim-boundary documents, `benchmark/` for the ten-record suite, `verifier/` for the current offline verifier, and `challenge-kit/`, `challenge-kit-v2/` and `challenge-kit-v3/` for the versioned adversarial challenge kits.
 
 ## Cite
 
