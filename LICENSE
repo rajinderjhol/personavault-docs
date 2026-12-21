@@ -1,5 +1,17 @@
-The paper (three-foundations.md and this README) is licensed under
+The paper (three-foundations.md and the top-level README) is licensed under
 Creative Commons Attribution 4.0 International (CC BY 4.0).
 
-The benchmark (the files under benchmark/) is licensed under the MIT
-License. See benchmark/LICENSE.
+The benchmark (the files under benchmark/) is licensed under the MIT License.
+See benchmark/LICENSE.
+
+The verifier code under verifier/ and the standalone verifier code embedded in
+challenge-kit*/verify_cdr_standalone.html are licensed under the MIT License,
+Copyright (c) 2026 Rajinder Jhol, on the same terms as benchmark/LICENSE.
+
+Unless a file states otherwise, the specification, whitepapers, reference
+documents and challenge-kit fixtures are provided for review and testing under
+CC BY 4.0.
+
+This repository does not make a standards contribution or grant rights under
+IETF BCP 78/79. Any submission of text or code to a standards process requires
+separate licensing and IPR review by the author.

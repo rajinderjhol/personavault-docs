@@ -6,9 +6,9 @@ PersonaVault lets AI assist high-stakes decisions without letting it own them. E
 
 The substrate is the foundation. The product is the packs: thirteen Domain Intelligence Units that give each domain its own vocabulary, form, decision kinds, and AI action perimeter — clinical, legal, insurance, compliance, security, procurement, tax, and robotics.
 
-This repository is the **public evidence layer** for PersonaVault: the papers, specification, benchmark, challenge kit, and evaluator guides. The implementation lives in a separate private repository.
+This repository is the **public evidence layer** for PersonaVault: the papers, specification, benchmark, challenge kits, and evaluator guides. The implementation lives in a separate private repository.
 
-> **Current implementation status:** [STATUS.md](STATUS.md) (2026-11-22). It supersedes older claims in the paper and benchmark material. PersonaVault is a separate system from VeriLinkOS; no interoperation is defined or claimed.
+> **Current implementation status:** [STATUS.md](STATUS.md) (reviewed 2026-12-21). It supersedes older claims in the paper and benchmark material. PersonaVault is a separate system from VeriLinkOS; no interoperation is defined or claimed.
 
 ## Start here
 

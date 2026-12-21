@@ -1,10 +1,13 @@
 # Implementation Status — PersonaVault
 
-Last reviewed: 2026-11-27
+Last reviewed: 2026-12-21
 
 > **DIU pack papers:** [Robotics Intelligence](diu-packs/robotics/paper.md) and [Contract Intelligence — Swiss Law](diu-packs/contract-ch/paper.md) are evidence-led pack papers. Both describe strict-v2, signed packs and their proof boundaries; neither claims hardware control, legal advice, certification, or admissibility.
 
-> This page records what the PersonaVault implementation actually does today.
+> This page records the current public evidence baseline and the private
+> implementation status it reflects. The implementation lives in a separate
+> private repository; this public repository carries the papers, specification,
+> benchmark, challenge kits, verifier and evaluator guides.
 > It is a separate system from VeriLinkOS: there is no defined interoperation,
 > shared trust anchor or cross-verification between them. Where this page
 > conflicts with the paper or older material, **this page wins**. All claims
@@ -12,16 +15,37 @@ Last reviewed: 2026-11-27
 
 ## Verification baseline
 
-- Full implementation suite: **897 passed, 10 skipped, 2 xfailed, 1 xpassed**
-  (2026-11-22, private implementation repository).
-- Offline verification: the current Python verifier reports `VALID` for the
-  frozen kit's valid receipt and `INVALID` for the tampered receipt.
+- Last full implementation-suite baseline: **897 passed, 10 skipped, 2 xfailed,
+  1 xpassed** (2026-11-22, private implementation repository).
+- Targeted capability run (2026-12-21, private implementation repository):
+  **103 passed** across challenge kits, hybrid PQ co-signature, governed
+  actions, HTTP tool gate, signed mandates, external AI binding, disclosure
+  policy, completeness attestation, custody guards, local trust and chat-turn
+  receipts. A full-suite re-run was not performed for this status update.
+- Offline verification: the current Python verifier reports:
+  - v1 `challenge-kit/receipt-valid.json`: `VALID`, 18 checks;
+  - v2 `challenge-kit-v2/receipt-valid.json`: `VALID`, 26 checks;
+  - v3 `challenge-kit-v3/receipt-valid.json`: `VALID`, 27 checks, including
+    the Ed25519 chair signature and pure ML-DSA-65 institution co-signature.
+  - Tampered twins are rejected.
+- **Challenge kits:** three versioned public kits, frozen as snapshots:
+  - `challenge-kit/` (v1, 18 checks, standalone browser verifier);
+  - `challenge-kit-v2/` (v2 `cdo.v2`, 26 checks);
+  - `challenge-kit-v3/` (v3 hybrid PQ, 27 checks with the Python verifier;
+    browser verifier fails closed on ML-DSA; see `verification-report.json`).
+  The kits are synthetic verifier fixtures, not clinical records.
 - **Disclosure profiles:** a signed receipt can be projected into an
   evidentiary or minimal view that keeps hashes, signature and structured
   dispositions but withholds transcripts, narrative and source documents.
   The view is bound to the original by `source_receipt_hash` and a redaction
   manifest; it is not a second signature and must be checked against the
   original receipt.
+- **Policy-scoped recipient disclosure:** server-evaluated recipient-role,
+  consent-purpose, disclosure-purpose, region-transfer, legal-hold, retention
+  and field-allowlist projections with audit events. Projections are derived
+  hash-bound views, not second signatures; policy enforcement is
+  application-level and is not legal sufficiency, anonymisation proof or
+  firewall/DNS egress control.
 - **Signer binding:** a published `signer-anchor.v1` document at
   `/.well-known/personavault-trust-anchor.json` binds signing keys to owners
   and institutions. The Python and browser verifiers accept it with
@@ -32,9 +56,6 @@ Last reviewed: 2026-11-27
   exhibit. Whole-number floats in the frozen DQI snapshot are normalized at
   signing so both implementations hash the same bytes. Earlier receipts are
   unchanged.
-- Challenge kit: **3 files** — `receipt-valid.json`, `receipt-tampered.json`,
-  `verify_cdr_standalone.html`. The valid receipt passes all checks; the
-  tampered receipt fails. The kit is frozen.
 
 ## Shipped capabilities
 
@@ -45,7 +66,11 @@ Last reviewed: 2026-11-27
   completeness attestation bound at signing, evidence citations on adopted
   items, and a transcript hash bound into the signed decision.
 - **Authority integrity:** the chair signs with an enrolled key; consent is
-  recorded with a reference kind and status at decision time.
+  recorded with a reference kind and status at decision time. Signed mandates
+  can be issued, revoked and delegated under narrowing rules; grant checks
+  enforce revocation, validity windows, conditions, roles, scopes and mandate
+  verification. The signed CDO can carry a hash-bound attribution block and
+  mandate envelope.
 - **Defensible override path:** the deliberation room records per-item
   adopt/edit/reject/defer dispositions with reasons, a structured
   `override_reason_code` bound to each divergence field, and a pre-sign
@@ -58,6 +83,26 @@ Last reviewed: 2026-11-27
 - **Tool perimeter at the HTTP boundary:** direct tool-execution routes
   enforce the pack's allowed/denied tools; denied and undeclared tools are
   refused and irreversible tools require human approval.
+- **Governed action approval rail:** on the covered `ActionAgent` path,
+  consequential irreversible tools are queued for durable human approval
+  bound to the exact stored payload and signed decision. Approval executes and
+  writes a signed outcome receipt linked to the decision hash; rejection calls
+  nothing. The demo targets are synthetic and local. This does not cover every
+  agent path and provides no production EHR, messaging, calendar or registry
+  connectors.
+- **External AI output binding:** a declared external AI output can be bound
+  into a decision record after a pre-AI commitment exists, carrying output
+  hash, model/provider declarations, optional prompt/input hashes, citations
+  and observed time. The endpoint does not call a model and does not verify
+  that the model ran as declared.
+- **Model fingerprinting:** for local Ollama, the runtime model digest is
+  recorded when reachable. For remote providers, the model ID is a
+  declaration, not a fetched checkpoint; no digest is fabricated. Optional
+  digest pins can report pinned or mismatch.
+- **Chat-turn receipts:** assistant chat turns can carry a service-signed
+  `ctr.v1` receipt with input hash, response, evidence, verdict and model
+  fingerprint. This is a service receipt, not a chair-signed decision record;
+  attachment failure is logged so the answer is not lost.
 - **Advisory DQI v2 (`dqi.v2`):** consent quality, alternatives considered,
   evidence hierarchy, dissent integration, follow-up commitment and temporal
   integrity. It exists in code and tests as a documentation-quality measure;
@@ -65,7 +110,9 @@ Last reviewed: 2026-11-27
 - **Advisory replay calibration:** outcome linkage and counterfactual replay
   reports, which never alter signed receipts or approvals.
 - **Offline verifier:** `tools/verify_cdr.py` and the standalone HTML verifier
-  run without a network connection, account or platform trust.
+  run without a network connection, account or platform trust. Hybrid PQ
+  verification requires the Python verifier; the browser verifier fails
+  closed on ML-DSA.
 
 ## Claim boundaries — read before quoting
 
@@ -123,6 +170,30 @@ Last reviewed: 2026-11-27
   interoperability and any cross-system conformance remain forward-looking.
 - **No interoperation with VeriLinkOS is defined or claimed.** The two systems
   are separate repositories with separate evidence models and separate suites.
+- **Model identity is declared unless a local runtime digest is available.**
+  A remote model ID is not a verified checkpoint; local digests are recorded
+  when the runtime is reachable.
+- **External AI binding is declared provenance.** It does not prove that the
+  named model ran as declared or that the output was correct.
+- **Governed action enforcement is path-scoped.** It covers the governed
+  `ActionAgent` approval rail and direct HTTP tool routes; it does not prove
+  that every agent or model path is gated. The demo uses synthetic local
+  targets and no production hospital connectors.
+- **Trusted time is not built.** Receipt and local-log times come from the
+  system clock. An RFC 3161 timestamp, external witness or transparency log is
+  future scope.
+- **Completeness is relative to a declared evidence universe.** The
+  attestation covers the declared document/evidence universe; it is not
+  action-path coverage, a global receipt sequence or a seal against tail
+  truncation.
+- **Full receipts contain narrative.** A full CDR includes the decision
+  record, canonical payload, transcript and rationale. Use disclosure
+  profiles or policy-scoped recipient projections for external sharing; the
+  original signed receipt still requires separate verification.
+- **Signature integrity is not present authority.** A verified signature
+  proves the recorded key signed the bytes. Signer anchors are
+  installation-published; default anchor enforcement, HSM/KMS custody, key
+  rotation policy and revocation freshness remain deployment or future work.
 
 ## Shipped since the last status review
 
