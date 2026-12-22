@@ -190,9 +190,12 @@ Last reviewed: 2026-12-22
   local-log times still come from the system clock. An `external_time_anchor.v1`
   record can carry an RFC 3161, OpenTimestamps, transparency-checkpoint or
   declared-external commitment separately from the signed payload, but no TSA
-  or transparency network client is shipped. Without a deployment verifier
-  adapter the record is explicitly `token_unverified` or `declared_only`; it
-  does not claim trusted time.
+  or transparency network client is shipped. A concrete private witness
+  checkpoint token (`private_checkpoint.v1`, Ed25519 over the anchored digest)
+  can be verified with a configured witness public key; that is a private
+  checkpoint attestation, not a public transparency log or trusted wall clock.
+  Without a deployment verifier adapter the record is explicitly
+  `token_unverified` or `declared_only`; it does not claim trusted time.
 - **Completeness is relative to a declared evidence universe.** The
   attestation covers the declared document/evidence universe. Separately, the
   environment-scoped attempt-lineage boundary records governed action attempts
@@ -240,8 +243,9 @@ Last reviewed: 2026-12-22
 ## Forward-looking only (not present as shipped or Roadmap)
 
 - A Python SDK wrapping the offline CDR verifier for payer/auditor integration.
-- Network TSA/OpenTimestamps/private-transparency verifier adapters and a
-  deployment-selected private witness profile; no public ledger is the default.
+- Network TSA/OpenTimestamps/public-transparency adapters and deployment
+  witness-key provisioning; a signed private checkpoint witness token exists,
+  and no public ledger is the default.
 - HSM/KMS and Windows/Linux platform-wrapped custody adapters, per-tenant key
   separation beyond recorded bindings, and enforced dual-control rotation.
 - A bundle with VeriLinkOS-equivalent current-authority semantics. The shipped
