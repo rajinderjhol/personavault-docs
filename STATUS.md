@@ -15,12 +15,12 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,794 tests collected** (2026-12-22).
-  Full-suite run at 2,792 collected: **2,777 passed, 7 skipped, 8 xfailed,
-  0 failed**, including the fixed Alembic fresh-install test and Studio UI
-  accountability tests. A subsequent small offline-bundle witness-header/UI
-  slice (2 added tests, macOS Keychain real-device provisioning smoke) passed
-  targeted tests; the full suite was not rerun for that small slice.
+- Current private-implementation suite: **2,814 tests collected** (2026-12-22;
+  2,799 passed, 7 skipped, 8 xfailed in the latest full-suite run).
+  Full-suite run: **2,799 passed, 7 skipped, 8 xfailed, 0 failed**, including
+  the fixed Alembic fresh-install test, Studio UI accountability tests, and the
+  Cognitive Lab research-note chat lookup and explicit attachment slice.
+  Studio Vitest: **16 files, 53 tests passed**; production build succeeded.
 - Targeted capability run (2026-12-21, private implementation repository):
   **103 passed** across challenge kits, hybrid PQ co-signature, governed
   actions, HTTP tool gate, signed mandates, external AI binding, disclosure
