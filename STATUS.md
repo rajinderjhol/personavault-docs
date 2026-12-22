@@ -15,12 +15,16 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,814 tests collected** (2026-12-22;
-  2,799 passed, 7 skipped, 8 xfailed in the latest full-suite run).
-  Full-suite run: **2,799 passed, 7 skipped, 8 xfailed, 0 failed**, including
-  the fixed Alembic fresh-install test, Studio UI accountability tests, and the
-  Cognitive Lab research-note chat lookup and explicit attachment slice.
-  Studio Vitest: **16 files, 53 tests passed**; production build succeeded.
+- Current private-implementation suite: **2,815 tests collected** (2026-12-22;
+  2,799 passed in the last completed full-suite run before the research-note
+  document-promotion and memo-draft slice).
+  That full-suite run: **2,799 passed, 7 skipped, 8 xfailed, 0 failed**,
+  including the fixed Alembic fresh-install test, Studio UI accountability
+  tests, and the Cognitive Lab research-note chat lookup and explicit
+  attachment slice. The subsequent document-snapshot promotion and memo-draft
+  slice passed targeted backend tests and Studio Vitest: **16 files, 54
+  tests passed**; production build succeeded; full-suite rerun in progress
+  at the time of writing.
 - Targeted capability run (2026-12-21, private implementation repository):
   **103 passed** across challenge kits, hybrid PQ co-signature, governed
   actions, HTTP tool gate, signed mandates, external AI binding, disclosure
@@ -231,13 +235,19 @@ Last reviewed: 2026-12-22
   evidence-readiness APIs. Research notes and hypotheses are append-only,
   revisioned, audited, explicitly `non_evidence` working material; they can be
   promoted only by explicit human action to an evidence request (with owner,
-  due date, evidence type and fulfil/cancel resolution metadata) or to a
-  working claim proposal in the existing evidence-reconciliation ledger.
-  Promotion history links notes to claims, adjudications and decision records.
-  Chat can deterministically retrieve case research notes and evidence
-  requests without a model call; a selected note can be explicitly attached
-  as non-evidence working context, clearly labelled and never counted as
-  grounding evidence or as satisfying the evidence gate.
+  due date, evidence type and fulfil/cancel resolution metadata), to a
+  working claim proposal in the existing evidence-reconciliation ledger, or
+  to a separate ingested document snapshot created through normal document
+  intake with provenance linking back to the note revision; the source note
+  remains non-evidence and the snapshot is not automatically authoritative.
+  Promotion history links notes to claims, adjudications, document snapshots
+  and decision records. Chat can deterministically retrieve case research
+  notes and evidence requests without a model call; a selected note can be
+  explicitly attached as non-evidence working context, clearly labelled and
+  never counted as grounding evidence or as satisfying the evidence gate.
+  A chat answer can open a prefilled research memo draft with its source
+  references, and the Chat Document Manager defaults new uploads to the
+  active case/subject and warns when a file is left unfiled under case scope.
   Web-search UX reports a structured per-turn outcome (searched, no results,
   air-gapped/not-configured/provider-error/PII-blocked/not-used route), keeps
   vault and web evidence in separate trust groups in the message footer and
