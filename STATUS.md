@@ -25,7 +25,9 @@ Last reviewed: 2026-12-22
   scope, environment owner, membership lifecycle, chat-session ownership,
   deliberation identity/stream and the fresh Alembic migration; later
   16 passed for access phase 2, knowledge map, document consent visibility
-  and case-document link after the UX follow-ups; earlier: 34, 44 and 23
+  and case-document link after the UX follow-ups; later 15 passed for unified
+  environment search, legacy search endpoint, access phase 2 and knowledge
+  map; earlier: 34, 44 and 23
   passed targeted access/session/deliberation/transcript suites) and Studio
   Vitest: **16 files, 55 tests passed**; production build succeeded;
   full-suite rerun deferred until backend/UI edits stop.
@@ -303,7 +305,14 @@ Last reviewed: 2026-12-22
   that frees horizontal room for chat and the side rail, and the active
   environment selector plus usage-type badge moved into the left navigation
   rail (with a compact collapsed-state environment control); the duplicate
-  top-bar collapse button was removed so the left rail owns the toggle. `usage_type` remains descriptive
+  top-bar collapse button was removed so the left rail owns the toggle.
+  Search records now uses a unified, visibility-aware read-only search over
+  readable cases, subjects, documents (metadata and chunk text), decisions,
+  deliberations, research notes and explicitly labelled non-evidence legacy
+  memories. Results are grouped by record type, clickable, filterable by
+  type/case/subject/status/date, and can hand a record's case and document
+  attachment into Cognitive Lab. The old header memory-only endpoint remains
+  for compatibility but is no longer the Studio search surface. `usage_type` remains descriptive
   metadata only; environment profiles are application-level guardrails, not
   network-egress or compliance proof.
   Web-search UX reports a structured per-turn outcome (searched, no results,
