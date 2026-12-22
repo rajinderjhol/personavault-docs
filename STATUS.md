@@ -15,12 +15,12 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,792 tests collected, all green**
-  (2026-12-22).
-  Full-suite run: **2,777 passed, 7 skipped, 8 xfailed, 0 failed**. This
-  includes the Alembic fresh-install test after its helper was fixed to derive
-  the expected head from migration scripts (head 0021) and the Studio UI
-  accountability tests.
+- Current private-implementation suite: **2,794 tests collected** (2026-12-22).
+  Full-suite run at 2,792 collected: **2,777 passed, 7 skipped, 8 xfailed,
+  0 failed**, including the fixed Alembic fresh-install test and Studio UI
+  accountability tests. A subsequent small offline-bundle witness-header/UI
+  slice (2 added tests, macOS Keychain real-device provisioning smoke) passed
+  targeted tests; the full suite was not rerun for that small slice.
 - Targeted capability run (2026-12-21, private implementation repository):
   **103 passed** across challenge kits, hybrid PQ co-signature, governed
   actions, HTTP tool gate, signed mandates, external AI binding, disclosure
