@@ -23,10 +23,12 @@ Last reviewed: 2026-12-22
   attachment slice. Subsequent slices passed targeted backend suites
   (55 passed for access phase 2, access policy, knowledge map, chat document
   scope, environment owner, membership lifecycle, chat-session ownership,
-  deliberation identity/stream and the fresh Alembic migration; earlier:
-  34, 44 and 23 passed targeted access/session/deliberation/transcript
-  suites) and Studio Vitest: **16 files, 55 tests passed**; production build
-  succeeded; full-suite rerun in progress at the time of writing.
+  deliberation identity/stream and the fresh Alembic migration; later
+  16 passed for access phase 2, knowledge map, document consent visibility
+  and case-document link after the UX follow-ups; earlier: 34, 44 and 23
+  passed targeted access/session/deliberation/transcript suites) and Studio
+  Vitest: **16 files, 55 tests passed**; production build succeeded;
+  full-suite rerun deferred until backend/UI edits stop.
 - Targeted capability run (2026-12-21, private implementation repository):
   **103 passed** across challenge kits, hybrid PQ co-signature, governed
   actions, HTTP tool gate, signed mandates, external AI binding, disclosure
@@ -291,8 +293,14 @@ Last reviewed: 2026-12-22
   counts are scoped to the signed-in member's assignments where case/subject/
   room restrictions apply, and Environment Settings includes a visual
   per-member Access editor for case/subject/purpose/source-family allow/deny
-  rules. `usage_type` remains descriptive metadata only; environment profiles
-  are application-level guardrails, not network-egress or compliance proof.
+  rules. A live Studio UX pass added a compact, searchable, collapsible
+  knowledge map with consent-aligned document counts, ingestion case/subject
+  link chips with Manage links, responsive wrapping chat tables with an
+  overflow hint, access restriction counts/toasts and deny-removal
+  confirmation, an invitation expiry selector, clearer usage-type/profile
+  labels, and a session row action menu. `usage_type` remains descriptive
+  metadata only; environment profiles are application-level guardrails, not
+  network-egress or compliance proof.
   Web-search UX reports a structured per-turn outcome (searched, no results,
   air-gapped/not-configured/provider-error/PII-blocked/not-used route), keeps
   vault and web evidence in separate trust groups in the message footer and
