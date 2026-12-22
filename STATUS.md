@@ -15,14 +15,14 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,815 tests collected** (2026-12-22;
-  2,799 passed in the last completed full-suite run before the research-note
-  document-promotion and memo-draft slice).
+- Current private-implementation suite: **2,818 tests collected** (2026-12-22;
+  2,799 passed in the last completed full-suite run).
   That full-suite run: **2,799 passed, 7 skipped, 8 xfailed, 0 failed**,
   including the fixed Alembic fresh-install test, Studio UI accountability
   tests, and the Cognitive Lab research-note chat lookup and explicit
-  attachment slice. The subsequent document-snapshot promotion and memo-draft
-  slice passed targeted backend tests and Studio Vitest: **16 files, 54
+  attachment slice. Subsequent slices passed targeted backend suites
+  (including the environment knowledge-source map tests, research-note
+  document promotion and memo-draft tests) and Studio Vitest: **16 files, 55
   tests passed**; production build succeeded; full-suite rerun in progress
   at the time of writing.
 - Targeted capability run (2026-12-21, private implementation repository):
@@ -248,6 +248,17 @@ Last reviewed: 2026-12-22
   A chat answer can open a prefilled research memo draft with its source
   references, and the Chat Document Manager defaults new uploads to the
   active case/subject and warns when a file is left unfiled under case scope.
+  The Context tab is now an environment knowledge-source map: it lists stored
+  source families (documents, cases, decision records/CDO, subjects,
+  deliberation, research notebook, external resources, MCP, web search,
+  patterns, packs, conversation history and not-yet-wired IoT) with counts
+  and whether each feeds semantic retrieval, deterministic record reads,
+  per-turn opt-in or explicit working context. The composer shows an active
+  context tray (scope, per-turn documents, working notes, web-search state)
+  and the Sources rail separates working context (non-evidence), direct
+  record reads, vault evidence and web results. These surfaces are
+  orientation and provenance views, not proof that every stored row is
+  retrievable or authoritative.
   Web-search UX reports a structured per-turn outcome (searched, no results,
   air-gapped/not-configured/provider-error/PII-blocked/not-used route), keeps
   vault and web evidence in separate trust groups in the message footer and
