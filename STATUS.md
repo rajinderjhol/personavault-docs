@@ -15,16 +15,17 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,824 tests collected** (2026-12-22;
+- Current private-implementation suite: **2,826 tests collected** (2026-12-22;
   2,799 passed in the last completed full-suite run).
   That full-suite run: **2,799 passed, 7 skipped, 8 xfailed, 0 failed**,
   including the fixed Alembic fresh-install test, Studio UI accountability
   tests, and the Cognitive Lab research-note chat lookup and explicit
   attachment slice. Subsequent slices passed targeted backend suites
-  (30 passed for access policy, membership lifecycle, environment admin/owner,
-  knowledge map and document hash; 14 passed for knowledge map and research
-  notes) and Studio Vitest: **16 files, 55 tests passed**; production build
-  succeeded; full-suite rerun in progress at the time of writing.
+  (44 passed for access policy, chat-session ownership, deliberation
+  authorization/identity/stream/attendee order and membership lifecycle; 23
+  passed for AI contribution, transcript contract/derivation and chat
+  document scope) and Studio Vitest: **16 files, 55 tests passed**; production
+  build succeeded; full-suite rerun in progress at the time of writing.
 - Targeted capability run (2026-12-21, private implementation repository):
   **103 passed** across challenge kits, hybrid PQ co-signature, governed
   actions, HTTP tool gate, signed mandates, external AI binding, disclosure
@@ -266,9 +267,16 @@ Last reviewed: 2026-12-22
   promote owners; `GET /v2/me/effective-access` and knowledge-map
   `viewer_access` expose effective capabilities, restrictions and the
   visible-universe state; the composer tray shows the current role; and
-  document read/write routes enforce `read`/`write` capabilities. Case/
-  subject assignment-level restrictions and enforced usage profiles remain
-  future phases; `usage_type` remains descriptive metadata only.
+  document read/write routes enforce `read`/`write` capabilities. Chat
+  sessions require `read` capability; shared sessions (environment-visible
+  or named-actor grants) are read-only and only the owner may rename,
+  delete, append, edit or manage sharing, with explicit read-only Studio
+  states. Deliberation room attendees remain actor records distinct from
+  environment membership and chat-session access; room reads require `read`
+  and mutations (sessions, messages, attendees, transcripts, seed/invoke AI,
+  commitments, close) require `write`. Case/subject assignment-level
+  restrictions and enforced usage profiles remain future phases;
+  `usage_type` remains descriptive metadata only.
   Web-search UX reports a structured per-turn outcome (searched, no results,
   air-gapped/not-configured/provider-error/PII-blocked/not-used route), keeps
   vault and web evidence in separate trust groups in the message footer and
