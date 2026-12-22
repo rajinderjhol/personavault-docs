@@ -308,8 +308,8 @@ Last reviewed: 2026-12-22
   environment selector plus usage-type badge moved into the left navigation
   rail (with a compact collapsed-state environment control); the duplicate
   top-bar collapse button was removed so the left rail owns the toggle.
-  Search records now uses a unified, visibility-aware read-only search over
-  readable cases, subjects, documents (metadata and chunk text), decisions,
+  Search records now uses a unified, visibility-aware read-only search
+  (private ADR 0108) over readable cases, subjects, documents (metadata and chunk text), decisions,
   deliberations, research notes and explicitly labelled non-evidence legacy
   memories. Results are grouped by record type, clickable, filterable by
   type/case/subject/status/date, and can hand a record's case and document
