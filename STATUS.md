@@ -15,10 +15,13 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,788 tests collected** (2026-12-22).
-  The last full-suite run was **2,714 collected, all green** before the
-  proof-carrying runtime slices below; those slices were verified by targeted
-  runs rather than a fresh full-suite re-run.
+- Current private-implementation suite: **2,789 tests collected** (2026-12-22).
+  Full-suite run: **2,773 passed, 7 skipped, 8 xfailed, 1 failed**. The single
+  failure was a stale hard-coded Alembic head assertion in
+  `tests/helpers/alembic_fresh_test.py` after migrations advanced to 0021;
+  the helper now derives the expected head from the migration scripts, and
+  the affected fresh-install test passes. A fresh full-suite green run after
+  that helper fix was not performed.
 - Targeted capability run (2026-12-21, private implementation repository):
   **103 passed** across challenge kits, hybrid PQ co-signature, governed
   actions, HTTP tool gate, signed mandates, external AI binding, disclosure
