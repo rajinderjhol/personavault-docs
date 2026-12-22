@@ -469,17 +469,617 @@ function verifySignerAnchor(receipt, anchor, passed, skipped) {
   passed.push('Signer anchor');
 }
 
+const EVIDENCE_MODES = new Set(['exact', 'text', 'date', 'number']);
+const EVIDENCE_OUTCOMES = new Set(['resolved', 'uncertain', 'flagged']);
+const EVIDENCE_STATEMENT = 'Relative to the pack-declared fields and recorded claims only; '
+  + 'not a completeness or correctness claim about the underlying record.';
+const EVIDENCE_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.[0-9]+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+const EVIDENCE_NUMBER_RE = /^([+-]?)(\d+)(?:\.(\d+))?$/;
+
+function normalizeEvidenceValue(value, comparison) {
+  const raw = String(value === null || value === undefined ? '' : value);
+  const mode = String(comparison || 'text').trim().toLowerCase();
+  if (mode === 'exact') return raw.trim();
+  if (mode === 'date') {
+    const candidate = raw.trim();
+    const match = candidate.match(EVIDENCE_DATE_RE);
+    if (match && candidate === match[0]) {
+      const year = match[1], month = match[2], day = match[3];
+      const hour = match[4], minute = match[5], second = match[6];
+      const ok = Number(month) >= 1 && Number(month) <= 12
+        && Number(day) >= 1 && Number(day) <= 31
+        && (hour === undefined || (Number(hour) >= 0 && Number(hour) <= 23
+          && Number(minute) >= 0 && Number(minute) <= 59
+          && (second === undefined || (Number(second) >= 0 && Number(second) <= 59))));
+      if (ok) {
+        if (hour === undefined) return `${year}-${month}-${day}`;
+        return `${year}-${month}-${day}T${hour}:${minute}:${second || '00'}`;
+      }
+    }
+    return raw.trim().split(/\s+/).join(' ').toLowerCase();
+  }
+  if (mode === 'number') {
+    const candidate = raw.replace(/\s+/g, '').replace(/,/g, '');
+    const match = candidate.match(EVIDENCE_NUMBER_RE);
+    if (match && candidate === match[0]) {
+      const sign = match[1];
+      const intPart = match[2].replace(/^0+/, '') || '0';
+      const frac = (match[3] || '').replace(/0+$/, '');
+      const isZero = intPart === '0' && !frac;
+      const prefix = sign === '-' && !isZero ? '-' : '';
+      return prefix + intPart + (frac ? `.${frac}` : '');
+    }
+    return raw.trim().split(/\s+/).join(' ').toLowerCase();
+  }
+  return raw.trim().split(/\s+/).join(' ').toLowerCase();
+}
+
+function validateEvidenceAuthorityFields({
+  authority, scope, intakeClass, subtype, evidenceKind, authoritySource, check, requireMarker,
+}) {
+  const allowedAuthority = new Set(['binding', 'grounding', 'precedent', 'advisory', 'contextual']);
+  const allowedIntake = new Set(['authoritative', 'emergent']);
+  const allowedScope = new Set(['case', 'environment']);
+  if (authority && !allowedAuthority.has(authority)) fail(check, `authority ${authority} is not one of the five`);
+  if (scope && !allowedScope.has(scope)) fail(check, `scope ${scope} is not case or environment`);
+  if (intakeClass && !allowedIntake.has(intakeClass)) fail(check, `intake_class ${intakeClass} is invalid`);
+  if (authority === 'binding' && intakeClass === 'emergent') fail(check, 'intake_class emergent cannot pair with authority binding');
+  if (intakeClass === 'authoritative' && ['advisory', 'precedent', 'contextual'].includes(authority) && !String(subtype || '').trim()) {
+    fail(check, 'authoritative intake_class with advisory/precedent/contextual requires subtype');
+  }
+  const markerPresent = authoritySource !== undefined && authoritySource !== null;
+  const newFieldsPresent = !!(intakeClass || evidenceKind || markerPresent);
+  if (!newFieldsPresent && !requireMarker) return;
+  if (!authoritySource || typeof authoritySource !== 'object' || Array.isArray(authoritySource)) {
+    fail(check, 'authority_source must be an object');
+  }
+  const origin = String(authoritySource.origin || '');
+  if (!['pack', 'legacy_fallback'].includes(origin)) fail(check, `authority_source.origin ${origin} is invalid`);
+  if (origin === 'pack') {
+    for (const key of ['pack_id', 'pack_version', 'pack_hash']) {
+      if (!String(authoritySource[key] || '').trim()) fail(check, `authority_source.${key} is required for pack origin`);
+    }
+    if (!allowedAuthority.has(authority) || !allowedIntake.has(intakeClass)) {
+      fail(check, 'pack authority_source requires authority and intake_class');
+    }
+  } else {
+    if (authoritySource.pack_id || authoritySource.pack_version || authoritySource.pack_hash) {
+      fail(check, 'legacy_fallback authority_source must not carry pack identity');
+    }
+    if (intakeClass === 'authoritative') {
+      fail(check, 'legacy_fallback authority_source must not claim authoritative intake');
+    }
+  }
+}
+
+function evidenceClaimDoc(raw) {
+  return {
+    claim_id: raw.claim_id === undefined ? null : raw.claim_id,
+    field_key: raw.field_key === undefined ? null : raw.field_key,
+    value: raw.value === undefined ? null : raw.value,
+    normalized_value: raw.normalized_value === undefined ? null : raw.normalized_value,
+    source_kind: raw.source_kind || 'manual',
+    source_id: raw.source_id === undefined ? null : raw.source_id,
+    source_label: raw.source_label === undefined ? null : raw.source_label,
+    document_id: raw.document_id === undefined ? null : raw.document_id,
+    excerpt: raw.excerpt === undefined ? null : raw.excerpt,
+    claimed_at: raw.claimed_at === undefined ? null : raw.claimed_at,
+    actor_id: raw.actor_id === undefined ? null : raw.actor_id,
+    metadata: raw.metadata || {},
+  };
+}
+
+function evidenceAdjDoc(raw) {
+  return {
+    adjudication_id: raw.adjudication_id === undefined ? null : raw.adjudication_id,
+    field_key: raw.field_key === undefined ? null : raw.field_key,
+    outcome: raw.outcome === undefined ? null : raw.outcome,
+    chosen_value: raw.chosen_value === undefined ? null : raw.chosen_value,
+    chosen_normalized_value: raw.chosen_normalized_value === undefined ? null : raw.chosen_normalized_value,
+    reason: raw.reason === undefined ? null : raw.reason,
+    actor_id: raw.actor_id === undefined ? null : raw.actor_id,
+    conflict_signature: raw.conflict_signature === undefined ? null : raw.conflict_signature,
+    claim_ids: (raw.claim_ids || []).map(String).sort(compareCodePoints),
+    created_at: raw.created_at === undefined ? null : raw.created_at,
+  };
+}
+
+function evidenceClaimAttestationDoc(raw) {
+  return {
+    attestation_id: raw.attestation_id === undefined ? null : raw.attestation_id,
+    field_key: raw.field_key === undefined ? null : raw.field_key,
+    claim_id: raw.claim_id === undefined ? null : raw.claim_id,
+    claim_content_hash: raw.claim_content_hash === undefined ? null : raw.claim_content_hash,
+    actor_id: raw.actor_id === undefined ? null : raw.actor_id,
+    actor_role: raw.actor_role === undefined ? null : raw.actor_role,
+    note: raw.note === undefined ? null : raw.note,
+    attested_at: raw.attested_at === undefined ? null : raw.attested_at,
+  };
+}
+
+function compareEvidenceClaims(a, b) {
+  const byId = compareCodePoints(String(a.claim_id || ''), String(b.claim_id || ''));
+  if (byId !== 0) return byId;
+  return compareCodePoints(String(a.normalized_value || ''), String(b.normalized_value || ''));
+}
+
+async function evidenceFieldSignature(claims) {
+  const ordered = claims.slice().sort(compareEvidenceClaims);
+  return canonicalHash(ordered.map((c) => [
+    String(c.claim_id || ''), String(c.normalized_value || ''),
+  ]));
+}
+
+function evidenceLatestAdj(adjs) {
+  if (!adjs || !adjs.length) return null;
+  let best = adjs[0];
+  for (const adj of adjs.slice(1)) {
+    const aTime = String(adj.created_at || '');
+    const bTime = String(best.created_at || '');
+    const cmpTime = compareCodePoints(aTime, bTime);
+    if (cmpTime > 0 || (cmpTime === 0
+      && compareCodePoints(String(adj.adjudication_id || ''), String(best.adjudication_id || '')) > 0)) {
+      best = adj;
+    }
+  }
+  return best;
+}
+
+async function verifyEvidenceReconciliation(block, passed) {
+  if (!block || typeof block !== 'object' || Array.isArray(block)) {
+    fail('evidence_reconciliation', 'expected an object');
+  }
+  if (block.schema_version !== 'evidence_reconciliation.v1') {
+    fail('evidence_reconciliation.schema_version', 'expected evidence_reconciliation.v1');
+  }
+  const schema = block.schema;
+  if (!schema || typeof schema !== 'object' || Array.isArray(schema)) {
+    fail('evidence_reconciliation.schema', 'expected an object');
+  }
+  if (!Array.isArray(schema.fields)) {
+    fail('evidence_reconciliation.schema', 'fields must be a list');
+  }
+  if (await canonicalHash(schema) !== block.schema_hash) {
+    fail('evidence_reconciliation.schema_hash', 'schema does not hash to its claimed schema_hash');
+  }
+  const specs = new Map();
+  for (const raw of schema.fields) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      fail('evidence_reconciliation.schema', 'field must be an object');
+    }
+    const key = String(raw.key || '');
+    if (!key || specs.has(key)) {
+      fail('evidence_reconciliation.schema', 'field keys must be non-empty and unique');
+    }
+    const comparison = String(raw.comparison || 'text').toLowerCase();
+    if (!EVIDENCE_MODES.has(comparison)) {
+      fail('evidence_reconciliation.schema', `unknown comparison mode ${comparison}`);
+    }
+    let evidenceKinds = null;
+    if (raw.evidence_kinds !== undefined && raw.evidence_kinds !== null) {
+      const rk = raw.evidence_kinds;
+      if (!Array.isArray(rk) || !rk.length
+          || rk.some((k) => typeof k !== 'string' || !k.trim())
+          || new Set(rk.map((k) => k.trim())).size !== rk.length) {
+        fail('evidence_reconciliation.schema', 'evidence_kinds must be a non-empty unique list of kind names');
+      }
+      evidenceKinds = rk.map((k) => k.trim());
+    }
+    const spec = {
+      key,
+      label: raw.label || key,
+      description: raw.description || '',
+      comparison,
+      required: !!raw.required,
+      ...(evidenceKinds !== null ? { evidence_kinds: evidenceKinds } : {}),
+    };
+    const rawRoles = raw.attester_roles;
+    if (rawRoles !== undefined && rawRoles !== null) {
+      if (!Array.isArray(rawRoles) || !rawRoles.length
+          || rawRoles.some((r) => typeof r !== 'string' || !r.trim())
+          || new Set(rawRoles.map((r) => r.trim().toLowerCase())).size !== rawRoles.length) {
+        fail('evidence_reconciliation.schema', 'attester_roles must be a non-empty unique list of role names');
+      }
+      spec.attester_roles = rawRoles.map((r) => r.trim().toLowerCase());
+      spec.attestation_required = !!raw.attestation_required;
+    } else if (raw.attestation_required) {
+      fail('evidence_reconciliation.schema', 'attestation_required requires non-empty attester_roles');
+    }
+    specs.set(key, spec);
+  }
+
+  if (!Array.isArray(block.claims)) {
+    fail('evidence_reconciliation.claims', 'claims must be a list');
+  }
+  const claims = [];
+  const seenClaims = new Set();
+  for (const raw of block.claims) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      fail('evidence_reconciliation.claims', 'claim must be an object');
+    }
+    const doc = evidenceClaimDoc(raw);
+    const cid = String(doc.claim_id || '');
+    if (!cid || seenClaims.has(cid)) {
+      fail('evidence_reconciliation.claims', 'claim ids must be non-empty and unique');
+    }
+    seenClaims.add(cid);
+    if (await canonicalHash(doc) !== raw.content_hash) {
+      fail('evidence_reconciliation.claims', `claim ${cid.slice(0, 16)}… does not hash to its content_hash`);
+    }
+    let ea = null;
+    if (doc.metadata && doc.metadata.evidence_authority !== undefined) {
+      ea = doc.metadata.evidence_authority;
+      if (!ea || typeof ea !== 'object' || Array.isArray(ea)) {
+        fail('evidence_reconciliation.claims.evidence_authority', 'evidence_authority must be an object');
+      }
+      validateEvidenceAuthorityFields({
+        authority: ea.authority,
+        scope: ea.scope,
+        intakeClass: ea.intake_class,
+        subtype: ea.subtype,
+        evidenceKind: ea.evidence_kind,
+        authoritySource: ea.authority_source,
+        check: 'evidence_reconciliation.claims.evidence_authority',
+        requireMarker: true,
+      });
+    }
+    const key = String(doc.field_key || '');
+    const spec = specs.get(key);
+    if (!spec) {
+      fail('evidence_reconciliation.claims', `claim references undeclared field ${key}`);
+    }
+    if (spec.evidence_kinds && ea && ea.evidence_kind && !spec.evidence_kinds.includes(ea.evidence_kind)) {
+      fail('evidence_reconciliation.claims.evidence_authority',
+        `evidence_kind ${ea.evidence_kind} is not allowed for field ${key}`);
+    }
+    const expectedNorm = normalizeEvidenceValue(doc.value, spec.comparison);
+    if (doc.normalized_value !== expectedNorm) {
+      fail('evidence_reconciliation.claims', `claim ${cid.slice(0, 16)}… carries a non-canonical value`);
+    }
+    claims.push({ ...doc, content_hash: raw.content_hash });
+  }
+
+  if (!Array.isArray(block.adjudications)) {
+    fail('evidence_reconciliation.adjudications', 'adjudications must be a list');
+  }
+  const adjudications = [];
+  const seenAdjs = new Set();
+  for (const raw of block.adjudications) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      fail('evidence_reconciliation.adjudications', 'adjudication must be an object');
+    }
+    const doc = evidenceAdjDoc(raw);
+    const aid = String(doc.adjudication_id || '');
+    if (!aid || seenAdjs.has(aid)) {
+      fail('evidence_reconciliation.adjudications', 'adjudication ids must be non-empty and unique');
+    }
+    seenAdjs.add(aid);
+    if (await canonicalHash(doc) !== raw.content_hash) {
+      fail('evidence_reconciliation.adjudications', `adjudication ${aid.slice(0, 16)}… does not hash to its content_hash`);
+    }
+    const key = String(doc.field_key || '');
+    const spec = specs.get(key);
+    if (!spec) {
+      fail('evidence_reconciliation.adjudications', `adjudication references undeclared field ${key}`);
+    }
+    if (!EVIDENCE_OUTCOMES.has(doc.outcome)) {
+      fail('evidence_reconciliation.adjudications', `unknown adjudication outcome ${doc.outcome}`);
+    }
+    if (!String(doc.reason || '').trim()) {
+      fail('evidence_reconciliation.adjudications', 'adjudication reason must be non-empty');
+    }
+    if (!String(doc.actor_id || '').trim()) {
+      fail('evidence_reconciliation.adjudications', 'adjudication actor_id must be non-empty');
+    }
+    const chosen = doc.chosen_value;
+    const chosenNorm = doc.chosen_normalized_value;
+    if (chosen !== null) {
+      if (chosenNorm !== normalizeEvidenceValue(chosen, spec.comparison)) {
+        fail('evidence_reconciliation.adjudications', 'chosen value is not canonically normalized');
+      }
+    } else if (chosenNorm !== null) {
+      fail('evidence_reconciliation.adjudications', 'chosen_normalized_value without chosen_value');
+    }
+    if (doc.outcome === 'resolved') {
+      if (!String(chosen || '').trim()) {
+        fail('evidence_reconciliation.adjudications', 'resolved adjudication requires a chosen value');
+      }
+      const distinct = new Set(claims
+        .filter((c) => String(c.field_key || '') === key)
+        .map((c) => String(c.normalized_value || '')));
+      if (!distinct.has(chosenNorm)) {
+        fail('evidence_reconciliation.adjudications', "resolved value is not one of the field's claims");
+      }
+    }
+    adjudications.push({ ...doc, content_hash: raw.content_hash });
+  }
+
+  const claimsById = new Map();
+  for (const claim of claims) {
+    claimsById.set(String(claim.claim_id || ''), claim);
+  }
+
+  const rawClaimAtts = block.claim_attestations === undefined ? [] : block.claim_attestations;
+  if (rawClaimAtts !== null && !Array.isArray(rawClaimAtts)) {
+    fail('evidence_reconciliation.claim_attestations', 'claim_attestations must be a list');
+  }
+  const claimAttestations = [];
+  const seenClaimAtts = new Set();
+  for (const raw of (rawClaimAtts || [])) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      fail('evidence_reconciliation.claim_attestations', 'claim attestation must be an object');
+    }
+    const doc = evidenceClaimAttestationDoc(raw);
+    const aid = String(doc.attestation_id || '');
+    if (!aid || seenClaimAtts.has(aid)) {
+      fail('evidence_reconciliation.claim_attestations', 'claim attestation ids must be non-empty and unique');
+    }
+    seenClaimAtts.add(aid);
+    if (await canonicalHash(doc) !== raw.content_hash) {
+      fail('evidence_reconciliation.claim_attestations', `claim attestation ${aid.slice(0, 16)}… does not hash to its content_hash`);
+    }
+    const key = String(doc.field_key || '');
+    const spec = specs.get(key);
+    if (!spec) {
+      fail('evidence_reconciliation.claim_attestations', `claim attestation references undeclared field ${key}`);
+    }
+    if (!spec.attester_roles || !spec.attester_roles.length) {
+      fail('evidence_reconciliation.claim_attestations', `field ${key} has no pack-declared attester_roles`);
+    }
+    const claim = claimsById.get(String(doc.claim_id || ''));
+    if (!claim) {
+      fail('evidence_reconciliation.claim_attestations', `claim attestation references unknown claim ${doc.claim_id}`);
+    }
+    if (String(claim.field_key || '') !== key) {
+      fail('evidence_reconciliation.claim_attestations', 'claim attestation field does not match claim field');
+    }
+    if (String(doc.claim_content_hash || '') !== String(claim.content_hash || '')) {
+      fail('evidence_reconciliation.claim_attestations', 'claim attestation does not bind the claim content hash');
+    }
+    if (!String(doc.actor_id || '').trim()) {
+      fail('evidence_reconciliation.claim_attestations', 'claim attestation actor_id must be non-empty');
+    }
+    if (!String(doc.note || '').trim()) {
+      fail('evidence_reconciliation.claim_attestations', 'claim attestation note must be non-empty');
+    }
+    if (!spec.attester_roles.includes(String(doc.actor_role || ''))) {
+      fail('evidence_reconciliation.claim_attestations', `actor_role ${doc.actor_role} is not allowed for field ${key}`);
+    }
+    claimAttestations.push({ ...doc, content_hash: raw.content_hash });
+  }
+
+  const byField = new Map();
+  for (const claim of claims) {
+    const key = String(claim.field_key || '');
+    if (!byField.has(key)) byField.set(key, []);
+    byField.get(key).push(claim);
+  }
+  const adjByField = new Map();
+  for (const adj of adjudications) {
+    const key = String(adj.field_key || '');
+    if (!adjByField.has(key)) adjByField.set(key, []);
+    adjByField.get(key).push(adj);
+  }
+
+  const expectedFields = [];
+  const expectedConflicts = [];
+  const fieldStates = [];
+  const sortedKeys = Array.from(specs.keys()).sort(compareCodePoints);
+  for (const key of sortedKeys) {
+    const spec = specs.get(key);
+    const fieldClaims = (byField.get(key) || []).slice().sort(compareEvidenceClaims);
+    const claimIds = fieldClaims.map((c) => String(c.claim_id || ''));
+    const distinctValues = Array.from(new Set(
+      fieldClaims.map((c) => String(c.normalized_value || '')),
+    )).sort(compareCodePoints);
+    const signature = await evidenceFieldSignature(fieldClaims);
+    const isConflict = distinctValues.length > 1;
+    const latestAdj = evidenceLatestAdj(adjByField.get(key) || []);
+    const effective = latestAdj
+      && String(latestAdj.conflict_signature || '') === signature ? latestAdj : null;
+    let state;
+    let value;
+    if (!fieldClaims.length) {
+      state = 'missing'; value = null;
+    } else if (isConflict) {
+      state = 'conflict_open'; value = null;
+    } else {
+      state = 'consistent'; value = distinctValues[0];
+    }
+    let adjudicationId = null;
+    if (effective) {
+      state = String(effective.outcome || 'flagged');
+      adjudicationId = String(effective.adjudication_id || '');
+      const chosen = effective.chosen_normalized_value;
+      value = chosen !== null && chosen !== undefined && chosen !== '' ? String(chosen) : null;
+    }
+    const conflictId = isConflict ? `conf-${signature.slice(0, 12)}` : null;
+    const fieldOut = {
+      key,
+      label: spec.label,
+      description: spec.description,
+      comparison: spec.comparison,
+      required: spec.required,
+      claim_count: fieldClaims.length,
+      distinct_values: distinctValues,
+      state,
+      conflict_id: conflictId,
+      value,
+      adjudication_id: adjudicationId,
+    };
+    if (Object.prototype.hasOwnProperty.call(spec, 'attester_roles')
+        || Object.prototype.hasOwnProperty.call(spec, 'attestation_required')) {
+      const claimHashes = new Map();
+      for (const c of fieldClaims) claimHashes.set(String(c.claim_id || ''), String(c.content_hash || ''));
+      const allowedRoles = new Set(spec.attester_roles || []);
+      const validAtt = [];
+      for (const att of claimAttestations) {
+        if (String(att.field_key || '') !== key) continue;
+        const cid = String(att.claim_id || '');
+        if (!cid || !claimHashes.has(cid)) continue;
+        if (String(att.claim_content_hash || '') !== claimHashes.get(cid)) continue;
+        if (allowedRoles.size && !allowedRoles.has(String(att.actor_role || ''))) continue;
+        if (!String(att.actor_id || '').trim()) continue;
+        validAtt.push(att);
+      }
+      fieldOut.attestation_required = !!spec.attestation_required;
+      fieldOut.attestation_count = validAtt.length;
+      fieldOut.attestation_actor_ids = Array.from(new Set(
+        validAtt.map((a) => String(a.actor_id || '')),
+      )).sort(compareCodePoints);
+      fieldOut.attestation_satisfied = validAtt.length > 0;
+    }
+    expectedFields.push(fieldOut);
+    fieldStates.push([key, state, value]);
+    if (isConflict) {
+      expectedConflicts.push({
+        conflict_id: conflictId,
+        field_key: key,
+        label: spec.label,
+        signature,
+        claim_ids: claimIds,
+        distinct_values: distinctValues,
+        status: EVIDENCE_OUTCOMES.has(state) ? state : 'open',
+        adjudication_id: adjudicationId,
+        chosen_normalized_value: effective ? value : null,
+      });
+    }
+  }
+
+  const missingRequired = expectedFields
+    .filter((f) => f.required && f.claim_count === 0)
+    .map((f) => f.key)
+    .sort(compareCodePoints);
+  const hasAttestationContract = Array.from(specs.values()).some((spec) => (
+    Object.prototype.hasOwnProperty.call(spec, 'attester_roles')
+    || Object.prototype.hasOwnProperty.call(spec, 'attestation_required')
+  ));
+  const missingAttestations = hasAttestationContract ? expectedFields
+    .filter((f) => f.attestation_required && f.claim_count > 0 && !f.attestation_satisfied)
+    .map((f) => f.key)
+    .sort(compareCodePoints) : [];
+  const openConflicts = expectedConflicts.filter((c) => c.status === 'open').length;
+  const resolvedConflicts = expectedConflicts.filter((c) => c.status === 'resolved').length;
+  const uncertainFields = expectedFields
+    .filter((f) => f.state === 'uncertain').map((f) => f.key).sort(compareCodePoints);
+  const flaggedFields = expectedFields
+    .filter((f) => f.state === 'flagged').map((f) => f.key).sort(compareCodePoints);
+  const resolvedFields = expectedFields
+    .filter((f) => f.state === 'resolved').map((f) => f.key).sort(compareCodePoints);
+  const hasGaps = !!(missingRequired.length || missingAttestations.length
+    || openConflicts || uncertainFields.length || flaggedFields.length);
+  const expectedReadiness = {
+    declared_fields: expectedFields.length,
+    present_fields: expectedFields.filter((f) => f.claim_count > 0).length,
+    missing_required: missingRequired,
+    conflict_count: expectedConflicts.length,
+    open_conflicts: openConflicts,
+    resolved_conflicts: resolvedConflicts,
+    uncertain_fields: uncertainFields,
+    flagged_fields: flaggedFields,
+    resolved_fields: resolvedFields,
+    has_required_gaps: !!(missingRequired.length || missingAttestations.length),
+    has_open_conflicts: openConflicts > 0,
+    status: hasGaps ? 'gaps_open' : 'no_open_gaps',
+    statement: EVIDENCE_STATEMENT,
+  };
+  if (hasAttestationContract) {
+    expectedReadiness.missing_attestations = missingAttestations;
+    expectedReadiness.has_missing_attestations = missingAttestations.length > 0;
+  }
+  if (await canonicalHash(expectedFields) !== await canonicalHash(block.fields)) {
+    fail('evidence_reconciliation.fields', 'field states do not match the signed claims and adjudications');
+  }
+  if (await canonicalHash(expectedConflicts) !== await canonicalHash(block.conflicts)) {
+    fail('evidence_reconciliation.conflicts', 'conflict register does not match the signed claims');
+  }
+  if (await canonicalHash(expectedReadiness) !== await canonicalHash(block.readiness)) {
+    fail('evidence_reconciliation.readiness', 'readiness summary does not match the signed claims');
+  }
+  const stateHashPayload = {
+    schema_hash: block.schema_hash,
+    claim_hashes: claims.map((c) => String(c.content_hash || '')).sort(compareCodePoints),
+    adjudication_hashes: adjudications.map((a) => String(a.content_hash || '')).sort(compareCodePoints),
+    field_states: fieldStates,
+  };
+  if (claimAttestations.length) {
+    stateHashPayload.claim_attestation_hashes = claimAttestations
+      .map((a) => String(a.content_hash || '')).sort(compareCodePoints);
+  }
+  const expectedStateHash = await canonicalHash(stateHashPayload);
+  if (expectedStateHash !== block.state_hash) {
+    fail('evidence_reconciliation.state_hash', 'evidence state hash does not match the signed block');
+  }
+  const att = block.attestation;
+  if (att !== null && att !== undefined) {
+    if (typeof att !== 'object' || Array.isArray(att)) {
+      fail('evidence_reconciliation.attestation', 'attestation must be an object');
+    }
+    const attDoc = {
+      attestation_id: att.attestation_id === undefined ? null : att.attestation_id,
+      pack_id: att.pack_id === undefined ? null : att.pack_id,
+      schema_hash: att.schema_hash === undefined ? null : att.schema_hash,
+      state_hash: att.state_hash === undefined ? null : att.state_hash,
+      actor_id: att.actor_id === undefined ? null : att.actor_id,
+      note: att.note === undefined ? null : att.note,
+      snapshot: att.snapshot === undefined ? null : att.snapshot,
+      attested_at: att.attested_at === undefined ? null : att.attested_at,
+    };
+    if (await canonicalHash(attDoc) !== att.content_hash) {
+      fail('evidence_reconciliation.attestation', 'attestation does not hash to its content_hash');
+    }
+    if (att.schema_hash !== block.schema_hash) {
+      fail('evidence_reconciliation.attestation', 'attestation schema hash does not match the block');
+    }
+    if (att.state_hash !== expectedStateHash) {
+      fail('evidence_reconciliation.attestation', 'attestation is stale for the bound evidence state');
+    }
+    if (att.pack_id !== (block.pack_id || '')) {
+      fail('evidence_reconciliation.attestation', 'attestation pack id does not match the block');
+    }
+    if (!String(att.note || '').trim()) {
+      fail('evidence_reconciliation.attestation', 'attestation note must be non-empty');
+    }
+    if (!String(att.actor_id || '').trim()) {
+      fail('evidence_reconciliation.attestation', 'attestation actor_id must be non-empty');
+    }
+    const expectedSnapshot = {
+      schema_hash: block.schema_hash,
+      state_hash: expectedStateHash,
+      declared_fields: expectedReadiness.declared_fields,
+      present_fields: expectedReadiness.present_fields,
+      missing_required: expectedReadiness.missing_required.slice(),
+      conflict_count: expectedReadiness.conflict_count,
+      open_conflicts: expectedReadiness.open_conflicts,
+      uncertain_fields: expectedReadiness.uncertain_fields.slice(),
+      flagged_fields: expectedReadiness.flagged_fields.slice(),
+      status: expectedReadiness.status,
+    };
+    if (Object.prototype.hasOwnProperty.call(expectedReadiness, 'missing_attestations')) {
+      expectedSnapshot.missing_attestations = expectedReadiness.missing_attestations.slice();
+    }
+    if (await canonicalHash(expectedSnapshot) !== await canonicalHash(att.snapshot)) {
+      fail('evidence_reconciliation.attestation', 'attestation snapshot does not match the bound state');
+    }
+  } else if (schema.require_attestation) {
+    fail('evidence_reconciliation.attestation', 'this pack requires a current evidence-readiness attestation');
+  }
+  passed.push('evidence_reconciliation');
+}
+
 async function verifyReceipt(receipt, anchor, options = {}) {
   const passed = [];
   const skipped = [];
   try {
-    if (options.requireAnchor && !anchor) {
-      fail('Signer anchor', 'an anchor is required by policy');
-    }
     if (!receipt || receipt.schema_version !== 'cdr.v1') {
       fail('Schema version', "expected 'cdr.v1'");
     }
     const cdo = receipt.cdo_payload || {};
+    const signedSigReq = cdo.signature_requirements || {};
+    const signedRequiresAnchor = signedSigReq.policy_require_anchor === true;
+    if ((options.requireAnchor || signedRequiresAnchor) && !anchor) {
+      fail('Signer anchor', 'an anchor is required by policy');
+    }
     const cdoVersion = cdo.schema_version;
     if (cdoVersion !== 'cdo.v1' && cdoVersion !== 'cdo.v2') {
       fail('CDO schema version', "expected 'cdo.v1' or 'cdo.v2'");
@@ -575,6 +1175,13 @@ async function verifyReceipt(receipt, anchor, options = {}) {
     }
     passed.push('Environment binding');
 
+    // Optional pack-declared evidence reconciliation block. Legacy records
+    // without it verify unchanged; when present every claim, conflict,
+    // adjudication, readiness gap and attestation is recomputed.
+    if (cdo.evidence_reconciliation !== undefined && cdo.evidence_reconciliation !== null) {
+      await verifyEvidenceReconciliation(cdo.evidence_reconciliation, passed);
+    }
+
     const ks = cdo.knowledge_state || {};
     const entries = ks.entries || [];
     if (ks.snapshot_hash || entries.length) {
@@ -594,6 +1201,15 @@ async function verifyReceipt(receipt, anchor, options = {}) {
         const meta = e.metadata || {};
         const auth = String(meta.authority || '');
         if (auth && !AUTHORITIES.has(auth)) fail('knowledge_state.entry.authority', `entry authority ${auth} is not one of the five`);
+        validateEvidenceAuthorityFields({
+          authority: meta.authority || null,
+          scope: meta.scope || null,
+          intakeClass: meta.intake_class,
+          subtype: meta.kind_subtype || meta.subtype,
+          evidenceKind: meta.evidence_kind,
+          authoritySource: meta.authority_source,
+          check: 'knowledge_state.entry.evidence_authority',
+        });
         const ch = String(e.content_hash || '');
         if (EVIDENCE_KINDS.has(kind) && ch.length !== 64) {
           fail('knowledge_state.entry.content_hash', 'a evidence entry must carry a sha256 content_hash');

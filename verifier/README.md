@@ -33,6 +33,14 @@ the v1 fixture; the frozen v2 HTML and current verifier report 26 checks
 on the `cdo.v2` fixture; the v3 hybrid PQ fixture reports 27 checks with
 Python (browser HTML fails closed because Web Crypto has no ML-DSA).
 
+The current verifier also enforces a receipt's signed
+`signature_requirements.policy_require_anchor` flag: when it is true and no
+anchor is supplied the check fails closed. With an anchor, the CLI prints a
+`SIGNER ANCHOR` block with owner, institution, key status, signing time and
+freshness (`current`, `revoked_after_signing` or `revoked`). An anchor is
+still installation-published, not an external root of trust; pin its digest
+with `--anchor-sha256` or obtain it over a channel you trust.
+
 ## Anchor example
 
 `anchor-example.json` is a `signer-anchor.v1` document binding the v1

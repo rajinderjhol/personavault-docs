@@ -14,6 +14,7 @@ Exit code:
 import base64
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from typing import Any
@@ -473,32 +474,88 @@ def _anchor_entry_for(
     )
 
 
+def _anchor_freshness(
+    entry: dict,
+    anchor: dict,
+    signed_at: str,
+    trusted: bool,
+) -> dict:
+    """Structured anchor binding, revocation and signing-window detail."""
+    revoked_raw = entry.get("revoked_at")
+    valid_from_raw = entry.get("valid_from") or entry.get("created_at")
+    valid_until_raw = entry.get("valid_until") or revoked_raw
+    revoked_at = _parse_iso(revoked_raw)
+    at = _parse_iso(signed_at) if signed_at else None
+    revoked_after_signing = bool(revoked_at and at and at < revoked_at)
+    revoked_at_or_before_signing = bool(revoked_at and at and at >= revoked_at)
+    currently_revoked = bool(revoked_raw or entry.get("status") == "revoked")
+    freshness = "current"
+    if currently_revoked:
+        freshness = (
+            "revoked_after_signing"
+            if revoked_after_signing
+            else "revoked"
+        )
+    return {
+        "status": "verified",
+        "matched": True,
+        "key_id": entry.get("key_id"),
+        "owner": entry.get("owner"),
+        "institution": entry.get("institution"),
+        "key_status": entry.get("status"),
+        "valid_from": valid_from_raw,
+        "valid_until": valid_until_raw,
+        "revoked_at": revoked_raw,
+        "signed_at": signed_at or None,
+        "signed_at_trusted": bool(trusted),
+        "valid_at_signing": True,
+        "revoked_at_or_before_signing": revoked_at_or_before_signing,
+        "revoked_after_signing": revoked_after_signing,
+        "currently_revoked": currently_revoked,
+        "freshness": freshness,
+        "anchor_issued_at": anchor.get("issued_at"),
+        "anchor_schema_version": anchor.get("schema_version"),
+        "trust_note": (
+            "Anchor is installation-published, not an external root of trust; "
+            "verify its digest over a trusted channel or pin --anchor-sha256."
+        ),
+    }
+
+
 def verify_signer_anchor(
     receipt: dict, anchor: dict | None, passed: list, skipped: list
-) -> None:
+) -> dict:
     """Bind the receipt's signing key to an owner/institution.
 
     An anchor is optional: without one the verifier can still prove bytes
     and signature, but cannot say who the key belongs to. With one, a
     third party can check the binding without trusting the receipt issuer.
+    Returns structured binding/freshness detail for callers that report it.
     """
     if anchor is None:
         skipped.append("Signer anchor (no anchor document supplied)")
-        return
+        return {
+            "status": "not_checked",
+            "matched": False,
+            "reason": "no_anchor_supplied",
+        }
     if anchor.get("schema_version") != "signer-anchor.v1":
         raise Failure("Signer anchor", "unsupported anchor schema")
     chair = receipt.get("chair") or {}
     pub_b64 = chair.get("public_key_b64")
     if not pub_b64:
         raise Failure("Signer anchor", "receipt has no chair public_key_b64")
+    signed_at, trusted = _receipt_signed_at(receipt)
     entry = _anchor_entry_for(
         anchor.get("keys") or [],
         pub_b64,
-        *_receipt_signed_at(receipt),
+        signed_at,
+        trusted,
     )
     if not entry.get("owner") or not entry.get("institution"):
         raise Failure("Signer anchor", "anchor entry lacks owner or institution binding")
     passed.append("Signer anchor")
+    return _anchor_freshness(entry, anchor, signed_at, trusted)
 
 
 def _is_sha256_hex(value: Any) -> bool:
@@ -810,11 +867,672 @@ def verify_archive_countersignature(
     passed.append("Archive countersignature")
 
 
+
+_EVIDENCE_MODES = frozenset({"exact", "text", "date", "number"})
+_EVIDENCE_OUTCOMES = frozenset({"resolved", "uncertain", "flagged"})
+_EVIDENCE_STATEMENT = (
+    "Relative to the pack-declared fields and recorded claims only; "
+    "not a completeness or correctness claim about the underlying record."
+)
+_EVIDENCE_DATE_RE = re.compile(
+    r"^(\d{4})-(\d{2})-(\d{2})"
+    r"(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.[0-9]+)?)?"
+    r"(?:Z|[+-]\d{2}:?\d{2})?)?$"
+)
+_EVIDENCE_NUMBER_RE = re.compile(r"^([+-]?)(\d+)(?:\.(\d+))?$")
+
+
+def _evidence_normalize_value(value, comparison):
+    raw = str(value if value is not None else "")
+    mode = str(comparison or "text").strip().lower()
+    if mode == "exact":
+        return raw.strip()
+    if mode == "date":
+        candidate = raw.strip()
+        match = _EVIDENCE_DATE_RE.fullmatch(candidate)
+        if match:
+            year, month, day, hour, minute, second = match.groups()
+            if (
+                1 <= int(month) <= 12
+                and 1 <= int(day) <= 31
+                and (hour is None or (
+                    0 <= int(hour) <= 23
+                    and 0 <= int(minute) <= 59
+                    and (second is None or 0 <= int(second) <= 59)
+                ))
+            ):
+                if hour is None:
+                    return f"{year}-{month}-{day}"
+                return f"{year}-{month}-{day}T{hour}:{minute}:{second or '00'}"
+        return " ".join(raw.split()).lower()
+    if mode == "number":
+        candidate = re.sub(r"\s+", "", raw).replace(",", "")
+        match = _EVIDENCE_NUMBER_RE.fullmatch(candidate)
+        if match:
+            sign, int_part, frac = match.groups()
+            int_part = int_part.lstrip("0") or "0"
+            frac = (frac or "").rstrip("0")
+            is_zero = int_part == "0" and not frac
+            prefix = "-" if sign == "-" and not is_zero else ""
+            return f"{prefix}{int_part}" + (f".{frac}" if frac else "")
+        return " ".join(raw.split()).lower()
+    return " ".join(raw.split()).lower()
+
+
+def _validate_evidence_authority_fields(
+    *,
+    authority,
+    scope,
+    intake_class,
+    subtype,
+    evidence_kind,
+    authority_source,
+    check: str,
+    require_marker: bool = False,
+):
+    """ADR 0094: validate optional evidence-authority metadata fail-closed."""
+    allowed_authority = {"binding", "grounding", "precedent", "advisory", "contextual"}
+    allowed_intake = {"authoritative", "emergent"}
+    allowed_scope = {"case", "environment"}
+    if authority not in (None, "") and authority not in allowed_authority:
+        raise Failure(check, f"authority {authority!r} is not one of the five")
+    if scope not in (None, "") and scope not in allowed_scope:
+        raise Failure(check, f"scope {scope!r} is not case or environment")
+    if intake_class not in (None, "") and intake_class not in allowed_intake:
+        raise Failure(check, f"intake_class {intake_class!r} is invalid")
+    if authority == "binding" and intake_class == "emergent":
+        raise Failure(check, "intake_class emergent cannot pair with authority binding")
+    if (
+        intake_class == "authoritative"
+        and authority in {"advisory", "precedent", "contextual"}
+        and not str(subtype or "").strip()
+    ):
+        raise Failure(
+            check,
+            "authoritative intake_class with advisory/precedent/contextual requires subtype",
+        )
+    marker_present = authority_source is not None
+    new_fields_present = any(
+        v not in (None, "") for v in (intake_class, evidence_kind)
+    ) or marker_present
+    if not new_fields_present and not require_marker:
+        return
+    if not isinstance(authority_source, dict):
+        raise Failure(check, "authority_source must be an object")
+    origin = str(authority_source.get("origin") or "")
+    if origin not in {"pack", "legacy_fallback"}:
+        raise Failure(check, f"authority_source.origin {origin!r} is invalid")
+    if origin == "pack":
+        for key in ("pack_id", "pack_version", "pack_hash"):
+            if not str(authority_source.get(key) or "").strip():
+                raise Failure(check, f"authority_source.{key} is required for pack origin")
+        if authority not in allowed_authority or intake_class not in allowed_intake:
+            raise Failure(
+                check,
+                "pack authority_source requires authority and intake_class",
+            )
+    else:
+        if any(authority_source.get(k) for k in ("pack_id", "pack_version", "pack_hash")):
+            raise Failure(check, "legacy_fallback authority_source must not carry pack identity")
+        if intake_class == "authoritative":
+            raise Failure(check, "legacy_fallback authority_source must not claim authoritative intake")
+
+
+def _evidence_authority_from_meta(meta):
+    if not isinstance(meta, dict):
+        return None
+    return meta.get("evidence_authority")
+
+
+def _evidence_claim_doc(raw):
+    return {
+        "claim_id": raw.get("claim_id"),
+        "field_key": raw.get("field_key"),
+        "value": raw.get("value"),
+        "normalized_value": raw.get("normalized_value"),
+        "source_kind": raw.get("source_kind") or "manual",
+        "source_id": raw.get("source_id"),
+        "source_label": raw.get("source_label"),
+        "document_id": raw.get("document_id"),
+        "excerpt": raw.get("excerpt"),
+        "claimed_at": raw.get("claimed_at"),
+        "actor_id": raw.get("actor_id"),
+        "metadata": raw.get("metadata") or {},
+    }
+
+
+def _evidence_adj_doc(raw):
+    return {
+        "adjudication_id": raw.get("adjudication_id"),
+        "field_key": raw.get("field_key"),
+        "outcome": raw.get("outcome"),
+        "chosen_value": raw.get("chosen_value"),
+        "chosen_normalized_value": raw.get("chosen_normalized_value"),
+        "reason": raw.get("reason"),
+        "actor_id": raw.get("actor_id"),
+        "conflict_signature": raw.get("conflict_signature"),
+        "claim_ids": sorted(str(x) for x in (raw.get("claim_ids") or [])),
+        "created_at": raw.get("created_at"),
+    }
+
+
+def _evidence_claim_attestation_doc(raw):
+    return {
+        "attestation_id": raw.get("attestation_id"),
+        "field_key": raw.get("field_key"),
+        "claim_id": raw.get("claim_id"),
+        "claim_content_hash": raw.get("claim_content_hash"),
+        "actor_id": raw.get("actor_id"),
+        "actor_role": raw.get("actor_role"),
+        "note": raw.get("note"),
+        "attested_at": raw.get("attested_at"),
+    }
+
+
+def _evidence_field_signature(claims):
+    ordered = sorted(
+        claims,
+        key=lambda c: (str(c.get("claim_id") or ""),
+                       str(c.get("normalized_value") or "")),
+    )
+    return canonical_hash([
+        [str(c.get("claim_id") or ""), str(c.get("normalized_value") or "")]
+        for c in ordered
+    ])
+
+
+def _evidence_latest_adj(adjudications):
+    if not adjudications:
+        return None
+    return max(
+        adjudications,
+        key=lambda a: (str(a.get("created_at") or ""),
+                       str(a.get("adjudication_id") or "")),
+    )
+
+
+def verify_evidence_reconciliation(block, passed):
+    """Pack-declared evidence claims, conflicts, adjudications and gaps.
+
+    Optional/additive: legacy receipts without the block verify unchanged.
+    The check recomputes every claim/adjudication/attestation hash,
+    re-derives the conflict set and readiness, and enforces any pack-declared
+    attestation requirement.
+    """
+    if not isinstance(block, dict):
+        raise Failure("evidence_reconciliation", "expected an object")
+    if block.get("schema_version") != "evidence_reconciliation.v1":
+        raise Failure("evidence_reconciliation.schema_version",
+                      "expected evidence_reconciliation.v1")
+    schema = block.get("schema")
+    if not isinstance(schema, dict):
+        raise Failure("evidence_reconciliation.schema", "expected an object")
+    raw_fields = schema.get("fields")
+    if not isinstance(raw_fields, list):
+        raise Failure("evidence_reconciliation.schema", "fields must be a list")
+    if canonical_hash(schema) != block.get("schema_hash"):
+        raise Failure("evidence_reconciliation.schema_hash",
+                      "schema does not hash to its claimed schema_hash")
+    specs = {}
+    for raw in raw_fields:
+        if not isinstance(raw, dict):
+            raise Failure("evidence_reconciliation.schema", "field must be an object")
+        key = str(raw.get("key") or "")
+        if not key or key in specs:
+            raise Failure("evidence_reconciliation.schema",
+                          "field keys must be non-empty and unique")
+        comparison = str(raw.get("comparison") or "text").lower()
+        if comparison not in _EVIDENCE_MODES:
+            raise Failure("evidence_reconciliation.schema",
+                          f"unknown comparison mode {comparison!r}")
+        raw_kinds = raw.get("evidence_kinds")
+        evidence_kinds = None
+        if raw_kinds is not None:
+            if (
+                not isinstance(raw_kinds, list)
+                or not raw_kinds
+                or any(not isinstance(k, str) or not k.strip() for k in raw_kinds)
+                or len({k.strip() for k in raw_kinds}) != len(raw_kinds)
+            ):
+                raise Failure(
+                    "evidence_reconciliation.schema",
+                    "evidence_kinds must be a non-empty unique list of kind names",
+                )
+            evidence_kinds = [k.strip() for k in raw_kinds]
+        spec = {
+            "key": key,
+            "label": raw.get("label") or key,
+            "description": raw.get("description") or "",
+            "comparison": comparison,
+            "required": bool(raw.get("required")),
+            **({"evidence_kinds": evidence_kinds} if evidence_kinds is not None else {}),
+        }
+        raw_roles = raw.get("attester_roles")
+        if raw_roles is not None:
+            if (
+                not isinstance(raw_roles, list)
+                or not raw_roles
+                or any(not isinstance(r, str) or not r.strip() for r in raw_roles)
+                or len({r.strip().lower() for r in raw_roles}) != len(raw_roles)
+            ):
+                raise Failure(
+                    "evidence_reconciliation.schema",
+                    "attester_roles must be a non-empty unique list of role names",
+                )
+            normalized_roles = [r.strip().lower() for r in raw_roles]
+            spec["attester_roles"] = normalized_roles
+            spec["attestation_required"] = bool(raw.get("attestation_required"))
+        elif raw.get("attestation_required"):
+            raise Failure(
+                "evidence_reconciliation.schema",
+                "attestation_required requires non-empty attester_roles",
+            )
+        specs[key] = spec
+
+    raw_claims = block.get("claims")
+    if not isinstance(raw_claims, list):
+        raise Failure("evidence_reconciliation.claims", "claims must be a list")
+    claims = []
+    seen_claims = set()
+    for raw in raw_claims:
+        if not isinstance(raw, dict):
+            raise Failure("evidence_reconciliation.claims", "claim must be an object")
+        doc = _evidence_claim_doc(raw)
+        cid = str(doc.get("claim_id") or "")
+        if not cid or cid in seen_claims:
+            raise Failure("evidence_reconciliation.claims",
+                          "claim ids must be non-empty and unique")
+        seen_claims.add(cid)
+        if canonical_hash(doc) != raw.get("content_hash"):
+            raise Failure("evidence_reconciliation.claims",
+                          f"claim {cid[:16]}… does not hash to its content_hash")
+        _ea = _evidence_authority_from_meta(doc.get("metadata"))
+        if _ea is not None:
+            if not isinstance(_ea, dict):
+                raise Failure("evidence_reconciliation.claims.evidence_authority",
+                              "evidence_authority must be an object")
+            _validate_evidence_authority_fields(
+                authority=_ea.get("authority"),
+                scope=_ea.get("scope"),
+                intake_class=_ea.get("intake_class"),
+                subtype=_ea.get("subtype"),
+                evidence_kind=_ea.get("evidence_kind"),
+                authority_source=_ea.get("authority_source"),
+                check="evidence_reconciliation.claims.evidence_authority",
+                require_marker=True,
+            )
+        key = str(doc.get("field_key") or "")
+        spec = specs.get(key)
+        if spec is None:
+            raise Failure("evidence_reconciliation.claims",
+                          f"claim references undeclared field {key!r}")
+        if (
+            spec.get("evidence_kinds") is not None
+            and isinstance(_ea, dict)
+            and _ea.get("evidence_kind")
+            and _ea.get("evidence_kind") not in spec["evidence_kinds"]
+        ):
+            raise Failure(
+                "evidence_reconciliation.claims.evidence_authority",
+                f"evidence_kind {_ea.get('evidence_kind')!r} is not allowed "
+                f"for field {key!r}",
+            )
+        expected_norm = _evidence_normalize_value(
+            doc.get("value"), spec["comparison"]
+        )
+        if doc.get("normalized_value") != expected_norm:
+            raise Failure("evidence_reconciliation.claims",
+                          f"claim {cid[:16]}… carries a non-canonical value")
+        claims.append({**doc, "content_hash": raw.get("content_hash")})
+
+    raw_adjs = block.get("adjudications")
+    if not isinstance(raw_adjs, list):
+        raise Failure("evidence_reconciliation.adjudications",
+                      "adjudications must be a list")
+    adjudications = []
+    seen_adjs = set()
+    for raw in raw_adjs:
+        if not isinstance(raw, dict):
+            raise Failure("evidence_reconciliation.adjudications",
+                          "adjudication must be an object")
+        doc = _evidence_adj_doc(raw)
+        aid = str(doc.get("adjudication_id") or "")
+        if not aid or aid in seen_adjs:
+            raise Failure("evidence_reconciliation.adjudications",
+                          "adjudication ids must be non-empty and unique")
+        seen_adjs.add(aid)
+        if canonical_hash(doc) != raw.get("content_hash"):
+            raise Failure("evidence_reconciliation.adjudications",
+                          f"adjudication {aid[:16]}… does not hash to its content_hash")
+        key = str(doc.get("field_key") or "")
+        spec = specs.get(key)
+        if spec is None:
+            raise Failure("evidence_reconciliation.adjudications",
+                          f"adjudication references undeclared field {key!r}")
+        if doc.get("outcome") not in _EVIDENCE_OUTCOMES:
+            raise Failure("evidence_reconciliation.adjudications",
+                          f"unknown adjudication outcome {doc.get('outcome')!r}")
+        if not str(doc.get("reason") or "").strip():
+            raise Failure("evidence_reconciliation.adjudications",
+                          "adjudication reason must be non-empty")
+        if not str(doc.get("actor_id") or "").strip():
+            raise Failure("evidence_reconciliation.adjudications",
+                          "adjudication actor_id must be non-empty")
+        chosen = doc.get("chosen_value")
+        chosen_norm = doc.get("chosen_normalized_value")
+        if chosen is not None:
+            if chosen_norm != _evidence_normalize_value(chosen, spec["comparison"]):
+                raise Failure("evidence_reconciliation.adjudications",
+                              "chosen value is not canonically normalized")
+        elif chosen_norm is not None:
+            raise Failure("evidence_reconciliation.adjudications",
+                          "chosen_normalized_value without chosen_value")
+        if doc.get("outcome") == "resolved":
+            if not str(chosen or "").strip():
+                raise Failure("evidence_reconciliation.adjudications",
+                              "resolved adjudication requires a chosen value")
+            distinct = {
+                str(c.get("normalized_value") or "")
+                for c in claims
+                if str(c.get("field_key") or "") == key
+            }
+            if chosen_norm not in distinct:
+                raise Failure("evidence_reconciliation.adjudications",
+                              "resolved value is not one of the field's claims")
+        adjudications.append({**doc, "content_hash": raw.get("content_hash")})
+
+    claims_by_id = {str(c.get("claim_id") or ""): c for c in claims}
+
+    raw_claim_atts = block.get("claim_attestations", [])
+    if raw_claim_atts is None:
+        raw_claim_atts = []
+    if not isinstance(raw_claim_atts, list):
+        raise Failure("evidence_reconciliation.claim_attestations",
+                      "claim_attestations must be a list")
+    claim_attestations = []
+    seen_claim_atts = set()
+    for raw in raw_claim_atts:
+        if not isinstance(raw, dict):
+            raise Failure("evidence_reconciliation.claim_attestations",
+                          "claim attestation must be an object")
+        doc = _evidence_claim_attestation_doc(raw)
+        aid = str(doc.get("attestation_id") or "")
+        if not aid or aid in seen_claim_atts:
+            raise Failure("evidence_reconciliation.claim_attestations",
+                          "claim attestation ids must be non-empty and unique")
+        seen_claim_atts.add(aid)
+        if canonical_hash(doc) != raw.get("content_hash"):
+            raise Failure("evidence_reconciliation.claim_attestations",
+                          f"claim attestation {aid[:16]}… does not hash to its content_hash")
+        key = str(doc.get("field_key") or "")
+        spec = specs.get(key)
+        if spec is None:
+            raise Failure("evidence_reconciliation.claim_attestations",
+                          f"claim attestation references undeclared field {key!r}")
+        if not spec.get("attester_roles"):
+            raise Failure("evidence_reconciliation.claim_attestations",
+                          f"field {key!r} has no pack-declared attester_roles")
+        claim = claims_by_id.get(str(doc.get("claim_id") or ""))
+        if claim is None:
+            raise Failure("evidence_reconciliation.claim_attestations",
+                          f"claim attestation references unknown claim {doc.get('claim_id')!r}")
+        if str(claim.get("field_key") or "") != key:
+            raise Failure("evidence_reconciliation.claim_attestations",
+                          "claim attestation field does not match claim field")
+        if str(doc.get("claim_content_hash") or "") != str(claim.get("content_hash") or ""):
+            raise Failure("evidence_reconciliation.claim_attestations",
+                          "claim attestation does not bind the claim content hash")
+        if not str(doc.get("actor_id") or "").strip():
+            raise Failure("evidence_reconciliation.claim_attestations",
+                          "claim attestation actor_id must be non-empty")
+        if not str(doc.get("note") or "").strip():
+            raise Failure("evidence_reconciliation.claim_attestations",
+                          "claim attestation note must be non-empty")
+        if str(doc.get("actor_role") or "") not in spec["attester_roles"]:
+            raise Failure("evidence_reconciliation.claim_attestations",
+                          f"actor_role {doc.get('actor_role')!r} is not allowed for field {key!r}")
+        claim_attestations.append({**doc, "content_hash": raw.get("content_hash")})
+
+    by_field = {}
+    for claim in claims:
+        by_field.setdefault(str(claim.get("field_key") or ""), []).append(claim)
+    adj_by_field = {}
+    for adj in adjudications:
+        adj_by_field.setdefault(str(adj.get("field_key") or ""), []).append(adj)
+
+    expected_fields = []
+    expected_conflicts = []
+    field_states = []
+    for key in sorted(specs):
+        spec = specs[key]
+        field_claims = sorted(
+            by_field.get(key, []),
+            key=lambda c: (str(c.get("claim_id") or ""),
+                           str(c.get("normalized_value") or "")),
+        )
+        claim_ids = [str(c.get("claim_id") or "") for c in field_claims]
+        distinct_values = sorted({
+            str(c.get("normalized_value") or "") for c in field_claims
+        })
+        signature = _evidence_field_signature(field_claims)
+        is_conflict = len(distinct_values) > 1
+        latest_adj = _evidence_latest_adj(adj_by_field.get(key, []))
+        effective = (
+            latest_adj
+            if latest_adj is not None
+            and str(latest_adj.get("conflict_signature") or "") == signature
+            else None
+        )
+        if not field_claims:
+            state = "missing"
+            value = None
+        elif is_conflict:
+            state = "conflict_open"
+            value = None
+        else:
+            state = "consistent"
+            value = distinct_values[0]
+        adjudication_id = None
+        if effective is not None:
+            state = str(effective.get("outcome") or "flagged")
+            adjudication_id = str(effective.get("adjudication_id") or "")
+            chosen = effective.get("chosen_normalized_value")
+            value = str(chosen) if chosen is not None and chosen != "" else None
+        conflict_id = f"conf-{signature[:12]}" if is_conflict else None
+        field_out = {
+            "key": key,
+            "label": spec["label"],
+            "description": spec["description"],
+            "comparison": spec["comparison"],
+            "required": spec["required"],
+            "claim_count": len(field_claims),
+            "distinct_values": distinct_values,
+            "state": state,
+            "conflict_id": conflict_id,
+            "value": value,
+            "adjudication_id": adjudication_id,
+        }
+        if "attester_roles" in spec or "attestation_required" in spec:
+            claim_hashes = {
+                str(c.get("claim_id") or ""): str(c.get("content_hash") or "")
+                for c in field_claims
+            }
+            allowed_roles = set(spec.get("attester_roles") or [])
+            valid_att = []
+            for att in claim_attestations:
+                if str(att.get("field_key") or "") != key:
+                    continue
+                cid = str(att.get("claim_id") or "")
+                if not cid or cid not in claim_hashes:
+                    continue
+                if str(att.get("claim_content_hash") or "") != claim_hashes[cid]:
+                    continue
+                if allowed_roles and str(att.get("actor_role") or "") not in allowed_roles:
+                    continue
+                if not str(att.get("actor_id") or "").strip():
+                    continue
+                valid_att.append(att)
+            field_out.update({
+                "attestation_required": bool(spec.get("attestation_required")),
+                "attestation_count": len(valid_att),
+                "attestation_actor_ids": sorted({
+                    str(a.get("actor_id") or "") for a in valid_att
+                }),
+                "attestation_satisfied": bool(valid_att),
+            })
+        expected_fields.append(field_out)
+        field_states.append([key, state, value])
+        if is_conflict:
+            expected_conflicts.append({
+                "conflict_id": conflict_id,
+                "field_key": key,
+                "label": spec["label"],
+                "signature": signature,
+                "claim_ids": claim_ids,
+                "distinct_values": distinct_values,
+                "status": state if state in _EVIDENCE_OUTCOMES else "open",
+                "adjudication_id": adjudication_id,
+                "chosen_normalized_value": (
+                    value if effective is not None else None
+                ),
+            })
+
+    missing_required = sorted(
+        f["key"] for f in expected_fields
+        if f["required"] and f["claim_count"] == 0
+    )
+    has_attestation_contract = any(
+        "attester_roles" in spec or "attestation_required" in spec
+        for spec in specs.values()
+    )
+    missing_attestations = sorted(
+        f["key"] for f in expected_fields
+        if f.get("attestation_required")
+        and f.get("claim_count", 0) > 0
+        and not f.get("attestation_satisfied")
+    ) if has_attestation_contract else []
+    open_conflicts = sum(1 for c in expected_conflicts if c["status"] == "open")
+    resolved_conflicts = sum(1 for c in expected_conflicts if c["status"] == "resolved")
+    uncertain_fields = sorted(
+        f["key"] for f in expected_fields if f["state"] == "uncertain"
+    )
+    flagged_fields = sorted(
+        f["key"] for f in expected_fields if f["state"] == "flagged"
+    )
+    resolved_fields = sorted(
+        f["key"] for f in expected_fields if f["state"] == "resolved"
+    )
+    has_gaps = bool(
+        missing_required or missing_attestations or open_conflicts
+        or uncertain_fields or flagged_fields
+    )
+    expected_readiness = {
+        "declared_fields": len(expected_fields),
+        "present_fields": sum(1 for f in expected_fields if f["claim_count"] > 0),
+        "missing_required": missing_required,
+        "conflict_count": len(expected_conflicts),
+        "open_conflicts": open_conflicts,
+        "resolved_conflicts": resolved_conflicts,
+        "uncertain_fields": uncertain_fields,
+        "flagged_fields": flagged_fields,
+        "resolved_fields": resolved_fields,
+        "has_required_gaps": bool(missing_required or missing_attestations),
+        "has_open_conflicts": bool(open_conflicts),
+        "status": "gaps_open" if has_gaps else "no_open_gaps",
+        "statement": _EVIDENCE_STATEMENT,
+    }
+    if has_attestation_contract:
+        expected_readiness["missing_attestations"] = missing_attestations
+        expected_readiness["has_missing_attestations"] = bool(missing_attestations)
+    if canonical_hash(expected_fields) != canonical_hash(block.get("fields")):
+        raise Failure("evidence_reconciliation.fields",
+                      "field states do not match the signed claims and adjudications")
+    if canonical_hash(expected_conflicts) != canonical_hash(block.get("conflicts")):
+        raise Failure("evidence_reconciliation.conflicts",
+                      "conflict register does not match the signed claims")
+    if canonical_hash(expected_readiness) != canonical_hash(block.get("readiness")):
+        raise Failure("evidence_reconciliation.readiness",
+                      "readiness summary does not match the signed claims")
+    state_hash_payload = {
+        "schema_hash": block.get("schema_hash"),
+        "claim_hashes": sorted(str(c.get("content_hash") or "") for c in claims),
+        "adjudication_hashes": sorted(
+            str(a.get("content_hash") or "") for a in adjudications
+        ),
+        "field_states": field_states,
+    }
+    if claim_attestations:
+        state_hash_payload["claim_attestation_hashes"] = sorted(
+            str(a.get("content_hash") or "") for a in claim_attestations
+        )
+    expected_state_hash = canonical_hash(state_hash_payload)
+    if expected_state_hash != block.get("state_hash"):
+        raise Failure("evidence_reconciliation.state_hash",
+                      "evidence state hash does not match the signed block")
+    att = block.get("attestation")
+    if att is not None:
+        if not isinstance(att, dict):
+            raise Failure("evidence_reconciliation.attestation",
+                          "attestation must be an object")
+        att_doc = {
+            "attestation_id": att.get("attestation_id"),
+            "pack_id": att.get("pack_id"),
+            "schema_hash": att.get("schema_hash"),
+            "state_hash": att.get("state_hash"),
+            "actor_id": att.get("actor_id"),
+            "note": att.get("note"),
+            "snapshot": att.get("snapshot"),
+            "attested_at": att.get("attested_at"),
+        }
+        if canonical_hash(att_doc) != att.get("content_hash"):
+            raise Failure("evidence_reconciliation.attestation",
+                          "attestation does not hash to its content_hash")
+        if att.get("schema_hash") != block.get("schema_hash"):
+            raise Failure("evidence_reconciliation.attestation",
+                          "attestation schema hash does not match the block")
+        if att.get("state_hash") != expected_state_hash:
+            raise Failure("evidence_reconciliation.attestation",
+                          "attestation is stale for the bound evidence state")
+        if att.get("pack_id") != (block.get("pack_id") or ""):
+            raise Failure("evidence_reconciliation.attestation",
+                          "attestation pack id does not match the block")
+        if not str(att.get("note") or "").strip():
+            raise Failure("evidence_reconciliation.attestation",
+                          "attestation note must be non-empty")
+        if not str(att.get("actor_id") or "").strip():
+            raise Failure("evidence_reconciliation.attestation",
+                          "attestation actor_id must be non-empty")
+        expected_snapshot = {
+            "schema_hash": block.get("schema_hash"),
+            "state_hash": expected_state_hash,
+            "declared_fields": expected_readiness["declared_fields"],
+            "present_fields": expected_readiness["present_fields"],
+            "missing_required": list(expected_readiness["missing_required"]),
+            "conflict_count": expected_readiness["conflict_count"],
+            "open_conflicts": expected_readiness["open_conflicts"],
+            "uncertain_fields": list(expected_readiness["uncertain_fields"]),
+            "flagged_fields": list(expected_readiness["flagged_fields"]),
+            "status": expected_readiness["status"],
+        }
+        if "missing_attestations" in expected_readiness:
+            expected_snapshot["missing_attestations"] = list(
+                expected_readiness["missing_attestations"]
+            )
+        if canonical_hash(expected_snapshot) != canonical_hash(att.get("snapshot")):
+            raise Failure("evidence_reconciliation.attestation",
+                          "attestation snapshot does not match the bound state")
+    elif schema.get("require_attestation"):
+        raise Failure("evidence_reconciliation.attestation",
+                      "this pack requires a current evidence-readiness attestation")
+    passed.append("evidence_reconciliation")
+
+
 def verify(
     receipt: dict,
     skipped_out: list[str] | None = None,
     anchor: dict | None = None,
     require_anchor: bool = False,
+    anchor_info_out: dict | None = None,
 ) -> list[str]:
     """Return a list of check names that passed. Raise Failure on first failure.
 
@@ -824,12 +1542,23 @@ def verify(
 
     ``require_anchor`` is a verifier policy, not a record field. When true,
     a missing anchor is a failure: the verifier will not claim chair
-    attribution without the external key binding. It does not change the
-    record or the default behaviour.
+    attribution without the external key binding. The signed deployment
+    policy field ``signature_requirements.policy_require_anchor`` is also
+    enforced when it is true. Neither changes the record or the default
+    behaviour for records that do not require an anchor.
+
+    Optional `anchor_info_out` receives structured anchor binding,
+    revocation and signing-window detail when an anchor is verified.
     """
     passed: list[str] = []
     skipped = skipped_out if skipped_out is not None else []
-    if require_anchor and anchor is None:
+    _cdo_for_policy = receipt.get("cdo_payload") or {}
+    _sig_req_for_policy = _cdo_for_policy.get("signature_requirements") or {}
+    _signed_policy_requires_anchor = (
+        isinstance(_sig_req_for_policy, dict)
+        and _sig_req_for_policy.get("policy_require_anchor") is True
+    )
+    if (require_anchor or _signed_policy_requires_anchor) and anchor is None:
         raise Failure(
             "Signer anchor",
             "an anchor is required by policy; supply --anchor",
@@ -1009,6 +1738,12 @@ def verify(
         )
     passed.append("Environment binding")
 
+    # Optional pack-declared evidence reconciliation block. Legacy records
+    # without it verify unchanged; when present every claim, conflict,
+    # adjudication, readiness gap and attestation is recomputed.
+    if isinstance(cdo, dict) and "evidence_reconciliation" in cdo and cdo.get("evidence_reconciliation") is not None:
+        verify_evidence_reconciliation(cdo.get("evidence_reconciliation"), passed)
+
     # 2b. The knowledge state's snapshot — the entries' sorted
     # (kind, source, version, content_hash) tuples. A legacy CDR
     # with no knowledge state (empty snapshot, empty entries)
@@ -1056,6 +1791,15 @@ def verify(
                     "knowledge_state.entry.authority",
                     f"entry authority {_auth!r} is not one of the five",
                 )
+            _validate_evidence_authority_fields(
+                authority=_meta.get("authority"),
+                scope=_meta.get("scope"),
+                intake_class=_meta.get("intake_class"),
+                subtype=_meta.get("kind_subtype") or _meta.get("subtype"),
+                evidence_kind=_meta.get("evidence_kind"),
+                authority_source=_meta.get("authority_source"),
+                check="knowledge_state.entry.evidence_authority",
+            )
             _ch = str(_e.get("content_hash") or "")
             if _kind in EVIDENCE_KINDS and len(_ch) != 64:
                 raise Failure(
@@ -1498,7 +2242,10 @@ def verify(
     verify_archive_countersignature(receipt, passed, skipped)
 
     # 4b. Optional signer anchor: key -> owner/institution binding.
-    verify_signer_anchor(receipt, anchor, passed, skipped)
+    _anchor_info = verify_signer_anchor(receipt, anchor, passed, skipped)
+    if anchor_info_out is not None:
+        anchor_info_out.clear()
+        anchor_info_out.update(_anchor_info)
 
     # 4a. Audio manifest (ADR 0032 §8). When the system receipt binds an
     # audio manifest hash, the exported artifact must hash to it. This
@@ -2044,19 +2791,21 @@ def main():
     case = receipt.get("case") or {}
     chair = receipt.get("chair") or {}
 
-    print("CLINICAL DECISION RECEIPT")
+    print("DECISION RECEIPT")
     print(f"  case:       {case.get('case_id') or cdo.get('case_identity', {}).get('case_id') or '(unknown)'}")
     print(f"  chair:      {chair.get('actor_id') or '(unknown)'} (Ed25519)")
     print(f"  issued:     {receipt.get('issued_at') or '(unknown)'}")
     print()
 
     skipped: list[str] = []
+    anchor_info: dict[str, Any] = {}
     try:
         passed = verify(
             receipt,
             skipped_out=skipped,
             anchor=anchor,
             require_anchor=require_anchor,
+            anchor_info_out=anchor_info,
         )
     except Failure as f:
         # Print the checks that passed before the failure
@@ -2091,6 +2840,21 @@ def main():
             if model_class:
                 label += f" ({model_class})"
             print(f"  · {label}: {model} v{version} via {provider}")
+
+    if anchor_info.get("status") == "verified":
+        print()
+        print("SIGNER ANCHOR")
+        print(f"  owner:        {anchor_info.get('owner')}")
+        print(f"  institution:  {anchor_info.get('institution')}")
+        print(
+            f"  key status:   {anchor_info.get('key_status')} "
+            f"(revoked_at={anchor_info.get('revoked_at') or 'none'})"
+        )
+        print(
+            f"  signed at:    {anchor_info.get('signed_at')} "
+            f"(trusted={anchor_info.get('signed_at_trusted')})"
+        )
+        print(f"  freshness:    {anchor_info.get('freshness')}")
 
     print()
     if "Signer anchor" in passed:

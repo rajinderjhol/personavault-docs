@@ -15,13 +15,20 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,714 tests collected, all green**
-  (2026-12-22). This supersedes the earlier 897-test baseline.
+- Current private-implementation suite: **2,757 tests collected** (2026-12-22).
+  The last full-suite run was **2,714 collected, all green** before the
+  proof-carrying runtime slices below; those slices were verified by targeted
+  runs rather than a fresh full-suite re-run.
 - Targeted capability run (2026-12-21, private implementation repository):
   **103 passed** across challenge kits, hybrid PQ co-signature, governed
   actions, HTTP tool gate, signed mandates, external AI binding, disclosure
   policy, completeness attestation, custody guards, local trust and chat-turn
-  receipts. A full-suite re-run was not performed for this status update.
+  receipts.
+- Subsequent proof-carrying runtime slices (2026-12-22) passed targeted
+  suites covering action-path coverage, unified model invocation, held-set
+  attempt lineage, anchor policy/freshness, custody contract, portable receipt
+  and optional external-time anchor records. These are scoped additions, not a
+  claim of universal enforcement or external certification.
 - Offline verification: the current Python verifier reports:
   - v1 `challenge-kit/receipt-valid.json`: `VALID`, 18 checks;
   - v2 `challenge-kit-v2/receipt-valid.json`: `VALID`, 26 checks;
@@ -179,24 +186,49 @@ Last reviewed: 2026-12-22
   `ActionAgent` approval rail and direct HTTP tool routes; it does not prove
   that every agent or model path is gated. The demo uses synthetic local
   targets and no production hospital connectors.
-- **Trusted time is not built.** Receipt and local-log times come from the
-  system clock. An RFC 3161 timestamp, external witness or transparency log is
-  future scope.
+- **Trusted time is optional and not verified by default.** Receipt and
+  local-log times still come from the system clock. An `external_time_anchor.v1`
+  record can carry an RFC 3161, OpenTimestamps, transparency-checkpoint or
+  declared-external commitment separately from the signed payload, but no TSA
+  or transparency network client is shipped. Without a deployment verifier
+  adapter the record is explicitly `token_unverified` or `declared_only`; it
+  does not claim trusted time.
 - **Completeness is relative to a declared evidence universe.** The
-  attestation covers the declared document/evidence universe; it is not
-  action-path coverage, a global receipt sequence or a seal against tail
-  truncation.
+  attestation covers the declared document/evidence universe. Separately, the
+  environment-scoped attempt-lineage boundary records governed action attempts
+  with a per-boundary sequence, running count and optional seal; it is a local
+  hash chain plus declaration, not universal interception, a transparency log
+  or a trusted timestamp.
 - **Full receipts contain narrative.** A full CDR includes the decision
-  record, canonical payload, transcript and rationale. Use disclosure
-  profiles or policy-scoped recipient projections for external sharing; the
-  original signed receipt still requires separate verification.
+  record, canonical payload, transcript and rationale. The default-minimal
+  `portable_receipt.v1` projection carries commitments and structured
+  dispositions without rationale, transcript, patient-linked evidence, raw
+  output or stable identifiers; disclosure profiles and policy-scoped
+  recipient projections remain available. The original signed receipt still
+  requires separate verification.
 - **Signature integrity is not present authority.** A verified signature
-  proves the recorded key signed the bytes. Signer anchors are
-  installation-published; default anchor enforcement, HSM/KMS custody, key
-  rotation policy and revocation freshness remain deployment or future work.
+  proves the recorded key signed the bytes. A receipt whose signed
+  `policy_require_anchor` flag is true fails closed without an anchor, and
+  verifier output reports anchor binding, revocation and signing-window
+  freshness. Anchors remain installation-published, not external roots.
+  macOS Keychain `platform_wrapped` and a PKCS#11 daemon client adapter exist;
+  Windows/Linux platform adapters, cloud KMS adapters, enforced dual-control
+  rotation and external roots remain open.
 
 ## Shipped since the last status review
 
+- **Proof-carrying runtime slices (2026-12-22).** A curated action-path
+  coverage manifest and read-only report; a unified `model_invocation.v1`
+  record across chat/synthesis/deliberation-invoke/external-declared paths;
+  environment-scoped attempt-lineage records with per-boundary sequence,
+  running count, one-way sealing and bundle verification over the governed
+  action rail; signed signer-anchor policy enforcement with revocation/freshness
+  reporting and a read-only custody posture report; shared server custody
+  profiles for legacy/file, macOS Keychain platform-wrapped and PKCS#11 daemon
+  client paths; per-environment key-binding records with explicit
+  retire-before-rotate state; a default-minimal `portable_receipt.v1`
+  projection; and optional `external_time_anchor.v1` records carried separately
+  from signed payloads. These remain path-scoped and evidence-scoped.
 - **Portable offline verification bundle.** A customer-retained zip with the
   receipt, optional signer anchor, verified execution evidence and a read-only
   knowledge-provenance projection, plus a hash manifest and a standalone
@@ -208,6 +240,10 @@ Last reviewed: 2026-12-22
 ## Forward-looking only (not present as shipped or Roadmap)
 
 - A Python SDK wrapping the offline CDR verifier for payer/auditor integration.
+- Network TSA/OpenTimestamps/private-transparency verifier adapters and a
+  deployment-selected private witness profile; no public ledger is the default.
+- HSM/KMS and Windows/Linux platform-wrapped custody adapters, per-tenant key
+  separation beyond recorded bindings, and enforced dual-control rotation.
 - A bundle with VeriLinkOS-equivalent current-authority semantics. The shipped
   bundle proves **historical** integrity; revocation and current authority
   still require a fresh anchor obtained through a trusted channel.
