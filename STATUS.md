@@ -15,7 +15,7 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,776 tests collected** (2026-12-22).
+- Current private-implementation suite: **2,779 tests collected** (2026-12-22).
   The last full-suite run was **2,714 collected, all green** before the
   proof-carrying runtime slices below; those slices were verified by targeted
   runs rather than a fresh full-suite re-run.
@@ -192,9 +192,12 @@ Last reviewed: 2026-12-22
   declared-external commitment separately from the signed payload, but no TSA
   or transparency network client is shipped. A concrete private witness
   checkpoint token (`private_checkpoint.v1`, Ed25519 over the anchored digest)
-  can be verified with a configured witness public key; that is a private
-  checkpoint attestation, not a public transparency log or trusted wall clock.
-  Without a deployment verifier adapter the record is explicitly
+  can be provisioned through the local custody profile layer, verified with a
+  configured witness public key, and automatically attached to offline bundles
+  when a witness key is configured (the bundle verifier checks the token
+  signature but warns that witness-key trust must be pinned offline). That is
+  a private checkpoint attestation, not a public transparency log or trusted
+  wall clock. Without a deployment verifier adapter the record is explicitly
   `token_unverified` or `declared_only`; it does not claim trusted time.
 - **Completeness is relative to a declared evidence universe.** The
   attestation covers the declared document/evidence universe. Separately, the
@@ -238,8 +241,8 @@ Last reviewed: 2026-12-22
   dual-control rotation requests;
   a default-minimal `portable_receipt.v1` projection with Studio receipt
   Sharing-card download; and optional `external_time_anchor.v1` records
-  carried separately from signed payloads. These remain path-scoped and
-  evidence-scoped.
+  with private checkpoint witness provisioning and automatic offline-bundle
+  attachment. These remain path-scoped and evidence-scoped.
 - **Portable offline verification bundle.** A customer-retained zip with the
   receipt, optional signer anchor, verified execution evidence and a read-only
   knowledge-provenance projection, plus a hash manifest and a standalone
@@ -251,9 +254,10 @@ Last reviewed: 2026-12-22
 ## Forward-looking only (not present as shipped or Roadmap)
 
 - A Python SDK wrapping the offline CDR verifier for payer/auditor integration.
-- Network TSA/OpenTimestamps/public-transparency adapters and deployment
-  witness-key provisioning; a signed private checkpoint witness token exists,
-  and no public ledger is the default.
+- Network TSA/OpenTimestamps/public-transparency adapters and offline
+  witness-key pinning/distribution; private checkpoint witness provisioning,
+  token signing and offline-bundle attachment exist, and no public ledger is
+  the default.
 - HSM/KMS adapters, per-tenant key separation beyond recorded bindings, and
   scheduled automatic rotation.
 - A bundle with VeriLinkOS-equivalent current-authority semantics. The shipped
