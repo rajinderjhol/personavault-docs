@@ -15,19 +15,18 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,828 tests collected** (2026-12-22;
+- Current private-implementation suite: **2,834 tests collected** (2026-12-22;
   2,799 passed in the last completed full-suite run).
   That full-suite run: **2,799 passed, 7 skipped, 8 xfailed, 0 failed**,
   including the fixed Alembic fresh-install test, Studio UI accountability
   tests, and the Cognitive Lab research-note chat lookup and explicit
   attachment slice. Subsequent slices passed targeted backend suites
-  (34 passed for access policy, chat-session ownership, deliberation
-  identity/stream and AI contribution; 44 passed for access policy,
-  chat-session ownership, deliberation authorization/identity/stream/attendee
-  order and membership lifecycle; 23 passed for AI contribution, transcript
-  contract/derivation and chat document scope) and Studio Vitest: **16 files,
-  55 tests passed**; production build succeeded; full-suite rerun in progress
-  at the time of writing.
+  (55 passed for access phase 2, access policy, knowledge map, chat document
+  scope, environment owner, membership lifecycle, chat-session ownership,
+  deliberation identity/stream and the fresh Alembic migration; earlier:
+  34, 44 and 23 passed targeted access/session/deliberation/transcript
+  suites) and Studio Vitest: **16 files, 55 tests passed**; production build
+  succeeded; full-suite rerun in progress at the time of writing.
 - Targeted capability run (2026-12-21, private implementation repository):
   **103 passed** across challenge kits, hybrid PQ co-signature, governed
   actions, HTTP tool gate, signed mandates, external AI binding, disclosure
@@ -281,9 +280,16 @@ Last reviewed: 2026-12-22
   session chair or an environment owner/admin, and public messages accept
   only authored event types plus `signal`. Existing memberships are
   reconciled to role baselines by an idempotent backfill, and the
-  unauthenticated debug log route was removed. Case/subject assignment-level
-  restrictions and enforced usage profiles remain future phases;
-  `usage_type` remains descriptive metadata only.
+  unauthenticated debug log route was removed.
+  Phase 2 adds per-member access assignments (case/subject/purpose/source
+  family, migration 0024) enforced in chat retrieval scope, case listing,
+  effective access and knowledge-map filtering; attendee-limited deliberation
+  room visibility; invitation expiry/decline/resend; a legacy chat-session
+  ownership backfill script; and ADR 0107's separate enforced
+  `environment_profile` (standard/production/pilot/demo/test/training) with
+  chat-boundary fixture, remote-provider and web-search gates. `usage_type`
+  remains descriptive metadata only; environment profiles are application-
+  level guardrails, not network-egress or compliance proof.
   Web-search UX reports a structured per-turn outcome (searched, no results,
   air-gapped/not-configured/provider-error/PII-blocked/not-used route), keeps
   vault and web evidence in separate trust groups in the message footer and
