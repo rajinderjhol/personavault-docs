@@ -15,7 +15,7 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,761 tests collected** (2026-12-22).
+- Current private-implementation suite: **2,765 tests collected** (2026-12-22).
   The last full-suite run was **2,714 collected, all green** before the
   proof-carrying runtime slices below; those slices were verified by targeted
   runs rather than a fresh full-suite re-run.
@@ -222,11 +222,13 @@ Last reviewed: 2026-12-22
 ## Shipped since the last status review
 
 - **Proof-carrying runtime slices (2026-12-22).** A curated action-path
-  coverage manifest and read-only report; a unified `model_invocation.v1`
-  record across chat/synthesis/deliberation-invoke/external-declared paths;
+  coverage manifest and read-only report with watched-surface route-drift
+  checking; a unified `model_invocation.v1` record across
+  chat/synthesis/deliberation-invoke/external-declared paths, with streamed
+  chat capturing system/user prompt hashes when available;
   environment-scoped attempt-lineage records with per-boundary sequence,
   running count, one-way sealing and bundle verification over the governed
-  action rail; signed signer-anchor policy enforcement with revocation/freshness
+  action rail including pre-queue refusals; signed signer-anchor policy enforcement with revocation/freshness
   reporting and a read-only custody posture report; shared server custody
   profiles for legacy/file, macOS Keychain platform-wrapped and PKCS#11 daemon
   client paths; per-environment key-binding records with explicit
