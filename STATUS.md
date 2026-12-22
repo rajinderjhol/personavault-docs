@@ -287,9 +287,12 @@ Last reviewed: 2026-12-22
   room visibility; invitation expiry/decline/resend; a legacy chat-session
   ownership backfill script; and ADR 0107's separate enforced
   `environment_profile` (standard/production/pilot/demo/test/training) with
-  chat-boundary fixture, remote-provider and web-search gates. `usage_type`
-  remains descriptive metadata only; environment profiles are application-
-  level guardrails, not network-egress or compliance proof.
+  chat-boundary fixture, remote-provider and web-search gates. Knowledge-map
+  counts are scoped to the signed-in member's assignments where case/subject/
+  room restrictions apply, and Environment Settings includes a visual
+  per-member Access editor for case/subject/purpose/source-family allow/deny
+  rules. `usage_type` remains descriptive metadata only; environment profiles
+  are application-level guardrails, not network-egress or compliance proof.
   Web-search UX reports a structured per-turn outcome (searched, no results,
   air-gapped/not-configured/provider-error/PII-blocked/not-used route), keeps
   vault and web evidence in separate trust groups in the message footer and
