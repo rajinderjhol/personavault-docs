@@ -15,7 +15,7 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,789 tests collected** (2026-12-22).
+- Current private-implementation suite: **2,792 tests collected** (2026-12-22).
   Full-suite run: **2,773 passed, 7 skipped, 8 xfailed, 1 failed**. The single
   failure was a stale hard-coded Alembic head assertion in
   `tests/helpers/alembic_fresh_test.py` after migrations advanced to 0021;
@@ -233,7 +233,9 @@ Last reviewed: 2026-12-22
   chat/synthesis/deliberation-invoke/external-declared paths, with streamed
   chat capturing system/user prompt hashes when available and a context-scoped
   `ObservedProvider` wrapper recording direct swarm `ModelProvider` calls and
-  `GeneratorAgent` direct HTTP streams;
+  `GeneratorAgent` direct HTTP streams, with Studio receipt anchor-freshness,
+  custody/action-coverage/attempt-lineage admin panels and message invocation
+  evidence;
   environment-scoped attempt-lineage records with per-boundary sequence,
   running count, one-way sealing, bundle verification over the governed
   action rail including pre-queue refusals, optional environment-scoped
