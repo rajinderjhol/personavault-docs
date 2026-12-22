@@ -15,7 +15,7 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,757 tests collected** (2026-12-22).
+- Current private-implementation suite: **2,761 tests collected** (2026-12-22).
   The last full-suite run was **2,714 collected, all green** before the
   proof-carrying runtime slices below; those slices were verified by targeted
   runs rather than a fresh full-suite re-run.
@@ -215,8 +215,9 @@ Last reviewed: 2026-12-22
   verifier output reports anchor binding, revocation and signing-window
   freshness. Anchors remain installation-published, not external roots.
   macOS Keychain `platform_wrapped` and a PKCS#11 daemon client adapter exist;
-  Windows/Linux platform adapters, cloud KMS adapters, enforced dual-control
-  rotation and external roots remain open.
+  Windows/Linux platform adapters, cloud KMS adapters, scheduled automatic
+  rotation and external roots remain open; explicit rotation requests require
+  two distinct non-requester approvals.
 
 ## Shipped since the last status review
 
@@ -229,7 +230,8 @@ Last reviewed: 2026-12-22
   reporting and a read-only custody posture report; shared server custody
   profiles for legacy/file, macOS Keychain platform-wrapped and PKCS#11 daemon
   client paths; per-environment key-binding records with explicit
-  retire-before-rotate state; a default-minimal `portable_receipt.v1`
+  retire-before-rotate state and two-approver dual-control rotation requests;
+  a default-minimal `portable_receipt.v1`
   projection; and optional `external_time_anchor.v1` records carried separately
   from signed payloads. These remain path-scoped and evidence-scoped.
 - **Portable offline verification bundle.** A customer-retained zip with the
@@ -247,7 +249,7 @@ Last reviewed: 2026-12-22
   witness-key provisioning; a signed private checkpoint witness token exists,
   and no public ledger is the default.
 - HSM/KMS and Windows/Linux platform-wrapped custody adapters, per-tenant key
-  separation beyond recorded bindings, and enforced dual-control rotation.
+  separation beyond recorded bindings, and scheduled automatic rotation.
 - A bundle with VeriLinkOS-equivalent current-authority semantics. The shipped
   bundle proves **historical** integrity; revocation and current authority
   still require a fresh anchor obtained through a trusted channel.
