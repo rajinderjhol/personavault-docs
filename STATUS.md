@@ -234,6 +234,10 @@ Last reviewed: 2026-12-22
   due date, evidence type and fulfil/cancel resolution metadata) or to a
   working claim proposal in the existing evidence-reconciliation ledger.
   Promotion history links notes to claims, adjudications and decision records.
+  Chat can deterministically retrieve case research notes and evidence
+  requests without a model call; a selected note can be explicitly attached
+  as non-evidence working context, clearly labelled and never counted as
+  grounding evidence or as satisfying the evidence gate.
   Web-search UX reports a structured per-turn outcome (searched, no results,
   air-gapped/not-configured/provider-error/PII-blocked/not-used route), keeps
   vault and web evidence in separate trust groups in the message footer and
