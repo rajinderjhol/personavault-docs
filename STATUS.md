@@ -27,7 +27,9 @@ Last reviewed: 2026-12-22
   16 passed for access phase 2, knowledge map, document consent visibility
   and case-document link after the UX follow-ups; later 15 passed for unified
   environment search, legacy search endpoint, access phase 2 and knowledge
-  map; earlier: 34, 44 and 23
+  map; later 49 passed for pagination, case packs, evidence reconciliation,
+  pack composition, document consent visibility, environment search and
+  access phase 2; earlier: 34, 44 and 23
   passed targeted access/session/deliberation/transcript suites) and Studio
   Vitest: **16 files, 55 tests passed**; production build succeeded;
   full-suite rerun deferred until backend/UI edits stop.
@@ -315,7 +317,17 @@ Last reviewed: 2026-12-22
   for compatibility but is no longer the Studio search surface. A wider
   read-only Studio sweep also tightened the Audit Room to list decision
   receipts only and fall back from stale outcome-artifact links, and gave the
-  global search and page search distinct accessible labels. `usage_type` remains descriptive
+  global search and page search distinct accessible labels.
+  List endpoints now support a backward-compatible `page.v1` envelope
+  (`paged=true`) with SQL offset/limit pagination and shared previous/next
+  controls in the UI. Cases, subjects, sessions, decision records/receipts,
+  documents, the review queue and the deliberation session list paginate;
+  cases/subjects/sessions also push search, fixture hiding and (for cases)
+  evidence-gap filters into the query before paging. Case list rows are
+  enriched only for the returned page, and evidence-reconciliation schema
+  resolution is cached by pack combination. Local demo measurement after
+  warm-up: the paginated cases endpoint returned its 10-row page in about
+  70–115 ms instead of about 1.3–1.6 s. `usage_type` remains descriptive
   metadata only; environment profiles are application-level guardrails, not
   network-egress or compliance proof.
   Web-search UX reports a structured per-turn outcome (searched, no results,
