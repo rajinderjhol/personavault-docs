@@ -15,7 +15,7 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,774 tests collected** (2026-12-22).
+- Current private-implementation suite: **2,776 tests collected** (2026-12-22).
   The last full-suite run was **2,714 collected, all green** before the
   proof-carrying runtime slices below; those slices were verified by targeted
   runs rather than a fresh full-suite re-run.
@@ -231,7 +231,8 @@ Last reviewed: 2026-12-22
   action rail including pre-queue refusals; signed signer-anchor policy enforcement with revocation/freshness
   reporting and a read-only custody posture report; shared server custody
   profiles for legacy/file, macOS Keychain/Linux Secret Service/Windows DPAPI
-  platform-wrapped and PKCS#11 daemon client paths, plus local key
+  platform-wrapped and PKCS#11 daemon client paths, with PQ co-signature seed
+  support for legacy/file and platform-wrapped profiles, plus local key
   provisioning and custody readiness scripts; per-environment key-binding
   records with explicit retire-before-rotate state and two-approver
   dual-control rotation requests;
