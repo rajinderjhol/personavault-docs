@@ -299,8 +299,10 @@ Last reviewed: 2026-12-22
   overflow hint, access restriction counts/toasts and deny-removal
   confirmation, an invitation expiry selector, clearer usage-type/profile
   labels, a session row action menu with an explicit close control for
-  the sharing panel, and a collapsible sessions sidebar (persisted state)
-  that frees horizontal room for chat and the side rail. `usage_type` remains descriptive
+  the sharing panel, a collapsible sessions sidebar (persisted state)
+  that frees horizontal room for chat and the side rail, and the active
+  environment selector plus usage-type badge moved into the left navigation
+  rail (with a compact collapsed-state environment control). `usage_type` remains descriptive
   metadata only; environment profiles are application-level guardrails, not
   network-egress or compliance proof.
   Web-search UX reports a structured per-turn outcome (searched, no results,
