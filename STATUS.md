@@ -319,8 +319,8 @@ Last reviewed: 2026-12-22
   receipts only and fall back from stale outcome-artifact links, and gave the
   global search and page search distinct accessible labels.
   List endpoints now support a backward-compatible `page.v1` envelope
-  (`paged=true`) with SQL offset/limit pagination and shared previous/next
-  controls in the UI. Cases, subjects, sessions, decision records/receipts,
+  (`paged=true`) with SQL offset/limit pagination and shared compact
+  icon-based previous/next controls in the UI. Cases, subjects, sessions, decision records/receipts,
   documents, the review queue and the deliberation session list paginate;
   cases/subjects/sessions also push search, fixture hiding and (for cases)
   evidence-gap filters into the query before paging. Case list rows are
