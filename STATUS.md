@@ -15,7 +15,7 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,779 tests collected** (2026-12-22).
+- Current private-implementation suite: **2,781 tests collected** (2026-12-22).
   The last full-suite run was **2,714 collected, all green** before the
   proof-carrying runtime slices below; those slices were verified by targeted
   runs rather than a fresh full-suite re-run.
@@ -230,8 +230,10 @@ Last reviewed: 2026-12-22
   chat/synthesis/deliberation-invoke/external-declared paths, with streamed
   chat capturing system/user prompt hashes when available;
   environment-scoped attempt-lineage records with per-boundary sequence,
-  running count, one-way sealing and bundle verification over the governed
-  action rail including pre-queue refusals; signed signer-anchor policy enforcement with revocation/freshness
+  running count, one-way sealing, bundle verification over the governed
+  action rail including pre-queue refusals, optional environment-scoped
+  perimeter-route lineage, and database append-only/sealed-boundary guards;
+  signed signer-anchor policy enforcement with revocation/freshness
   reporting and a read-only custody posture report; shared server custody
   profiles for legacy/file, macOS Keychain/Linux Secret Service/Windows DPAPI
   platform-wrapped and PKCS#11 daemon client paths, with PQ co-signature seed
