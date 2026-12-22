@@ -15,7 +15,7 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,834 tests collected** (2026-12-22;
+- Current private-implementation suite: **2,842 tests collected** (2026-12-23;
   2,799 passed in the last completed full-suite run).
   That full-suite run: **2,799 passed, 7 skipped, 8 xfailed, 0 failed**,
   including the fixed Alembic fresh-install test, Studio UI accountability
