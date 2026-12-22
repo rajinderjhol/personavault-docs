@@ -15,7 +15,7 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,769 tests collected** (2026-12-22).
+- Current private-implementation suite: **2,774 tests collected** (2026-12-22).
   The last full-suite run was **2,714 collected, all green** before the
   proof-carrying runtime slices below; those slices were verified by targeted
   runs rather than a fresh full-suite re-run.
@@ -231,8 +231,10 @@ Last reviewed: 2026-12-22
   action rail including pre-queue refusals; signed signer-anchor policy enforcement with revocation/freshness
   reporting and a read-only custody posture report; shared server custody
   profiles for legacy/file, macOS Keychain/Linux Secret Service/Windows DPAPI
-  platform-wrapped and PKCS#11 daemon client paths; per-environment key-binding records with explicit
-  retire-before-rotate state and two-approver dual-control rotation requests;
+  platform-wrapped and PKCS#11 daemon client paths, plus local key
+  provisioning and custody readiness scripts; per-environment key-binding
+  records with explicit retire-before-rotate state and two-approver
+  dual-control rotation requests;
   a default-minimal `portable_receipt.v1` projection with Studio receipt
   Sharing-card download; and optional `external_time_anchor.v1` records
   carried separately from signed payloads. These remain path-scoped and
