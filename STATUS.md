@@ -15,17 +15,19 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,826 tests collected** (2026-12-22;
+- Current private-implementation suite: **2,828 tests collected** (2026-12-22;
   2,799 passed in the last completed full-suite run).
   That full-suite run: **2,799 passed, 7 skipped, 8 xfailed, 0 failed**,
   including the fixed Alembic fresh-install test, Studio UI accountability
   tests, and the Cognitive Lab research-note chat lookup and explicit
   attachment slice. Subsequent slices passed targeted backend suites
-  (44 passed for access policy, chat-session ownership, deliberation
-  authorization/identity/stream/attendee order and membership lifecycle; 23
-  passed for AI contribution, transcript contract/derivation and chat
-  document scope) and Studio Vitest: **16 files, 55 tests passed**; production
-  build succeeded; full-suite rerun in progress at the time of writing.
+  (34 passed for access policy, chat-session ownership, deliberation
+  identity/stream and AI contribution; 44 passed for access policy,
+  chat-session ownership, deliberation authorization/identity/stream/attendee
+  order and membership lifecycle; 23 passed for AI contribution, transcript
+  contract/derivation and chat document scope) and Studio Vitest: **16 files,
+  55 tests passed**; production build succeeded; full-suite rerun in progress
+  at the time of writing.
 - Targeted capability run (2026-12-21, private implementation repository):
   **103 passed** across challenge kits, hybrid PQ co-signature, governed
   actions, HTTP tool gate, signed mandates, external AI binding, disclosure
@@ -274,7 +276,12 @@ Last reviewed: 2026-12-22
   states. Deliberation room attendees remain actor records distinct from
   environment membership and chat-session access; room reads require `read`
   and mutations (sessions, messages, attendees, transcripts, seed/invoke AI,
-  commitments, close) require `write`. Case/subject assignment-level
+  commitments, close) require `write`; structural room actions (rename,
+  seed/invoke AI, transcript, close, attendee removal) also require the
+  session chair or an environment owner/admin, and public messages accept
+  only authored event types plus `signal`. Existing memberships are
+  reconciled to role baselines by an idempotent backfill, and the
+  unauthenticated debug log route was removed. Case/subject assignment-level
   restrictions and enforced usage profiles remain future phases;
   `usage_type` remains descriptive metadata only.
   Web-search UX reports a structured per-turn outcome (searched, no results,
