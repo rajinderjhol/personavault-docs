@@ -312,7 +312,10 @@ Last reviewed: 2026-12-22
   memories. Results are grouped by record type, clickable, filterable by
   type/case/subject/status/date, and can hand a record's case and document
   attachment into Cognitive Lab. The old header memory-only endpoint remains
-  for compatibility but is no longer the Studio search surface. `usage_type` remains descriptive
+  for compatibility but is no longer the Studio search surface. A wider
+  read-only Studio sweep also tightened the Audit Room to list decision
+  receipts only and fall back from stale outcome-artifact links, and gave the
+  global search and page search distinct accessible labels. `usage_type` remains descriptive
   metadata only; environment profiles are application-level guardrails, not
   network-egress or compliance proof.
   Web-search UX reports a structured per-turn outcome (searched, no results,
