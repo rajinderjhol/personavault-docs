@@ -15,7 +15,7 @@ Last reviewed: 2026-12-22
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,765 tests collected** (2026-12-22).
+- Current private-implementation suite: **2,769 tests collected** (2026-12-22).
   The last full-suite run was **2,714 collected, all green** before the
   proof-carrying runtime slices below; those slices were verified by targeted
   runs rather than a fresh full-suite re-run.
@@ -215,9 +215,9 @@ Last reviewed: 2026-12-22
   verifier output reports anchor binding, revocation and signing-window
   freshness. Anchors remain installation-published, not external roots.
   macOS Keychain `platform_wrapped` and a PKCS#11 daemon client adapter exist;
-  Windows/Linux platform adapters, cloud KMS adapters, scheduled automatic
-  rotation and external roots remain open; explicit rotation requests require
-  two distinct non-requester approvals.
+  cloud KMS adapters, scheduled automatic rotation and external roots remain
+  open; explicit rotation requests require two distinct non-requester
+  approvals.
 
 ## Shipped since the last status review
 
@@ -230,12 +230,13 @@ Last reviewed: 2026-12-22
   running count, one-way sealing and bundle verification over the governed
   action rail including pre-queue refusals; signed signer-anchor policy enforcement with revocation/freshness
   reporting and a read-only custody posture report; shared server custody
-  profiles for legacy/file, macOS Keychain platform-wrapped and PKCS#11 daemon
-  client paths; per-environment key-binding records with explicit
+  profiles for legacy/file, macOS Keychain/Linux Secret Service/Windows DPAPI
+  platform-wrapped and PKCS#11 daemon client paths; per-environment key-binding records with explicit
   retire-before-rotate state and two-approver dual-control rotation requests;
-  a default-minimal `portable_receipt.v1`
-  projection; and optional `external_time_anchor.v1` records carried separately
-  from signed payloads. These remain path-scoped and evidence-scoped.
+  a default-minimal `portable_receipt.v1` projection with Studio receipt
+  Sharing-card download; and optional `external_time_anchor.v1` records
+  carried separately from signed payloads. These remain path-scoped and
+  evidence-scoped.
 - **Portable offline verification bundle.** A customer-retained zip with the
   receipt, optional signer anchor, verified execution evidence and a read-only
   knowledge-provenance projection, plus a hash manifest and a standalone
@@ -250,8 +251,8 @@ Last reviewed: 2026-12-22
 - Network TSA/OpenTimestamps/public-transparency adapters and deployment
   witness-key provisioning; a signed private checkpoint witness token exists,
   and no public ledger is the default.
-- HSM/KMS and Windows/Linux platform-wrapped custody adapters, per-tenant key
-  separation beyond recorded bindings, and scheduled automatic rotation.
+- HSM/KMS adapters, per-tenant key separation beyond recorded bindings, and
+  scheduled automatic rotation.
 - A bundle with VeriLinkOS-equivalent current-authority semantics. The shipped
   bundle proves **historical** integrity; revocation and current authority
   still require a fresh anchor obtained through a trusted channel.
