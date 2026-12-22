@@ -226,6 +226,21 @@ Last reviewed: 2026-12-22
 
 ## Shipped since the last status review
 
+- **Cognitive Lab governed case workspace (2026-12-22).** Studio adds a
+  read-only case workspace shell over existing case-summary, document and
+  evidence-readiness APIs. Research notes and hypotheses are append-only,
+  revisioned, audited, explicitly `non_evidence` working material; they can be
+  promoted only by explicit human action to an evidence request (with owner,
+  due date, evidence type and fulfil/cancel resolution metadata) or to a
+  working claim proposal in the existing evidence-reconciliation ledger.
+  Promotion history links notes to claims, adjudications and decision records.
+  Web-search UX reports a structured per-turn outcome (searched, no results,
+  air-gapped/not-configured/provider-error/PII-blocked/not-used route), keeps
+  vault and web evidence in separate trust groups in the message footer and
+  right-rail sources pane, and preserves per-turn web-search opt-in. These are
+  governance and research-workflow surfaces, not proof that a note is
+  evidence, that a model output is correct, or that an external search was
+  exhaustive.
 - **Proof-carrying runtime slices (2026-12-22).** A curated action-path
   coverage manifest and read-only report with watched-surface route-drift
   checking; a unified `model_invocation.v1` record across
