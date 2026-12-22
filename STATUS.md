@@ -298,7 +298,8 @@ Last reviewed: 2026-12-22
   link chips with Manage links, responsive wrapping chat tables with an
   overflow hint, access restriction counts/toasts and deny-removal
   confirmation, an invitation expiry selector, clearer usage-type/profile
-  labels, and a session row action menu. `usage_type` remains descriptive
+  labels, and a session row action menu with an explicit close control for
+  the sharing panel. `usage_type` remains descriptive
   metadata only; environment profiles are application-level guardrails, not
   network-egress or compliance proof.
   Web-search UX reports a structured per-turn outcome (searched, no results,
