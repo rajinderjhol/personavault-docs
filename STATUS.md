@@ -15,24 +15,22 @@ Last reviewed: 2026-12-23
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,842 tests collected** (2026-12-23;
-  2,799 passed in the last completed full-suite run).
-  That full-suite run: **2,799 passed, 7 skipped, 8 xfailed, 0 failed**,
-  including the fixed Alembic fresh-install test, Studio UI accountability
-  tests, and the Cognitive Lab research-note chat lookup and explicit
-  attachment slice. Subsequent slices passed targeted backend suites
-  (55 passed for access phase 2, access policy, knowledge map, chat document
+- Current private-implementation suite: **2,853 tests collected** (2026-12-23).
+  Clean full-suite run: **2,837 passed, 8 skipped, 8 xfailed, 0 failed** in
+  35:49, including the fixed Alembic fresh-install test, Studio UI
+  accountability tests, the Cognitive Lab research-note chat lookup and
+  explicit attachment slice, access/search/pagination suites and the full
+  targeted backend slices. Targeted suites during the slice passed (55
+  passed for access phase 2, access policy, knowledge map, chat document
   scope, environment owner, membership lifecycle, chat-session ownership,
-  deliberation identity/stream and the fresh Alembic migration; later
-  16 passed for access phase 2, knowledge map, document consent visibility
-  and case-document link after the UX follow-ups; later 15 passed for unified
-  environment search, legacy search endpoint, access phase 2 and knowledge
-  map; later 49 passed for pagination, case packs, evidence reconciliation,
-  pack composition, document consent visibility, environment search and
-  access phase 2; earlier: 34, 44 and 23
-  passed targeted access/session/deliberation/transcript suites) and Studio
-  Vitest: **16 files, 55 tests passed**; production build succeeded;
-  full-suite rerun deferred until backend/UI edits stop.
+  deliberation identity/stream and fresh Alembic migration; 16 passed for
+  access phase 2, knowledge map, document consent visibility and
+  case-document link; 15 passed for unified environment search, legacy search,
+  access phase 2 and knowledge map; 49 passed for pagination, case packs,
+  evidence reconciliation, pack composition, consent visibility, search and
+  access phase 2; earlier: 34, 44 and 23 passed targeted
+  access/session/deliberation/transcript suites). Studio Vitest:
+  **16 files, 55 tests passed**; production build succeeded.
 - Targeted capability run (2026-12-21, private implementation repository):
   **103 passed** across challenge kits, hybrid PQ co-signature, governed
   actions, HTTP tool gate, signed mandates, external AI binding, disclosure
