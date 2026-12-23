@@ -4,7 +4,7 @@
 
 PersonaVault lets AI assist high-stakes decisions without letting it own them. Each deliberation produces a **Cryptographic Decision Receipt (CDR)**: a signed, offline-verifiable record of what the human knew before the AI spoke, the exact advice the AI gave, the evidence available at that moment, and what the human did with that advice. Models generate intelligence; PersonaVault accumulates it. The customer's own experts are the reward signal, and the provenance-backed knowledge they create becomes more valuable the longer the system is used.
 
-The substrate is the foundation. The product is the packs: fifteen Domain Intelligence Units that give each domain its own vocabulary, form, decision kinds, and AI action perimeter — clinical, legal, insurance, compliance, security, procurement, tax, robotics, employment and education.
+The substrate is the foundation. The product is the packs: sixteen Domain Intelligence Units that give each domain its own vocabulary, form, decision kinds, and AI action perimeter — clinical, legal, insurance, compliance, security, procurement, tax, robotics, employment, education and community contribution.
 
 This repository is the **public evidence layer** for PersonaVault: the papers, specification, benchmark, challenge kits, and evaluator guides. The implementation lives in a separate private repository.
 
@@ -65,6 +65,8 @@ That runs the offline verifier against the paper's reference case. The output en
 
 The [`challenge-kit/`](challenge-kit/README.md) is a frozen signed receipt, its one-character tampered twin, and a standalone browser verifier with no network dependency. Try to break it and [file a finding](challenge-kit/FINDINGS.md). The expected results, the threat model, and the limits of what a valid receipt proves are stated up front in the kit's README. The [current offline verifier](verifier/README.md), the frozen v1 kit (18 checks), the [`challenge-kit-v2/`](challenge-kit-v2/README.md) `cdo.v2` fixture (26 checks) and the [`challenge-kit-v3/`](challenge-kit-v3/README.md) hybrid PQ co-signature fixture (27 checks; Python verifier) are alongside it; the kits are versioned snapshots.
 
+The [`community-contribution-sample/`](community-contribution-sample/README.md) is a synthetic `community-contribution` v1.0 receipt and tampered twin for a community Seed → Sunflower contribution assessment (22 Python checks). It is a demonstration fixture, not a real community record or payment claim.
+
 ## What this repository is not
 
 It is not the product implementation. The Clinical Decision Object, its pipeline, the compiler, and the internal engineering records live in a separate private repository. This repo contains what a reader needs to evaluate the claims.
@@ -73,7 +75,7 @@ It does not claim that a conforming record documents a good decision. Cryptograp
 
 ## Repository structure
 
-See [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md) for the full taxonomy and naming rules: `academic/` for papers, `enterprise/` for evaluator and buyer guides, `diu-packs/` for Domain Intelligence Unit papers, `whitepapers/` for long-form arguments, `protocols/` for versioned specifications, `references/` for claim-boundary documents, `benchmark/` for the ten-record suite, `verifier/` for the current offline verifier, and `challenge-kit/`, `challenge-kit-v2/` and `challenge-kit-v3/` for the versioned adversarial challenge kits.
+See [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md) for the full taxonomy and naming rules: `academic/` for papers, `enterprise/` for evaluator and buyer guides, `diu-packs/` for Domain Intelligence Unit papers, `whitepapers/` for long-form arguments, `protocols/` for versioned specifications, `references/` for claim-boundary documents, `benchmark/` for the ten-record suite, `verifier/` for the current offline verifier, `challenge-kit/`, `challenge-kit-v2/` and `challenge-kit-v3/` for the versioned adversarial challenge kits, and `community-contribution-sample/` for the synthetic community-contribution receipt sample.
 
 ## Cite
 

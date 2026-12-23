@@ -26,6 +26,10 @@ python verifier/verify_cdr.py challenge-kit-v3/receipt-valid.json
 python verifier/verify_cdr.py challenge-kit/receipt-valid.json \\
   --anchor verifier/anchor-example.json --require-anchor
 # IDENTITY: CHAIR ANCHORED (under the supplied anchor)
+
+python verifier/verify_cdr.py community-contribution-sample/receipt-valid.json
+# 22 checks; DECISION INTEGRITY: VALID; IDENTITY: UNPROVEN
+# see ../community-contribution-sample/README.md
 ```
 
 The frozen v1 HTML and the current verifier both report 18 checks on
@@ -52,5 +56,6 @@ the anchor digest through an independent channel.
 ## Files
 
 - `verify_cdr.py` — current Python offline verifier.
+- `verify_mandate.py` — standalone signed-mandate envelope verifier imported by `verify_cdr.py`.
 - `verify_cdr_standalone.html` — current self-contained browser verifier.
 - `anchor-example.json` — example signer anchor for the v1 fixture.

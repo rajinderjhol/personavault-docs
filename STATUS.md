@@ -1,6 +1,6 @@
 # Implementation Status — PersonaVault
 
-Last reviewed: 2026-12-22
+Last reviewed: 2026-12-23
 
 > **DIU pack papers:** [Robotics Intelligence](diu-packs/robotics/paper.md) and [Contract Intelligence — Swiss Law](diu-packs/contract-ch/paper.md) are evidence-led pack papers. Both describe strict-v2, signed packs and their proof boundaries; neither claims hardware control, legal advice, certification, or admissibility.
 
@@ -55,6 +55,10 @@ Last reviewed: 2026-12-22
   - `challenge-kit-v3/` (v3 hybrid PQ, 27 checks with the Python verifier;
     browser verifier fails closed on ML-DSA; see `verification-report.json`).
   The kits are synthetic verifier fixtures, not clinical records.
+- **Community-contribution sample:** `community-contribution-sample/` is a
+  synthetic `community-contribution` v1.0 receipt (22 checks, Ed25519 +
+  signed curator mandate) plus a tampered twin; not a real community record,
+  not a payment claim and not a per-contribution credit.
 - **Disclosure profiles:** a signed receipt can be projected into an
   evidentiary or minimal view that keeps hashes, signature and structured
   dispositions but withholds transcripts, narrative and source documents.

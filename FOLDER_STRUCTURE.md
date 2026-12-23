@@ -70,6 +70,12 @@ This repository follows the same documentation taxonomy as `verilinkos-docs`. Th
 │   ├── receipt-tampered.json
 │   └── verify_cdr_standalone.html
 │
+├── community-contribution-sample/ synthetic community-contribution v1.0 receipt
+│   ├── README.md                 scope, limits, verification commands
+│   ├── receipt-valid.json        signed contribution assessment sample
+│   ├── receipt-tampered.json     tampered twin; fails at CDO hash
+│   └── CHECKSUMS.sha256          receipt hashes
+│
 ├── <old-paper>.md                 redirect stub when a paper moves into academic/
 │
 └── .github/ISSUE_TEMPLATE/       contribution entry points
@@ -122,6 +128,7 @@ benchmark/                                   README.md, 10 records, verifier, de
 challenge-kit/                               README.md, FINDINGS.md, CHECKSUMS.sha256,
                                              valid + tampered receipts, standalone HTML verifier
 enterprise/                                  packs-and-dius.md, conformance.md
+community-contribution-sample/               README.md, valid + tampered receipts, CHECKSUMS
 .github/ISSUE_TEMPLATE/                      challenge-finding.md
 ```
 

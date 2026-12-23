@@ -1,0 +1,1082 @@
+{
+  "ai_participants": [],
+  "attestation": {
+    "attested_at": "2026-12-23T14:05:00+00:00",
+    "signature_b64": "5F0nQC16+tPGvgOeUql8HO90L5v3I10XQt5zwZ/sPRrpzbErPB7Ae8b3vygNXVn8/q09YSWK/B+XUV8/t7+oBA==",
+    "signed_payload_hash": "87ad30e75db48c22de1ca243d1debe58645d5627e0cf2eba80568c016fb370f3"
+  },
+  "audio_manifest": null,
+  "case": {
+    "case_id": "case-000000000000",
+    "case_type": "contribution_round",
+    "pseudo_id": "CYCLE-2026-01"
+  },
+  "cdo_hash": "87ad30e75db48c22de1ca243d1debe58645d5627e0cf2eba80568c016fb370f3",
+  "cdo_payload": {
+    "actions": [],
+    "ai_provenance": {
+      "edges": [],
+      "graph_hash": "75bc3de0d376dabce30406bffe6395604fc271b46be88c11eef6c21fc8b37109",
+      "nodes": [
+        {
+          "generated_at": "2026-12-23T09:10:00+00:00",
+          "invoked_at": "2026-12-23T09:10:00+00:00",
+          "kind": "generative_model",
+          "model": "synthetic-community-synthesizer-v1",
+          "model_version": "v1",
+          "node_id": "gen-001",
+          "output_hash": "670ba7decccd672e0437bcc9e29345a0f805fefdc551ab1d791be4c40d5bd54a",
+          "prompt_hash": "97872c54d83f97674024652876f48e283a9661f8ab12e0be2dd941c4759b7d86",
+          "provider": "synthetic-local"
+        }
+      ]
+    },
+    "ai_recommendation": {
+      "confidence": 0.78,
+      "content": "Recognise C-001, C-002 and C-003; bind a varied BRL 3,000 Sunflower distribution.",
+      "domain": "community",
+      "model_fingerprint": {
+        "attestation_level": "declared_only",
+        "model_id": "synthetic-community-synthesizer-v1",
+        "provider": "synthetic-local",
+        "resolved_at": "2026-12-23T09:10:00+00:00",
+        "weights_digest": null
+      },
+      "pack_id": "community-contribution",
+      "policies": [
+        {
+          "decision": "proceed",
+          "name": "Declare criteria version",
+          "policy_id": "require_criteria_version",
+          "reasoning": "Criteria version community-call-2026-01-v1 was declared before assessment.",
+          "severity": "high"
+        }
+      ],
+      "produced_at": "2026-12-23T09:10:00+00:00",
+      "response": "Recognise C-001, C-002 and C-003; bind a varied BRL 3,000 Sunflower distribution.",
+      "signals": [
+        {
+          "name": "criteria_version_declared",
+          "value": true
+        }
+      ]
+    },
+    "attribution": {
+      "authority": {
+        "capability": "write",
+        "checked_at": "2026-12-23T14:05:00+00:00",
+        "constraints": {
+          "currency": "BRL",
+          "max_amount": 3000
+        },
+        "delegable": false,
+        "delegated_from": null,
+        "grant_id": "grant-community-sample-0001",
+        "granted_by": null,
+        "mandate": {
+          "algorithm": "Ed25519",
+          "key_id": "827e587c5d7adc47",
+          "payload": {
+            "capability": "write",
+            "constraints": {
+              "currency": "BRL",
+              "max_amount": 3000
+            },
+            "delegable": false,
+            "delegated_from": null,
+            "environment_id": "env-community-sample-001",
+            "grant_id": "grant-community-sample-0001",
+            "granted_by": "ItsNoon Programme Office (synthetic sample)",
+            "issued_at": "2026-01-01T00:00:00+00:00",
+            "mandate_id": "mandate-0000000000000000",
+            "operator_id": null,
+            "policy_version": "platform.v1",
+            "principal_id": "curator-0001",
+            "purpose": "Community contribution assessment under published call and programme rules 2026-01",
+            "schema_version": "mandate.v1",
+            "scope": {
+              "currency": "BRL",
+              "max_amount": 3000,
+              "programme": "Community Seed Round 2026-01"
+            },
+            "valid_from": "2026-01-01T00:00:00+00:00",
+            "valid_until": "2026-12-31T23:59:59+00:00"
+          },
+          "payload_hash": "31ec625806e81f47333d92a4d618de1649c6afbd62a99fb0f83630148b6efab1",
+          "schema_version": "agent-mandate.v1",
+          "signature": "ed25519:h+KYmI2ufVa4JUqQiNInkgLSmZp2SEmkDEgVvslC7iPwnOnl3RYsceXhqOz0AB/gtbLuCIs2m/3LSstRd9axDA==",
+          "signer_public_key": "AuZ6Wjq3Ei+3b3vxMx2GMVwSeQ3uDUKye2ULrOKC6/4="
+        },
+        "mandate_hash": "273726f7437ca45d6d2d19114fc8e4c30a3fcf81dad4a66604dd02ac64dfd8ad",
+        "mandate_id": "mandate-0000000000000000",
+        "mandate_valid_from": "2026-01-01T00:00:00+00:00",
+        "mandate_valid_until": "2026-12-31T23:59:59+00:00",
+        "operator_id": null,
+        "principal_id": "curator-0001",
+        "purpose": "Community contribution assessment under published call and programme rules 2026-01",
+        "revoked_at": null,
+        "scope": null,
+        "status": "recorded",
+        "valid_from": "2026-01-01T00:00:00+00:00",
+        "valid_until": null
+      },
+      "case_authorization": {
+        "authorized_packs": [
+          "community-contribution"
+        ],
+        "case_id": "case-000000000000",
+        "case_type": "contribution_round",
+        "complete": true,
+        "snapshot_at": "2026-12-23T14:05:00+00:00"
+      },
+      "errors": [],
+      "incomplete": false,
+      "mismatch": {
+        "detected": false,
+        "unauthorized_packs": []
+      },
+      "packs": [
+        {
+          "authorized_by_case": true,
+          "pack_hash": null,
+          "pack_id": "community-contribution",
+          "role": "primary",
+          "version": "1.0.0"
+        }
+      ],
+      "schema_version": "attribution.v1"
+    },
+    "consent": {
+      "authority_ref_kind": "authorization",
+      "consenter_id": null,
+      "consenter_role": null,
+      "legal_basis": "Contribution to a published call under LGPD consent and the call terms",
+      "manager_uri": null,
+      "period": null,
+      "policy_rule": "community-contribution",
+      "ref_hash": null,
+      "ref_id": null,
+      "ref_kind": "pack_basis",
+      "scope": "contribution_round",
+      "status_at_decision": "active",
+      "subject_id": "CYCLE-2026-01"
+    },
+    "decision_chain": {
+      "chain_id": "9e10569d8f3b52de8505766963810b14a47182af5feead1e9813301b4212a0dd",
+      "chain_key": {
+        "case_id": "case-000000000000",
+        "environment_id": "env-community-sample-001"
+      },
+      "prior_cdo_hash": null,
+      "relation": null,
+      "schema": {
+        "chain_key": [
+          "environment_id",
+          "case_id"
+        ],
+        "relations": [
+          "follows",
+          "reconsiders"
+        ],
+        "require_prior": false
+      },
+      "sequence": 1
+    },
+    "decision_plan": {
+      "payout": {
+        "amount": 3000,
+        "currency": "BRL",
+        "distribution_batch_hash": "34f3747fb170b7312cd83d78dfd797ec228425204504dade936082d196537aa9",
+        "programme": "Community Seed Round 2026-01",
+        "rail_reference": "pix-batch-2026-01-REF-0001",
+        "rail_reference_kind": "pix",
+        "recognized_at": "2026-12-23",
+        "split_rule": "varied",
+        "status": "bound"
+      }
+    },
+    "environment": {
+      "environment_id": "env-community-sample-001",
+      "parent_environment_id": null,
+      "tenant_name": "Community Contribution Sample",
+      "tenant_type": "standard"
+    },
+    "human_decision": {
+      "approval_type": "approved",
+      "content": {
+        "appeal_route": "Contest within 14 days of the Sunflower notice via the ItsNoon app; programme lead reviews.",
+        "authority_basis": "Published call terms and programme rules 2026-01",
+        "conflicts": "No conflicts declared; no abstentions recorded.",
+        "contribution_refs": "C-001:sha256-6f0c1a; C-002:sha256-2d8b44; C-003:sha256-9ae710",
+        "criteria": "Community relevance; clarity; feasibility; inclusion of underheard voices.",
+        "criteria_version": "community-call-2026-01-v1",
+        "decision_details": {
+          "appeal_route": "Contest within 14 days of the Sunflower notice via the ItsNoon app; programme lead reviews.",
+          "authority_basis": "Published call terms and programme rules 2026-01",
+          "conflicts": "No conflicts declared; no abstentions recorded.",
+          "contribution_refs": "C-001:sha256-6f0c1a; C-002:sha256-2d8b44; C-003:sha256-9ae710",
+          "criteria": "Community relevance; clarity; feasibility; inclusion of underheard voices.",
+          "criteria_version": "community-call-2026-01-v1",
+          "decision_type": "contribution_assessment",
+          "grounds": "Contributions C-001, C-002 and C-003 met the published criteria most clearly: relevance, feasibility and clarity.",
+          "payout": {
+            "amount": 3000,
+            "currency": "BRL",
+            "distribution_batch_hash": "34f3747fb170b7312cd83d78dfd797ec228425204504dade936082d196537aa9",
+            "programme": "Community Seed Round 2026-01",
+            "rail_reference": "pix-batch-2026-01-REF-0001",
+            "rail_reference_kind": "pix",
+            "recognized_at": "2026-12-23",
+            "split_rule": "varied",
+            "status": "bound"
+          },
+          "rationale": "The AI synthesis proposed the same three contributions; the curator checked the frozen contributions and bound a varied BRL 3,000 distribution with a 14-day contest window.",
+          "recommendation": "Recognise three contributions and bind a BRL 3,000 varied Sunflower distribution."
+        },
+        "decision_type": "contribution_assessment",
+        "grounds": "Contributions C-001, C-002 and C-003 met the published criteria most clearly: relevance, feasibility and clarity.",
+        "payout": {
+          "amount": 3000,
+          "currency": "BRL",
+          "distribution_batch_hash": "34f3747fb170b7312cd83d78dfd797ec228425204504dade936082d196537aa9",
+          "programme": "Community Seed Round 2026-01",
+          "rail_reference": "pix-batch-2026-01-REF-0001",
+          "rail_reference_kind": "pix",
+          "recognized_at": "2026-12-23",
+          "split_rule": "varied",
+          "status": "bound"
+        },
+        "rationale": "The AI synthesis proposed the same three contributions; the curator checked the frozen contributions and bound a varied BRL 3,000 distribution with a 14-day contest window.",
+        "recommendation": "Recognise three contributions and bind a BRL 3,000 varied Sunflower distribution."
+      },
+      "decided_at": "2026-12-23T14:00:00+00:00",
+      "decision_owner_actor_id": "curator-0001"
+    },
+    "human_deliberation": {
+      "alternatives": [],
+      "caucus_manifest": [],
+      "dissent": [],
+      "follow_up": [],
+      "negotiation": [],
+      "participants": [
+        {
+          "actor_id": "curator-0001",
+          "actor_type": "human",
+          "joined_at": "2026-12-23T09:00:00+00:00",
+          "name": "Synthetic Sample Curator",
+          "role": "curator",
+          "role_in_session": "curator"
+        }
+      ],
+      "participants_hash": "31b395b3b4614e3c2d2f47221306e31c83a59f8a81e764e2fefacd95bdaf6501",
+      "proposals": [],
+      "rationale": "The AI synthesis proposed the same three contributions; the curator checked the frozen contributions and bound a varied BRL 3,000 distribution with a 14-day contest window.",
+      "transcript_artifact_id": "transcript-000000000000",
+      "transcript_hash": "87654e1cebea874496ad0c5f47db78893a0ea170b7b3a32bcd6110a88c071616"
+    },
+    "knowledge_state": {
+      "captured_at": "2026-12-23T09:05:00+00:00",
+      "declared_universe": {
+        "available_count": 3,
+        "retrieved_count": 0,
+        "sources": [
+          {
+            "id": "community-call-terms",
+            "kind": "policy",
+            "title": "Published call terms and assessment criteria",
+            "version": "current"
+          },
+          {
+            "id": "community-programme-rules",
+            "kind": "policy",
+            "title": "Programme recognition, cap and escalation rules",
+            "version": "current"
+          },
+          {
+            "id": "LGPD-LEI-13709",
+            "kind": "guideline",
+            "title": "Brazil LGPD \u2014 Lei 13.709/2018 (declared reference, not a certification)",
+            "version": "13.709/2018"
+          }
+        ]
+      },
+      "entries": [
+        {
+          "availability": "available",
+          "content_hash": "c02f1a40f7ab746ef6927f1e5d20d1014ebec29d46672d7072db7cc2db6a842d",
+          "id": "E1",
+          "kind": "policy",
+          "metadata": {
+            "attached_at": "2026-12-23T09:05:00+00:00",
+            "attached_by": "curator-0001",
+            "case_id": "case-000000000000",
+            "description": "Published call criteria v1: relevance, clarity, feasibility and inclusion",
+            "document_id": "6224ec51-deb9-1c3b-684b-f119be0c0cd1",
+            "filename": "call-criteria-2026-01.txt",
+            "id": "doc-6224ec51-deb9-1c3b-684b-f119be0c0cd1",
+            "status": "complete"
+          },
+          "source": "case_documents",
+          "version": ""
+        },
+        {
+          "availability": "available",
+          "content_hash": "5fc6b227b1a93c17c8427c215a39c8ab4da6e88be399b66787e01b611095d0e8",
+          "id": "E2",
+          "kind": "case_document",
+          "metadata": {
+            "attached_at": "2026-12-23T09:05:00+00:00",
+            "attached_by": "curator-0001",
+            "case_id": "case-000000000000",
+            "description": "Frozen Speak-Up contribution bundle with pseudonymous member codes and content hashes",
+            "document_id": "0ef0ffe7-62db-780f-a315-5fb24366ae06",
+            "filename": "contribution-bundle-2026-01.txt",
+            "id": "doc-0ef0ffe7-62db-780f-a315-5fb24366ae06",
+            "status": "complete"
+          },
+          "source": "case_documents",
+          "version": ""
+        },
+        {
+          "availability": "available",
+          "content_hash": "0d2b7723cef30077bea0baee554e04d6216ea14a51191b589cb507717c52a8aa",
+          "id": "E3",
+          "kind": "policy",
+          "metadata": {
+            "attached_at": "2026-12-23T09:05:00+00:00",
+            "attached_by": "curator-0001",
+            "case_id": "case-000000000000",
+            "description": "Programme recognition rules and BRL 3,000 cap",
+            "document_id": "81d4c757-17b6-baa7-2526-df4538af2856",
+            "filename": "programme-rules-2026-01.txt",
+            "id": "doc-81d4c757-17b6-baa7-2526-df4538af2856",
+            "status": "complete"
+          },
+          "source": "case_documents",
+          "version": ""
+        }
+      ],
+      "snapshot_hash": "b2c30845f3d7d267837615c5f858025e9871d8949ee957c9cdaddfe523d83d65"
+    },
+    "metadata": {
+      "artifact_type": "decision_record",
+      "decision_key": null,
+      "decision_type": null,
+      "domain": "community",
+      "floor_source": "primary",
+      "id": "community-contribution",
+      "name": "community-contribution",
+      "note": "Synthetic community contribution sample",
+      "pack": "community-contribution",
+      "pack_hash": "041b361a7292c571f4e743d2c6348306244468cdc2ee3dfaca5636f45d8a7f05",
+      "pack_legal_bases": {
+        "community-contribution": "Contribution to a published call under LGPD consent and the call terms"
+      },
+      "packs": [
+        "community-contribution"
+      ],
+      "purpose": "audit",
+      "subject_type": "subject",
+      "version": "1.0.0"
+    },
+    "pre_ai_assessment": {
+      "assessed_at": "2026-12-23T09:00:00+00:00",
+      "plan_structured": {
+        "answer_set_hash": "e434adc30ace4535bbe14b789da956c4517854b70844c862686dd3695f451164",
+        "criteria_version": "community-call-2026-01-v1",
+        "initial_view": "three contributions; varied split"
+      },
+      "plan_text": "Read the frozen Speak-Up contributions against the published criteria before seeing AI synthesis. Prioritise community benefit, feasibility and inclusion; bind a varied Sunflower split.",
+      "recorded_by_actor_id": "curator-0001",
+      "schema_version": "pre_ai_assessment.v1"
+    },
+    "pre_ai_commitment": {
+      "committed_at": "2026-12-23T09:00:00+00:00",
+      "committed_by_actor_id": "curator-0001",
+      "metadata": {
+        "canonicalization": "sorted-keys-compact",
+        "plan_hash": "e682a28e137078ff8347164fc41528a35567a10dc1028eae3dfec4699b77fd11",
+        "plan_structured": {
+          "answer_set_hash": "e434adc30ace4535bbe14b789da956c4517854b70844c862686dd3695f451164",
+          "criteria_version": "community-call-2026-01-v1",
+          "initial_view": "three contributions; varied split"
+        },
+        "unstructured_plan_acknowledged": false
+      },
+      "plan_hash": "e682a28e137078ff8347164fc41528a35567a10dc1028eae3dfec4699b77fd11",
+      "schema_version": "pre_ai_commitment.v1"
+    },
+    "schema_version": "cdo.v2",
+    "signature_requirements": {
+      "actor_id": "curator-0001",
+      "algorithm": "ed25519",
+      "attestation_claim": "chair_signed",
+      "context": null,
+      "key_bundle_sha256": "90d235a4908752961dcc137f2627b69949d7688e7cbcdcc9e1fd012820ea1bcc",
+      "key_id": "00000000-0000-0000-0000-0000000023f2",
+      "param_set": "ed25519",
+      "policy_archive_countersignature": "off",
+      "policy_mode": "classical",
+      "policy_require_anchor": false,
+      "policy_require_both": false,
+      "policy_suites": [
+        "ed25519"
+      ],
+      "policy_updated_at": null,
+      "policy_version": "2026-12-13",
+      "prehash": "sha256",
+      "public_key_sha256": "90d235a4908752961dcc137f2627b69949d7688e7cbcdcc9e1fd012820ea1bcc",
+      "schema_version": "signature_requirements.v2",
+      "signed_message": "cdo_hash",
+      "suite": "ed25519"
+    },
+    "verifier_requirements": {
+      "ai_policies_required": true,
+      "attribution_required": false,
+      "decision_links_required": false,
+      "mandate_required": false,
+      "pre_ai_plan_required": true,
+      "transcript_required": false
+    },
+    "version_chain": {
+      "amendment_reason": null,
+      "prior_cdo_hash": null,
+      "signed_at": "2026-12-23T14:05:00+00:00",
+      "version": 1
+    }
+  },
+  "cdo_payload_canonical": "{\"actions\":[],\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"75bc3de0d376dabce30406bffe6395604fc271b46be88c11eef6c21fc8b37109\",\"nodes\":[{\"generated_at\":\"2026-12-23T09:10:00+00:00\",\"invoked_at\":\"2026-12-23T09:10:00+00:00\",\"kind\":\"generative_model\",\"model\":\"synthetic-community-synthesizer-v1\",\"model_version\":\"v1\",\"node_id\":\"gen-001\",\"output_hash\":\"670ba7decccd672e0437bcc9e29345a0f805fefdc551ab1d791be4c40d5bd54a\",\"prompt_hash\":\"97872c54d83f97674024652876f48e283a9661f8ab12e0be2dd941c4759b7d86\",\"provider\":\"synthetic-local\"}]},\"ai_recommendation\":{\"confidence\":0.78,\"content\":\"Recognise C-001, C-002 and C-003; bind a varied BRL 3,000 Sunflower distribution.\",\"domain\":\"community\",\"model_fingerprint\":{\"attestation_level\":\"declared_only\",\"model_id\":\"synthetic-community-synthesizer-v1\",\"provider\":\"synthetic-local\",\"resolved_at\":\"2026-12-23T09:10:00+00:00\",\"weights_digest\":null},\"pack_id\":\"community-contribution\",\"policies\":[{\"decision\":\"proceed\",\"name\":\"Declare criteria version\",\"policy_id\":\"require_criteria_version\",\"reasoning\":\"Criteria version community-call-2026-01-v1 was declared before assessment.\",\"severity\":\"high\"}],\"produced_at\":\"2026-12-23T09:10:00+00:00\",\"response\":\"Recognise C-001, C-002 and C-003; bind a varied BRL 3,000 Sunflower distribution.\",\"signals\":[{\"name\":\"criteria_version_declared\",\"value\":true}]},\"attribution\":{\"authority\":{\"capability\":\"write\",\"checked_at\":\"2026-12-23T14:05:00+00:00\",\"constraints\":{\"currency\":\"BRL\",\"max_amount\":3000},\"delegable\":false,\"delegated_from\":null,\"grant_id\":\"grant-community-sample-0001\",\"granted_by\":null,\"mandate\":{\"algorithm\":\"Ed25519\",\"key_id\":\"827e587c5d7adc47\",\"payload\":{\"capability\":\"write\",\"constraints\":{\"currency\":\"BRL\",\"max_amount\":3000},\"delegable\":false,\"delegated_from\":null,\"environment_id\":\"env-community-sample-001\",\"grant_id\":\"grant-community-sample-0001\",\"granted_by\":\"ItsNoon Programme Office (synthetic sample)\",\"issued_at\":\"2026-01-01T00:00:00+00:00\",\"mandate_id\":\"mandate-0000000000000000\",\"operator_id\":null,\"policy_version\":\"platform.v1\",\"principal_id\":\"curator-0001\",\"purpose\":\"Community contribution assessment under published call and programme rules 2026-01\",\"schema_version\":\"mandate.v1\",\"scope\":{\"currency\":\"BRL\",\"max_amount\":3000,\"programme\":\"Community Seed Round 2026-01\"},\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"payload_hash\":\"31ec625806e81f47333d92a4d618de1649c6afbd62a99fb0f83630148b6efab1\",\"schema_version\":\"agent-mandate.v1\",\"signature\":\"ed25519:h+KYmI2ufVa4JUqQiNInkgLSmZp2SEmkDEgVvslC7iPwnOnl3RYsceXhqOz0AB/gtbLuCIs2m/3LSstRd9axDA==\",\"signer_public_key\":\"AuZ6Wjq3Ei+3b3vxMx2GMVwSeQ3uDUKye2ULrOKC6/4=\"},\"mandate_hash\":\"273726f7437ca45d6d2d19114fc8e4c30a3fcf81dad4a66604dd02ac64dfd8ad\",\"mandate_id\":\"mandate-0000000000000000\",\"mandate_valid_from\":\"2026-01-01T00:00:00+00:00\",\"mandate_valid_until\":\"2026-12-31T23:59:59+00:00\",\"operator_id\":null,\"principal_id\":\"curator-0001\",\"purpose\":\"Community contribution assessment under published call and programme rules 2026-01\",\"revoked_at\":null,\"scope\":null,\"status\":\"recorded\",\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":null},\"case_authorization\":{\"authorized_packs\":[\"community-contribution\"],\"case_id\":\"case-000000000000\",\"case_type\":\"contribution_round\",\"complete\":true,\"snapshot_at\":\"2026-12-23T14:05:00+00:00\"},\"errors\":[],\"incomplete\":false,\"mismatch\":{\"detected\":false,\"unauthorized_packs\":[]},\"packs\":[{\"authorized_by_case\":true,\"pack_hash\":null,\"pack_id\":\"community-contribution\",\"role\":\"primary\",\"version\":\"1.0.0\"}],\"schema_version\":\"attribution.v1\"},\"consent\":{\"authority_ref_kind\":\"authorization\",\"consenter_id\":null,\"consenter_role\":null,\"legal_basis\":\"Contribution to a published call under LGPD consent and the call terms\",\"manager_uri\":null,\"period\":null,\"policy_rule\":\"community-contribution\",\"ref_hash\":null,\"ref_id\":null,\"ref_kind\":\"pack_basis\",\"scope\":\"contribution_round\",\"status_at_decision\":\"active\",\"subject_id\":\"CYCLE-2026-01\"},\"decision_chain\":{\"chain_id\":\"9e10569d8f3b52de8505766963810b14a47182af5feead1e9813301b4212a0dd\",\"chain_key\":{\"case_id\":\"case-000000000000\",\"environment_id\":\"env-community-sample-001\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_plan\":{\"payout\":{\"amount\":3000,\"currency\":\"BRL\",\"distribution_batch_hash\":\"34f3747fb170b7312cd83d78dfd797ec228425204504dade936082d196537aa9\",\"programme\":\"Community Seed Round 2026-01\",\"rail_reference\":\"pix-batch-2026-01-REF-0001\",\"rail_reference_kind\":\"pix\",\"recognized_at\":\"2026-12-23\",\"split_rule\":\"varied\",\"status\":\"bound\"}},\"environment\":{\"environment_id\":\"env-community-sample-001\",\"parent_environment_id\":null,\"tenant_name\":\"Community Contribution Sample\",\"tenant_type\":\"standard\"},\"human_decision\":{\"approval_type\":\"approved\",\"content\":{\"appeal_route\":\"Contest within 14 days of the Sunflower notice via the ItsNoon app; programme lead reviews.\",\"authority_basis\":\"Published call terms and programme rules 2026-01\",\"conflicts\":\"No conflicts declared; no abstentions recorded.\",\"contribution_refs\":\"C-001:sha256-6f0c1a; C-002:sha256-2d8b44; C-003:sha256-9ae710\",\"criteria\":\"Community relevance; clarity; feasibility; inclusion of underheard voices.\",\"criteria_version\":\"community-call-2026-01-v1\",\"decision_details\":{\"appeal_route\":\"Contest within 14 days of the Sunflower notice via the ItsNoon app; programme lead reviews.\",\"authority_basis\":\"Published call terms and programme rules 2026-01\",\"conflicts\":\"No conflicts declared; no abstentions recorded.\",\"contribution_refs\":\"C-001:sha256-6f0c1a; C-002:sha256-2d8b44; C-003:sha256-9ae710\",\"criteria\":\"Community relevance; clarity; feasibility; inclusion of underheard voices.\",\"criteria_version\":\"community-call-2026-01-v1\",\"decision_type\":\"contribution_assessment\",\"grounds\":\"Contributions C-001, C-002 and C-003 met the published criteria most clearly: relevance, feasibility and clarity.\",\"payout\":{\"amount\":3000,\"currency\":\"BRL\",\"distribution_batch_hash\":\"34f3747fb170b7312cd83d78dfd797ec228425204504dade936082d196537aa9\",\"programme\":\"Community Seed Round 2026-01\",\"rail_reference\":\"pix-batch-2026-01-REF-0001\",\"rail_reference_kind\":\"pix\",\"recognized_at\":\"2026-12-23\",\"split_rule\":\"varied\",\"status\":\"bound\"},\"rationale\":\"The AI synthesis proposed the same three contributions; the curator checked the frozen contributions and bound a varied BRL 3,000 distribution with a 14-day contest window.\",\"recommendation\":\"Recognise three contributions and bind a BRL 3,000 varied Sunflower distribution.\"},\"decision_type\":\"contribution_assessment\",\"grounds\":\"Contributions C-001, C-002 and C-003 met the published criteria most clearly: relevance, feasibility and clarity.\",\"payout\":{\"amount\":3000,\"currency\":\"BRL\",\"distribution_batch_hash\":\"34f3747fb170b7312cd83d78dfd797ec228425204504dade936082d196537aa9\",\"programme\":\"Community Seed Round 2026-01\",\"rail_reference\":\"pix-batch-2026-01-REF-0001\",\"rail_reference_kind\":\"pix\",\"recognized_at\":\"2026-12-23\",\"split_rule\":\"varied\",\"status\":\"bound\"},\"rationale\":\"The AI synthesis proposed the same three contributions; the curator checked the frozen contributions and bound a varied BRL 3,000 distribution with a 14-day contest window.\",\"recommendation\":\"Recognise three contributions and bind a BRL 3,000 varied Sunflower distribution.\"},\"decided_at\":\"2026-12-23T14:00:00+00:00\",\"decision_owner_actor_id\":\"curator-0001\"},\"human_deliberation\":{\"alternatives\":[],\"caucus_manifest\":[],\"dissent\":[],\"follow_up\":[],\"negotiation\":[],\"participants\":[{\"actor_id\":\"curator-0001\",\"actor_type\":\"human\",\"joined_at\":\"2026-12-23T09:00:00+00:00\",\"name\":\"Synthetic Sample Curator\",\"role\":\"curator\",\"role_in_session\":\"curator\"}],\"participants_hash\":\"31b395b3b4614e3c2d2f47221306e31c83a59f8a81e764e2fefacd95bdaf6501\",\"proposals\":[],\"rationale\":\"The AI synthesis proposed the same three contributions; the curator checked the frozen contributions and bound a varied BRL 3,000 distribution with a 14-day contest window.\",\"transcript_artifact_id\":\"transcript-000000000000\",\"transcript_hash\":\"87654e1cebea874496ad0c5f47db78893a0ea170b7b3a32bcd6110a88c071616\"},\"knowledge_state\":{\"captured_at\":\"2026-12-23T09:05:00+00:00\",\"declared_universe\":{\"available_count\":3,\"retrieved_count\":0,\"sources\":[{\"id\":\"community-call-terms\",\"kind\":\"policy\",\"title\":\"Published call terms and assessment criteria\",\"version\":\"current\"},{\"id\":\"community-programme-rules\",\"kind\":\"policy\",\"title\":\"Programme recognition, cap and escalation rules\",\"version\":\"current\"},{\"id\":\"LGPD-LEI-13709\",\"kind\":\"guideline\",\"title\":\"Brazil LGPD \u2014 Lei 13.709/2018 (declared reference, not a certification)\",\"version\":\"13.709/2018\"}]},\"entries\":[{\"availability\":\"available\",\"content_hash\":\"c02f1a40f7ab746ef6927f1e5d20d1014ebec29d46672d7072db7cc2db6a842d\",\"id\":\"E1\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-12-23T09:05:00+00:00\",\"attached_by\":\"curator-0001\",\"case_id\":\"case-000000000000\",\"description\":\"Published call criteria v1: relevance, clarity, feasibility and inclusion\",\"document_id\":\"6224ec51-deb9-1c3b-684b-f119be0c0cd1\",\"filename\":\"call-criteria-2026-01.txt\",\"id\":\"doc-6224ec51-deb9-1c3b-684b-f119be0c0cd1\",\"status\":\"complete\"},\"source\":\"case_documents\",\"version\":\"\"},{\"availability\":\"available\",\"content_hash\":\"5fc6b227b1a93c17c8427c215a39c8ab4da6e88be399b66787e01b611095d0e8\",\"id\":\"E2\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-12-23T09:05:00+00:00\",\"attached_by\":\"curator-0001\",\"case_id\":\"case-000000000000\",\"description\":\"Frozen Speak-Up contribution bundle with pseudonymous member codes and content hashes\",\"document_id\":\"0ef0ffe7-62db-780f-a315-5fb24366ae06\",\"filename\":\"contribution-bundle-2026-01.txt\",\"id\":\"doc-0ef0ffe7-62db-780f-a315-5fb24366ae06\",\"status\":\"complete\"},\"source\":\"case_documents\",\"version\":\"\"},{\"availability\":\"available\",\"content_hash\":\"0d2b7723cef30077bea0baee554e04d6216ea14a51191b589cb507717c52a8aa\",\"id\":\"E3\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-12-23T09:05:00+00:00\",\"attached_by\":\"curator-0001\",\"case_id\":\"case-000000000000\",\"description\":\"Programme recognition rules and BRL 3,000 cap\",\"document_id\":\"81d4c757-17b6-baa7-2526-df4538af2856\",\"filename\":\"programme-rules-2026-01.txt\",\"id\":\"doc-81d4c757-17b6-baa7-2526-df4538af2856\",\"status\":\"complete\"},\"source\":\"case_documents\",\"version\":\"\"}],\"snapshot_hash\":\"b2c30845f3d7d267837615c5f858025e9871d8949ee957c9cdaddfe523d83d65\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"decision_key\":null,\"decision_type\":null,\"domain\":\"community\",\"floor_source\":\"primary\",\"id\":\"community-contribution\",\"name\":\"community-contribution\",\"note\":\"Synthetic community contribution sample\",\"pack\":\"community-contribution\",\"pack_hash\":\"041b361a7292c571f4e743d2c6348306244468cdc2ee3dfaca5636f45d8a7f05\",\"pack_legal_bases\":{\"community-contribution\":\"Contribution to a published call under LGPD consent and the call terms\"},\"packs\":[\"community-contribution\"],\"purpose\":\"audit\",\"subject_type\":\"subject\",\"version\":\"1.0.0\"},\"pre_ai_assessment\":{\"assessed_at\":\"2026-12-23T09:00:00+00:00\",\"plan_structured\":{\"answer_set_hash\":\"e434adc30ace4535bbe14b789da956c4517854b70844c862686dd3695f451164\",\"criteria_version\":\"community-call-2026-01-v1\",\"initial_view\":\"three contributions; varied split\"},\"plan_text\":\"Read the frozen Speak-Up contributions against the published criteria before seeing AI synthesis. Prioritise community benefit, feasibility and inclusion; bind a varied Sunflower split.\",\"recorded_by_actor_id\":\"curator-0001\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-12-23T09:00:00+00:00\",\"committed_by_actor_id\":\"curator-0001\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"e682a28e137078ff8347164fc41528a35567a10dc1028eae3dfec4699b77fd11\",\"plan_structured\":{\"answer_set_hash\":\"e434adc30ace4535bbe14b789da956c4517854b70844c862686dd3695f451164\",\"criteria_version\":\"community-call-2026-01-v1\",\"initial_view\":\"three contributions; varied split\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"e682a28e137078ff8347164fc41528a35567a10dc1028eae3dfec4699b77fd11\",\"schema_version\":\"pre_ai_commitment.v1\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"curator-0001\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"90d235a4908752961dcc137f2627b69949d7688e7cbcdcc9e1fd012820ea1bcc\",\"key_id\":\"00000000-0000-0000-0000-0000000023f2\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"classical\",\"policy_require_anchor\":false,\"policy_require_both\":false,\"policy_suites\":[\"ed25519\"],\"policy_updated_at\":null,\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"90d235a4908752961dcc137f2627b69949d7688e7cbcdcc9e1fd012820ea1bcc\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"verifier_requirements\":{\"ai_policies_required\":true,\"attribution_required\":false,\"decision_links_required\":false,\"mandate_required\":false,\"pre_ai_plan_required\":true,\"transcript_required\":false},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":\"2026-12-23T14:05:00+00:00\",\"version\":1}}",
+  "cdo_payload_canonicalization": "sorted-keys-compact-rfc8785-subset",
+  "chair": {
+    "actor_id": "curator-0001",
+    "key_id": "00000000-0000-0000-0000-0000000023f2",
+    "public_key_b64": "khfGXnZj6tI0+2hWSrj7izV407q/EEMncWYmmbPPzIQ=",
+    "signature_algorithm": "Ed25519"
+  },
+  "dqi": {
+    "components": {
+      "coherence": 1,
+      "completeness": 0.8571,
+      "documented_disagreement": 1,
+      "knowledge_adequacy": 0,
+      "pre_commitment_integrity": 1,
+      "rationale_depth": 0.6,
+      "temporal_integrity": 1
+    },
+    "computed_at": "2026-12-23T14:05:00+00:00",
+    "frozen": true,
+    "score": 0.7414,
+    "snapshot_hash": "7dcbe7a3e54bf31fd298ddf7a458322bd6a1784b1b473be3f94cdcf5d83c3e53",
+    "version": "dqi.v1"
+  },
+  "dqi_snapshot": {
+    "artifact_id": "dqi-0000000000000000",
+    "content_hash": "7dcbe7a3e54bf31fd298ddf7a458322bd6a1784b1b473be3f94cdcf5d83c3e53",
+    "payload": {
+      "artifact_id_signed": "artifact-000000000000",
+      "components": {
+        "coherence": 1,
+        "completeness": 0.8571,
+        "documented_disagreement": 1,
+        "knowledge_adequacy": 0,
+        "pre_commitment_integrity": 1,
+        "rationale_depth": 0.6,
+        "temporal_integrity": 1
+      },
+      "computed_at": "2026-12-23T14:05:00+00:00",
+      "frozen_at": "2026-12-23T14:05:00+00:00",
+      "input_hash": "87ad30e75db48c22de1ca243d1debe58645d5627e0cf2eba80568c016fb370f3",
+      "schema_version": "dqi_snapshot.v1",
+      "score": 0.7414,
+      "version": "dqi.v1"
+    }
+  },
+  "environment_id": "env-community-sample-001",
+  "flags": [],
+  "issued_at": "2026-12-23T14:05:00+00:00",
+  "mandate": {
+    "capability": "write",
+    "envelope": {
+      "algorithm": "Ed25519",
+      "key_id": "827e587c5d7adc47",
+      "payload": {
+        "capability": "write",
+        "constraints": {
+          "currency": "BRL",
+          "max_amount": 3000
+        },
+        "delegable": false,
+        "delegated_from": null,
+        "environment_id": "env-community-sample-001",
+        "grant_id": "grant-community-sample-0001",
+        "granted_by": "ItsNoon Programme Office (synthetic sample)",
+        "issued_at": "2026-01-01T00:00:00+00:00",
+        "mandate_id": "mandate-0000000000000000",
+        "operator_id": null,
+        "policy_version": "platform.v1",
+        "principal_id": "curator-0001",
+        "purpose": "Community contribution assessment under published call and programme rules 2026-01",
+        "schema_version": "mandate.v1",
+        "scope": {
+          "currency": "BRL",
+          "max_amount": 3000,
+          "programme": "Community Seed Round 2026-01"
+        },
+        "valid_from": "2026-01-01T00:00:00+00:00",
+        "valid_until": "2026-12-31T23:59:59+00:00"
+      },
+      "payload_hash": "31ec625806e81f47333d92a4d618de1649c6afbd62a99fb0f83630148b6efab1",
+      "schema_version": "agent-mandate.v1",
+      "signature": "ed25519:h+KYmI2ufVa4JUqQiNInkgLSmZp2SEmkDEgVvslC7iPwnOnl3RYsceXhqOz0AB/gtbLuCIs2m/3LSstRd9axDA==",
+      "signer_public_key": "AuZ6Wjq3Ei+3b3vxMx2GMVwSeQ3uDUKye2ULrOKC6/4="
+    },
+    "grant_id": "grant-community-sample-0001",
+    "mandate_id": "mandate-0000000000000000",
+    "principal_id": "curator-0001",
+    "revoked": false
+  },
+  "outcome": null,
+  "outcome_receipt": null,
+  "pq_co_signature": null,
+  "receipt_id": "rcpt-cb48e16ccb9f0c59",
+  "record": {
+    "artifact_id": "artifact-000000000000",
+    "content_hash": "87ad30e75db48c22de1ca243d1debe58645d5627e0cf2eba80568c016fb370f3",
+    "payload": {
+      "actions": [],
+      "ai_provenance": {
+        "edges": [],
+        "graph_hash": "75bc3de0d376dabce30406bffe6395604fc271b46be88c11eef6c21fc8b37109",
+        "nodes": [
+          {
+            "generated_at": "2026-12-23T09:10:00+00:00",
+            "invoked_at": "2026-12-23T09:10:00+00:00",
+            "kind": "generative_model",
+            "model": "synthetic-community-synthesizer-v1",
+            "model_version": "v1",
+            "node_id": "gen-001",
+            "output_hash": "670ba7decccd672e0437bcc9e29345a0f805fefdc551ab1d791be4c40d5bd54a",
+            "prompt_hash": "97872c54d83f97674024652876f48e283a9661f8ab12e0be2dd941c4759b7d86",
+            "provider": "synthetic-local"
+          }
+        ]
+      },
+      "ai_recommendation": {
+        "confidence": 0.78,
+        "content": "Recognise C-001, C-002 and C-003; bind a varied BRL 3,000 Sunflower distribution.",
+        "domain": "community",
+        "model_fingerprint": {
+          "attestation_level": "declared_only",
+          "model_id": "synthetic-community-synthesizer-v1",
+          "provider": "synthetic-local",
+          "resolved_at": "2026-12-23T09:10:00+00:00",
+          "weights_digest": null
+        },
+        "pack_id": "community-contribution",
+        "policies": [
+          {
+            "decision": "proceed",
+            "name": "Declare criteria version",
+            "policy_id": "require_criteria_version",
+            "reasoning": "Criteria version community-call-2026-01-v1 was declared before assessment.",
+            "severity": "high"
+          }
+        ],
+        "produced_at": "2026-12-23T09:10:00+00:00",
+        "response": "Recognise C-001, C-002 and C-003; bind a varied BRL 3,000 Sunflower distribution.",
+        "signals": [
+          {
+            "name": "criteria_version_declared",
+            "value": true
+          }
+        ]
+      },
+      "attribution": {
+        "authority": {
+          "capability": "write",
+          "checked_at": "2026-12-23T14:05:00+00:00",
+          "constraints": {
+            "currency": "BRL",
+            "max_amount": 3000
+          },
+          "delegable": false,
+          "delegated_from": null,
+          "grant_id": "grant-community-sample-0001",
+          "granted_by": null,
+          "mandate": {
+            "algorithm": "Ed25519",
+            "key_id": "827e587c5d7adc47",
+            "payload": {
+              "capability": "write",
+              "constraints": {
+                "currency": "BRL",
+                "max_amount": 3000
+              },
+              "delegable": false,
+              "delegated_from": null,
+              "environment_id": "env-community-sample-001",
+              "grant_id": "grant-community-sample-0001",
+              "granted_by": "ItsNoon Programme Office (synthetic sample)",
+              "issued_at": "2026-01-01T00:00:00+00:00",
+              "mandate_id": "mandate-0000000000000000",
+              "operator_id": null,
+              "policy_version": "platform.v1",
+              "principal_id": "curator-0001",
+              "purpose": "Community contribution assessment under published call and programme rules 2026-01",
+              "schema_version": "mandate.v1",
+              "scope": {
+                "currency": "BRL",
+                "max_amount": 3000,
+                "programme": "Community Seed Round 2026-01"
+              },
+              "valid_from": "2026-01-01T00:00:00+00:00",
+              "valid_until": "2026-12-31T23:59:59+00:00"
+            },
+            "payload_hash": "31ec625806e81f47333d92a4d618de1649c6afbd62a99fb0f83630148b6efab1",
+            "schema_version": "agent-mandate.v1",
+            "signature": "ed25519:h+KYmI2ufVa4JUqQiNInkgLSmZp2SEmkDEgVvslC7iPwnOnl3RYsceXhqOz0AB/gtbLuCIs2m/3LSstRd9axDA==",
+            "signer_public_key": "AuZ6Wjq3Ei+3b3vxMx2GMVwSeQ3uDUKye2ULrOKC6/4="
+          },
+          "mandate_hash": "273726f7437ca45d6d2d19114fc8e4c30a3fcf81dad4a66604dd02ac64dfd8ad",
+          "mandate_id": "mandate-0000000000000000",
+          "mandate_valid_from": "2026-01-01T00:00:00+00:00",
+          "mandate_valid_until": "2026-12-31T23:59:59+00:00",
+          "operator_id": null,
+          "principal_id": "curator-0001",
+          "purpose": "Community contribution assessment under published call and programme rules 2026-01",
+          "revoked_at": null,
+          "scope": null,
+          "status": "recorded",
+          "valid_from": "2026-01-01T00:00:00+00:00",
+          "valid_until": null
+        },
+        "case_authorization": {
+          "authorized_packs": [
+            "community-contribution"
+          ],
+          "case_id": "case-000000000000",
+          "case_type": "contribution_round",
+          "complete": true,
+          "snapshot_at": "2026-12-23T14:05:00+00:00"
+        },
+        "errors": [],
+        "incomplete": false,
+        "mismatch": {
+          "detected": false,
+          "unauthorized_packs": []
+        },
+        "packs": [
+          {
+            "authorized_by_case": true,
+            "pack_hash": null,
+            "pack_id": "community-contribution",
+            "role": "primary",
+            "version": "1.0.0"
+          }
+        ],
+        "schema_version": "attribution.v1"
+      },
+      "consent": {
+        "authority_ref_kind": "authorization",
+        "consenter_id": null,
+        "consenter_role": null,
+        "legal_basis": "Contribution to a published call under LGPD consent and the call terms",
+        "manager_uri": null,
+        "period": null,
+        "policy_rule": "community-contribution",
+        "ref_hash": null,
+        "ref_id": null,
+        "ref_kind": "pack_basis",
+        "scope": "contribution_round",
+        "status_at_decision": "active",
+        "subject_id": "CYCLE-2026-01"
+      },
+      "decision_chain": {
+        "chain_id": "9e10569d8f3b52de8505766963810b14a47182af5feead1e9813301b4212a0dd",
+        "chain_key": {
+          "case_id": "case-000000000000",
+          "environment_id": "env-community-sample-001"
+        },
+        "prior_cdo_hash": null,
+        "relation": null,
+        "schema": {
+          "chain_key": [
+            "environment_id",
+            "case_id"
+          ],
+          "relations": [
+            "follows",
+            "reconsiders"
+          ],
+          "require_prior": false
+        },
+        "sequence": 1
+      },
+      "decision_plan": {
+        "payout": {
+          "amount": 3000,
+          "currency": "BRL",
+          "distribution_batch_hash": "34f3747fb170b7312cd83d78dfd797ec228425204504dade936082d196537aa9",
+          "programme": "Community Seed Round 2026-01",
+          "rail_reference": "pix-batch-2026-01-REF-0001",
+          "rail_reference_kind": "pix",
+          "recognized_at": "2026-12-23",
+          "split_rule": "varied",
+          "status": "bound"
+        }
+      },
+      "environment": {
+        "environment_id": "env-community-sample-001",
+        "parent_environment_id": null,
+        "tenant_name": "Community Contribution Sample",
+        "tenant_type": "standard"
+      },
+      "human_decision": {
+        "approval_type": "approved",
+        "content": {
+          "appeal_route": "Contest within 14 days of the Sunflower notice via the ItsNoon app; programme lead reviews.",
+          "authority_basis": "Published call terms and programme rules 2026-01",
+          "conflicts": "No conflicts declared; no abstentions recorded.",
+          "contribution_refs": "C-001:sha256-6f0c1a; C-002:sha256-2d8b44; C-003:sha256-9ae710",
+          "criteria": "Community relevance; clarity; feasibility; inclusion of underheard voices.",
+          "criteria_version": "community-call-2026-01-v1",
+          "decision_details": {
+            "appeal_route": "Contest within 14 days of the Sunflower notice via the ItsNoon app; programme lead reviews.",
+            "authority_basis": "Published call terms and programme rules 2026-01",
+            "conflicts": "No conflicts declared; no abstentions recorded.",
+            "contribution_refs": "C-001:sha256-6f0c1a; C-002:sha256-2d8b44; C-003:sha256-9ae710",
+            "criteria": "Community relevance; clarity; feasibility; inclusion of underheard voices.",
+            "criteria_version": "community-call-2026-01-v1",
+            "decision_type": "contribution_assessment",
+            "grounds": "Contributions C-001, C-002 and C-003 met the published criteria most clearly: relevance, feasibility and clarity.",
+            "payout": {
+              "amount": 3000,
+              "currency": "BRL",
+              "distribution_batch_hash": "34f3747fb170b7312cd83d78dfd797ec228425204504dade936082d196537aa9",
+              "programme": "Community Seed Round 2026-01",
+              "rail_reference": "pix-batch-2026-01-REF-0001",
+              "rail_reference_kind": "pix",
+              "recognized_at": "2026-12-23",
+              "split_rule": "varied",
+              "status": "bound"
+            },
+            "rationale": "The AI synthesis proposed the same three contributions; the curator checked the frozen contributions and bound a varied BRL 3,000 distribution with a 14-day contest window.",
+            "recommendation": "Recognise three contributions and bind a BRL 3,000 varied Sunflower distribution."
+          },
+          "decision_type": "contribution_assessment",
+          "grounds": "Contributions C-001, C-002 and C-003 met the published criteria most clearly: relevance, feasibility and clarity.",
+          "payout": {
+            "amount": 3000,
+            "currency": "BRL",
+            "distribution_batch_hash": "34f3747fb170b7312cd83d78dfd797ec228425204504dade936082d196537aa9",
+            "programme": "Community Seed Round 2026-01",
+            "rail_reference": "pix-batch-2026-01-REF-0001",
+            "rail_reference_kind": "pix",
+            "recognized_at": "2026-12-23",
+            "split_rule": "varied",
+            "status": "bound"
+          },
+          "rationale": "The AI synthesis proposed the same three contributions; the curator checked the frozen contributions and bound a varied BRL 3,000 distribution with a 14-day contest window.",
+          "recommendation": "Recognise three contributions and bind a BRL 3,000 varied Sunflower distribution."
+        },
+        "decided_at": "2026-12-23T14:00:00+00:00",
+        "decision_owner_actor_id": "curator-0001"
+      },
+      "human_deliberation": {
+        "alternatives": [],
+        "caucus_manifest": [],
+        "dissent": [],
+        "follow_up": [],
+        "negotiation": [],
+        "participants": [
+          {
+            "actor_id": "curator-0001",
+            "actor_type": "human",
+            "joined_at": "2026-12-23T09:00:00+00:00",
+            "name": "Synthetic Sample Curator",
+            "role": "curator",
+            "role_in_session": "curator"
+          }
+        ],
+        "participants_hash": "31b395b3b4614e3c2d2f47221306e31c83a59f8a81e764e2fefacd95bdaf6501",
+        "proposals": [],
+        "rationale": "The AI synthesis proposed the same three contributions; the curator checked the frozen contributions and bound a varied BRL 3,000 distribution with a 14-day contest window.",
+        "transcript_artifact_id": "transcript-000000000000",
+        "transcript_hash": "87654e1cebea874496ad0c5f47db78893a0ea170b7b3a32bcd6110a88c071616"
+      },
+      "knowledge_state": {
+        "captured_at": "2026-12-23T09:05:00+00:00",
+        "declared_universe": {
+          "available_count": 3,
+          "retrieved_count": 0,
+          "sources": [
+            {
+              "id": "community-call-terms",
+              "kind": "policy",
+              "title": "Published call terms and assessment criteria",
+              "version": "current"
+            },
+            {
+              "id": "community-programme-rules",
+              "kind": "policy",
+              "title": "Programme recognition, cap and escalation rules",
+              "version": "current"
+            },
+            {
+              "id": "LGPD-LEI-13709",
+              "kind": "guideline",
+              "title": "Brazil LGPD \u2014 Lei 13.709/2018 (declared reference, not a certification)",
+              "version": "13.709/2018"
+            }
+          ]
+        },
+        "entries": [
+          {
+            "availability": "available",
+            "content_hash": "c02f1a40f7ab746ef6927f1e5d20d1014ebec29d46672d7072db7cc2db6a842d",
+            "id": "E1",
+            "kind": "policy",
+            "metadata": {
+              "attached_at": "2026-12-23T09:05:00+00:00",
+              "attached_by": "curator-0001",
+              "case_id": "case-000000000000",
+              "description": "Published call criteria v1: relevance, clarity, feasibility and inclusion",
+              "document_id": "6224ec51-deb9-1c3b-684b-f119be0c0cd1",
+              "filename": "call-criteria-2026-01.txt",
+              "id": "doc-6224ec51-deb9-1c3b-684b-f119be0c0cd1",
+              "status": "complete"
+            },
+            "source": "case_documents",
+            "version": ""
+          },
+          {
+            "availability": "available",
+            "content_hash": "5fc6b227b1a93c17c8427c215a39c8ab4da6e88be399b66787e01b611095d0e8",
+            "id": "E2",
+            "kind": "case_document",
+            "metadata": {
+              "attached_at": "2026-12-23T09:05:00+00:00",
+              "attached_by": "curator-0001",
+              "case_id": "case-000000000000",
+              "description": "Frozen Speak-Up contribution bundle with pseudonymous member codes and content hashes",
+              "document_id": "0ef0ffe7-62db-780f-a315-5fb24366ae06",
+              "filename": "contribution-bundle-2026-01.txt",
+              "id": "doc-0ef0ffe7-62db-780f-a315-5fb24366ae06",
+              "status": "complete"
+            },
+            "source": "case_documents",
+            "version": ""
+          },
+          {
+            "availability": "available",
+            "content_hash": "0d2b7723cef30077bea0baee554e04d6216ea14a51191b589cb507717c52a8aa",
+            "id": "E3",
+            "kind": "policy",
+            "metadata": {
+              "attached_at": "2026-12-23T09:05:00+00:00",
+              "attached_by": "curator-0001",
+              "case_id": "case-000000000000",
+              "description": "Programme recognition rules and BRL 3,000 cap",
+              "document_id": "81d4c757-17b6-baa7-2526-df4538af2856",
+              "filename": "programme-rules-2026-01.txt",
+              "id": "doc-81d4c757-17b6-baa7-2526-df4538af2856",
+              "status": "complete"
+            },
+            "source": "case_documents",
+            "version": ""
+          }
+        ],
+        "snapshot_hash": "b2c30845f3d7d267837615c5f858025e9871d8949ee957c9cdaddfe523d83d65"
+      },
+      "metadata": {
+        "artifact_type": "decision_record",
+        "decision_key": null,
+        "decision_type": null,
+        "domain": "community",
+        "floor_source": "primary",
+        "id": "community-contribution",
+        "name": "community-contribution",
+        "note": "Synthetic community contribution sample",
+        "pack": "community-contribution",
+        "pack_hash": "041b361a7292c571f4e743d2c6348306244468cdc2ee3dfaca5636f45d8a7f05",
+        "pack_legal_bases": {
+          "community-contribution": "Contribution to a published call under LGPD consent and the call terms"
+        },
+        "packs": [
+          "community-contribution"
+        ],
+        "purpose": "audit",
+        "subject_type": "subject",
+        "version": "1.0.0"
+      },
+      "pre_ai_assessment": {
+        "assessed_at": "2026-12-23T09:00:00+00:00",
+        "plan_structured": {
+          "answer_set_hash": "e434adc30ace4535bbe14b789da956c4517854b70844c862686dd3695f451164",
+          "criteria_version": "community-call-2026-01-v1",
+          "initial_view": "three contributions; varied split"
+        },
+        "plan_text": "Read the frozen Speak-Up contributions against the published criteria before seeing AI synthesis. Prioritise community benefit, feasibility and inclusion; bind a varied Sunflower split.",
+        "recorded_by_actor_id": "curator-0001",
+        "schema_version": "pre_ai_assessment.v1"
+      },
+      "pre_ai_commitment": {
+        "committed_at": "2026-12-23T09:00:00+00:00",
+        "committed_by_actor_id": "curator-0001",
+        "metadata": {
+          "canonicalization": "sorted-keys-compact",
+          "plan_hash": "e682a28e137078ff8347164fc41528a35567a10dc1028eae3dfec4699b77fd11",
+          "plan_structured": {
+            "answer_set_hash": "e434adc30ace4535bbe14b789da956c4517854b70844c862686dd3695f451164",
+            "criteria_version": "community-call-2026-01-v1",
+            "initial_view": "three contributions; varied split"
+          },
+          "unstructured_plan_acknowledged": false
+        },
+        "plan_hash": "e682a28e137078ff8347164fc41528a35567a10dc1028eae3dfec4699b77fd11",
+        "schema_version": "pre_ai_commitment.v1"
+      },
+      "schema_version": "cdo.v2",
+      "signature_requirements": {
+        "actor_id": "curator-0001",
+        "algorithm": "ed25519",
+        "attestation_claim": "chair_signed",
+        "context": null,
+        "key_bundle_sha256": "90d235a4908752961dcc137f2627b69949d7688e7cbcdcc9e1fd012820ea1bcc",
+        "key_id": "00000000-0000-0000-0000-0000000023f2",
+        "param_set": "ed25519",
+        "policy_archive_countersignature": "off",
+        "policy_mode": "classical",
+        "policy_require_anchor": false,
+        "policy_require_both": false,
+        "policy_suites": [
+          "ed25519"
+        ],
+        "policy_updated_at": null,
+        "policy_version": "2026-12-13",
+        "prehash": "sha256",
+        "public_key_sha256": "90d235a4908752961dcc137f2627b69949d7688e7cbcdcc9e1fd012820ea1bcc",
+        "schema_version": "signature_requirements.v2",
+        "signed_message": "cdo_hash",
+        "suite": "ed25519"
+      },
+      "verifier_requirements": {
+        "ai_policies_required": true,
+        "attribution_required": false,
+        "decision_links_required": false,
+        "mandate_required": false,
+        "pre_ai_plan_required": true,
+        "transcript_required": false
+      },
+      "version_chain": {
+        "amendment_reason": null,
+        "prior_cdo_hash": null,
+        "signed_at": "2026-12-23T14:05:00+00:00",
+        "version": 1
+      }
+    },
+    "payload_canonical": "{\"actions\":[],\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"75bc3de0d376dabce30406bffe6395604fc271b46be88c11eef6c21fc8b37109\",\"nodes\":[{\"generated_at\":\"2026-12-23T09:10:00+00:00\",\"invoked_at\":\"2026-12-23T09:10:00+00:00\",\"kind\":\"generative_model\",\"model\":\"synthetic-community-synthesizer-v1\",\"model_version\":\"v1\",\"node_id\":\"gen-001\",\"output_hash\":\"670ba7decccd672e0437bcc9e29345a0f805fefdc551ab1d791be4c40d5bd54a\",\"prompt_hash\":\"97872c54d83f97674024652876f48e283a9661f8ab12e0be2dd941c4759b7d86\",\"provider\":\"synthetic-local\"}]},\"ai_recommendation\":{\"confidence\":0.78,\"content\":\"Recognise C-001, C-002 and C-003; bind a varied BRL 3,000 Sunflower distribution.\",\"domain\":\"community\",\"model_fingerprint\":{\"attestation_level\":\"declared_only\",\"model_id\":\"synthetic-community-synthesizer-v1\",\"provider\":\"synthetic-local\",\"resolved_at\":\"2026-12-23T09:10:00+00:00\",\"weights_digest\":null},\"pack_id\":\"community-contribution\",\"policies\":[{\"decision\":\"proceed\",\"name\":\"Declare criteria version\",\"policy_id\":\"require_criteria_version\",\"reasoning\":\"Criteria version community-call-2026-01-v1 was declared before assessment.\",\"severity\":\"high\"}],\"produced_at\":\"2026-12-23T09:10:00+00:00\",\"response\":\"Recognise C-001, C-002 and C-003; bind a varied BRL 3,000 Sunflower distribution.\",\"signals\":[{\"name\":\"criteria_version_declared\",\"value\":true}]},\"attribution\":{\"authority\":{\"capability\":\"write\",\"checked_at\":\"2026-12-23T14:05:00+00:00\",\"constraints\":{\"currency\":\"BRL\",\"max_amount\":3000},\"delegable\":false,\"delegated_from\":null,\"grant_id\":\"grant-community-sample-0001\",\"granted_by\":null,\"mandate\":{\"algorithm\":\"Ed25519\",\"key_id\":\"827e587c5d7adc47\",\"payload\":{\"capability\":\"write\",\"constraints\":{\"currency\":\"BRL\",\"max_amount\":3000},\"delegable\":false,\"delegated_from\":null,\"environment_id\":\"env-community-sample-001\",\"grant_id\":\"grant-community-sample-0001\",\"granted_by\":\"ItsNoon Programme Office (synthetic sample)\",\"issued_at\":\"2026-01-01T00:00:00+00:00\",\"mandate_id\":\"mandate-0000000000000000\",\"operator_id\":null,\"policy_version\":\"platform.v1\",\"principal_id\":\"curator-0001\",\"purpose\":\"Community contribution assessment under published call and programme rules 2026-01\",\"schema_version\":\"mandate.v1\",\"scope\":{\"currency\":\"BRL\",\"max_amount\":3000,\"programme\":\"Community Seed Round 2026-01\"},\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"payload_hash\":\"31ec625806e81f47333d92a4d618de1649c6afbd62a99fb0f83630148b6efab1\",\"schema_version\":\"agent-mandate.v1\",\"signature\":\"ed25519:h+KYmI2ufVa4JUqQiNInkgLSmZp2SEmkDEgVvslC7iPwnOnl3RYsceXhqOz0AB/gtbLuCIs2m/3LSstRd9axDA==\",\"signer_public_key\":\"AuZ6Wjq3Ei+3b3vxMx2GMVwSeQ3uDUKye2ULrOKC6/4=\"},\"mandate_hash\":\"273726f7437ca45d6d2d19114fc8e4c30a3fcf81dad4a66604dd02ac64dfd8ad\",\"mandate_id\":\"mandate-0000000000000000\",\"mandate_valid_from\":\"2026-01-01T00:00:00+00:00\",\"mandate_valid_until\":\"2026-12-31T23:59:59+00:00\",\"operator_id\":null,\"principal_id\":\"curator-0001\",\"purpose\":\"Community contribution assessment under published call and programme rules 2026-01\",\"revoked_at\":null,\"scope\":null,\"status\":\"recorded\",\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":null},\"case_authorization\":{\"authorized_packs\":[\"community-contribution\"],\"case_id\":\"case-000000000000\",\"case_type\":\"contribution_round\",\"complete\":true,\"snapshot_at\":\"2026-12-23T14:05:00+00:00\"},\"errors\":[],\"incomplete\":false,\"mismatch\":{\"detected\":false,\"unauthorized_packs\":[]},\"packs\":[{\"authorized_by_case\":true,\"pack_hash\":null,\"pack_id\":\"community-contribution\",\"role\":\"primary\",\"version\":\"1.0.0\"}],\"schema_version\":\"attribution.v1\"},\"consent\":{\"authority_ref_kind\":\"authorization\",\"consenter_id\":null,\"consenter_role\":null,\"legal_basis\":\"Contribution to a published call under LGPD consent and the call terms\",\"manager_uri\":null,\"period\":null,\"policy_rule\":\"community-contribution\",\"ref_hash\":null,\"ref_id\":null,\"ref_kind\":\"pack_basis\",\"scope\":\"contribution_round\",\"status_at_decision\":\"active\",\"subject_id\":\"CYCLE-2026-01\"},\"decision_chain\":{\"chain_id\":\"9e10569d8f3b52de8505766963810b14a47182af5feead1e9813301b4212a0dd\",\"chain_key\":{\"case_id\":\"case-000000000000\",\"environment_id\":\"env-community-sample-001\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_plan\":{\"payout\":{\"amount\":3000,\"currency\":\"BRL\",\"distribution_batch_hash\":\"34f3747fb170b7312cd83d78dfd797ec228425204504dade936082d196537aa9\",\"programme\":\"Community Seed Round 2026-01\",\"rail_reference\":\"pix-batch-2026-01-REF-0001\",\"rail_reference_kind\":\"pix\",\"recognized_at\":\"2026-12-23\",\"split_rule\":\"varied\",\"status\":\"bound\"}},\"environment\":{\"environment_id\":\"env-community-sample-001\",\"parent_environment_id\":null,\"tenant_name\":\"Community Contribution Sample\",\"tenant_type\":\"standard\"},\"human_decision\":{\"approval_type\":\"approved\",\"content\":{\"appeal_route\":\"Contest within 14 days of the Sunflower notice via the ItsNoon app; programme lead reviews.\",\"authority_basis\":\"Published call terms and programme rules 2026-01\",\"conflicts\":\"No conflicts declared; no abstentions recorded.\",\"contribution_refs\":\"C-001:sha256-6f0c1a; C-002:sha256-2d8b44; C-003:sha256-9ae710\",\"criteria\":\"Community relevance; clarity; feasibility; inclusion of underheard voices.\",\"criteria_version\":\"community-call-2026-01-v1\",\"decision_details\":{\"appeal_route\":\"Contest within 14 days of the Sunflower notice via the ItsNoon app; programme lead reviews.\",\"authority_basis\":\"Published call terms and programme rules 2026-01\",\"conflicts\":\"No conflicts declared; no abstentions recorded.\",\"contribution_refs\":\"C-001:sha256-6f0c1a; C-002:sha256-2d8b44; C-003:sha256-9ae710\",\"criteria\":\"Community relevance; clarity; feasibility; inclusion of underheard voices.\",\"criteria_version\":\"community-call-2026-01-v1\",\"decision_type\":\"contribution_assessment\",\"grounds\":\"Contributions C-001, C-002 and C-003 met the published criteria most clearly: relevance, feasibility and clarity.\",\"payout\":{\"amount\":3000,\"currency\":\"BRL\",\"distribution_batch_hash\":\"34f3747fb170b7312cd83d78dfd797ec228425204504dade936082d196537aa9\",\"programme\":\"Community Seed Round 2026-01\",\"rail_reference\":\"pix-batch-2026-01-REF-0001\",\"rail_reference_kind\":\"pix\",\"recognized_at\":\"2026-12-23\",\"split_rule\":\"varied\",\"status\":\"bound\"},\"rationale\":\"The AI synthesis proposed the same three contributions; the curator checked the frozen contributions and bound a varied BRL 3,000 distribution with a 14-day contest window.\",\"recommendation\":\"Recognise three contributions and bind a BRL 3,000 varied Sunflower distribution.\"},\"decision_type\":\"contribution_assessment\",\"grounds\":\"Contributions C-001, C-002 and C-003 met the published criteria most clearly: relevance, feasibility and clarity.\",\"payout\":{\"amount\":3000,\"currency\":\"BRL\",\"distribution_batch_hash\":\"34f3747fb170b7312cd83d78dfd797ec228425204504dade936082d196537aa9\",\"programme\":\"Community Seed Round 2026-01\",\"rail_reference\":\"pix-batch-2026-01-REF-0001\",\"rail_reference_kind\":\"pix\",\"recognized_at\":\"2026-12-23\",\"split_rule\":\"varied\",\"status\":\"bound\"},\"rationale\":\"The AI synthesis proposed the same three contributions; the curator checked the frozen contributions and bound a varied BRL 3,000 distribution with a 14-day contest window.\",\"recommendation\":\"Recognise three contributions and bind a BRL 3,000 varied Sunflower distribution.\"},\"decided_at\":\"2026-12-23T14:00:00+00:00\",\"decision_owner_actor_id\":\"curator-0001\"},\"human_deliberation\":{\"alternatives\":[],\"caucus_manifest\":[],\"dissent\":[],\"follow_up\":[],\"negotiation\":[],\"participants\":[{\"actor_id\":\"curator-0001\",\"actor_type\":\"human\",\"joined_at\":\"2026-12-23T09:00:00+00:00\",\"name\":\"Synthetic Sample Curator\",\"role\":\"curator\",\"role_in_session\":\"curator\"}],\"participants_hash\":\"31b395b3b4614e3c2d2f47221306e31c83a59f8a81e764e2fefacd95bdaf6501\",\"proposals\":[],\"rationale\":\"The AI synthesis proposed the same three contributions; the curator checked the frozen contributions and bound a varied BRL 3,000 distribution with a 14-day contest window.\",\"transcript_artifact_id\":\"transcript-000000000000\",\"transcript_hash\":\"87654e1cebea874496ad0c5f47db78893a0ea170b7b3a32bcd6110a88c071616\"},\"knowledge_state\":{\"captured_at\":\"2026-12-23T09:05:00+00:00\",\"declared_universe\":{\"available_count\":3,\"retrieved_count\":0,\"sources\":[{\"id\":\"community-call-terms\",\"kind\":\"policy\",\"title\":\"Published call terms and assessment criteria\",\"version\":\"current\"},{\"id\":\"community-programme-rules\",\"kind\":\"policy\",\"title\":\"Programme recognition, cap and escalation rules\",\"version\":\"current\"},{\"id\":\"LGPD-LEI-13709\",\"kind\":\"guideline\",\"title\":\"Brazil LGPD \u2014 Lei 13.709/2018 (declared reference, not a certification)\",\"version\":\"13.709/2018\"}]},\"entries\":[{\"availability\":\"available\",\"content_hash\":\"c02f1a40f7ab746ef6927f1e5d20d1014ebec29d46672d7072db7cc2db6a842d\",\"id\":\"E1\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-12-23T09:05:00+00:00\",\"attached_by\":\"curator-0001\",\"case_id\":\"case-000000000000\",\"description\":\"Published call criteria v1: relevance, clarity, feasibility and inclusion\",\"document_id\":\"6224ec51-deb9-1c3b-684b-f119be0c0cd1\",\"filename\":\"call-criteria-2026-01.txt\",\"id\":\"doc-6224ec51-deb9-1c3b-684b-f119be0c0cd1\",\"status\":\"complete\"},\"source\":\"case_documents\",\"version\":\"\"},{\"availability\":\"available\",\"content_hash\":\"5fc6b227b1a93c17c8427c215a39c8ab4da6e88be399b66787e01b611095d0e8\",\"id\":\"E2\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-12-23T09:05:00+00:00\",\"attached_by\":\"curator-0001\",\"case_id\":\"case-000000000000\",\"description\":\"Frozen Speak-Up contribution bundle with pseudonymous member codes and content hashes\",\"document_id\":\"0ef0ffe7-62db-780f-a315-5fb24366ae06\",\"filename\":\"contribution-bundle-2026-01.txt\",\"id\":\"doc-0ef0ffe7-62db-780f-a315-5fb24366ae06\",\"status\":\"complete\"},\"source\":\"case_documents\",\"version\":\"\"},{\"availability\":\"available\",\"content_hash\":\"0d2b7723cef30077bea0baee554e04d6216ea14a51191b589cb507717c52a8aa\",\"id\":\"E3\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-12-23T09:05:00+00:00\",\"attached_by\":\"curator-0001\",\"case_id\":\"case-000000000000\",\"description\":\"Programme recognition rules and BRL 3,000 cap\",\"document_id\":\"81d4c757-17b6-baa7-2526-df4538af2856\",\"filename\":\"programme-rules-2026-01.txt\",\"id\":\"doc-81d4c757-17b6-baa7-2526-df4538af2856\",\"status\":\"complete\"},\"source\":\"case_documents\",\"version\":\"\"}],\"snapshot_hash\":\"b2c30845f3d7d267837615c5f858025e9871d8949ee957c9cdaddfe523d83d65\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"decision_key\":null,\"decision_type\":null,\"domain\":\"community\",\"floor_source\":\"primary\",\"id\":\"community-contribution\",\"name\":\"community-contribution\",\"note\":\"Synthetic community contribution sample\",\"pack\":\"community-contribution\",\"pack_hash\":\"041b361a7292c571f4e743d2c6348306244468cdc2ee3dfaca5636f45d8a7f05\",\"pack_legal_bases\":{\"community-contribution\":\"Contribution to a published call under LGPD consent and the call terms\"},\"packs\":[\"community-contribution\"],\"purpose\":\"audit\",\"subject_type\":\"subject\",\"version\":\"1.0.0\"},\"pre_ai_assessment\":{\"assessed_at\":\"2026-12-23T09:00:00+00:00\",\"plan_structured\":{\"answer_set_hash\":\"e434adc30ace4535bbe14b789da956c4517854b70844c862686dd3695f451164\",\"criteria_version\":\"community-call-2026-01-v1\",\"initial_view\":\"three contributions; varied split\"},\"plan_text\":\"Read the frozen Speak-Up contributions against the published criteria before seeing AI synthesis. Prioritise community benefit, feasibility and inclusion; bind a varied Sunflower split.\",\"recorded_by_actor_id\":\"curator-0001\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-12-23T09:00:00+00:00\",\"committed_by_actor_id\":\"curator-0001\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"e682a28e137078ff8347164fc41528a35567a10dc1028eae3dfec4699b77fd11\",\"plan_structured\":{\"answer_set_hash\":\"e434adc30ace4535bbe14b789da956c4517854b70844c862686dd3695f451164\",\"criteria_version\":\"community-call-2026-01-v1\",\"initial_view\":\"three contributions; varied split\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"e682a28e137078ff8347164fc41528a35567a10dc1028eae3dfec4699b77fd11\",\"schema_version\":\"pre_ai_commitment.v1\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"curator-0001\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"90d235a4908752961dcc137f2627b69949d7688e7cbcdcc9e1fd012820ea1bcc\",\"key_id\":\"00000000-0000-0000-0000-0000000023f2\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"classical\",\"policy_require_anchor\":false,\"policy_require_both\":false,\"policy_suites\":[\"ed25519\"],\"policy_updated_at\":null,\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"90d235a4908752961dcc137f2627b69949d7688e7cbcdcc9e1fd012820ea1bcc\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"verifier_requirements\":{\"ai_policies_required\":true,\"attribution_required\":false,\"decision_links_required\":false,\"mandate_required\":false,\"pre_ai_plan_required\":true,\"transcript_required\":false},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":\"2026-12-23T14:05:00+00:00\",\"version\":1}}",
+    "payload_canonicalization": "sorted-keys-compact-rfc8785-subset"
+  },
+  "schema_version": "cdr.v1",
+  "system_receipt": {
+    "algorithm": "Ed25519",
+    "body": {
+      "action": {
+        "input_hash": "87ad30e75db48c22de1ca243d1debe58645d5627e0cf2eba80568c016fb370f3",
+        "type": "governance_deliberation"
+      },
+      "context": {
+        "actor_id_hash": "14f9b8cbae5958a4cb66da16d1eae8dccba7b2e792b86fe2c02cf6ed9e7ed917",
+        "actor_type": "deliberation_chair",
+        "policy_id": "community-contribution",
+        "timestamp": "2026-12-23T14:05:00+00:00"
+      },
+      "decision": {
+        "confidence": 1.0,
+        "verdict": "attested"
+      },
+      "evidence": {
+        "aibom_hash": "",
+        "artifact_hash": "87ad30e75db48c22de1ca243d1debe58645d5627e0cf2eba80568c016fb370f3",
+        "artifact_id": "artifact-000000000000"
+      },
+      "extensions": {
+        "actor_id": "curator-0001",
+        "artifact_id": "artifact-000000000000",
+        "audio_manifest_hash": null,
+        "case_id": "case-000000000000",
+        "environment_id": "env-community-sample-001",
+        "key_id": "00000000-0000-0000-0000-0000000023f2",
+        "metadata": {
+          "completeness_attestation_hash": "18c1bf1a5508e12412b9b8e1263a6ac787b8578a7ceb4809b77b083a0910a047",
+          "dqi_snapshot_hash": "7dcbe7a3e54bf31fd298ddf7a458322bd6a1784b1b473be3f94cdcf5d83c3e53",
+          "mandate_hash": "273726f7437ca45d6d2d19114fc8e4c30a3fcf81dad4a66604dd02ac64dfd8ad",
+          "mandate_id": "mandate-0000000000000000",
+          "signed_by_chair": true
+        },
+        "policy_id": "community-contribution",
+        "session_id": "community-cycle-2026-01",
+        "subject_id": "CYCLE-2026-01",
+        "trace_id": "00000000-0000-0000-0000-000000000005",
+        "transcript_hash": "87654e1cebea874496ad0c5f47db78893a0ea170b7b3a32bcd6110a88c071616"
+      },
+      "proof": {
+        "algorithm": "Ed25519",
+        "canonical_hash": "e6902da817bfbec50e06af75407126e021c1ef444bad88dceca48a43275ad481",
+        "merkle_root": "0175c975f9ad3dd74fd4dc9073affb2dffbc6ef51f290e52dc7b314ad8363781",
+        "signature": "ed25519:uQ1KKJglP9QhPN+guCOZq9iJ8sKpLd8Z3kY0zgVF4yFDMapLB7RIwk8F/Mau49YeGnKLzHj9Is2JwvjnoI9KBw==",
+        "signer_public_key": "88qH38MIlsAeCIQtVjOAGJor+moIbR4HXBvVV1Mp6K4="
+      },
+      "receipt_id": "rcpt-cb48e16ccb9f0c59",
+      "system_state": {
+        "agent_version": "2026.1",
+        "aibom_id": "aibom-",
+        "model_hash": "",
+        "model_name": "personavault-sovereign"
+      },
+      "version": "1.0"
+    },
+    "body_canonical": "{\"action\":{\"input_hash\":\"87ad30e75db48c22de1ca243d1debe58645d5627e0cf2eba80568c016fb370f3\",\"type\":\"governance_deliberation\"},\"context\":{\"actor_id_hash\":\"14f9b8cbae5958a4cb66da16d1eae8dccba7b2e792b86fe2c02cf6ed9e7ed917\",\"actor_type\":\"deliberation_chair\",\"policy_id\":\"community-contribution\",\"timestamp\":\"2026-12-23T14:05:00+00:00\"},\"decision\":{\"confidence\":1.0,\"verdict\":\"attested\"},\"evidence\":{\"aibom_hash\":\"\",\"artifact_hash\":\"87ad30e75db48c22de1ca243d1debe58645d5627e0cf2eba80568c016fb370f3\",\"artifact_id\":\"artifact-000000000000\"},\"extensions\":{\"actor_id\":\"curator-0001\",\"artifact_id\":\"artifact-000000000000\",\"audio_manifest_hash\":null,\"case_id\":\"case-000000000000\",\"environment_id\":\"env-community-sample-001\",\"key_id\":\"00000000-0000-0000-0000-0000000023f2\",\"metadata\":{\"completeness_attestation_hash\":\"18c1bf1a5508e12412b9b8e1263a6ac787b8578a7ceb4809b77b083a0910a047\",\"dqi_snapshot_hash\":\"7dcbe7a3e54bf31fd298ddf7a458322bd6a1784b1b473be3f94cdcf5d83c3e53\",\"mandate_hash\":\"273726f7437ca45d6d2d19114fc8e4c30a3fcf81dad4a66604dd02ac64dfd8ad\",\"mandate_id\":\"mandate-0000000000000000\",\"signed_by_chair\":true},\"policy_id\":\"community-contribution\",\"session_id\":\"community-cycle-2026-01\",\"subject_id\":\"CYCLE-2026-01\",\"trace_id\":\"00000000-0000-0000-0000-000000000005\",\"transcript_hash\":\"87654e1cebea874496ad0c5f47db78893a0ea170b7b3a32bcd6110a88c071616\"},\"receipt_id\":\"rcpt-cb48e16ccb9f0c59\",\"system_state\":{\"agent_version\":\"2026.1\",\"aibom_id\":\"aibom-\",\"model_hash\":\"\",\"model_name\":\"personavault-sovereign\"},\"version\":\"1.0\"}",
+    "signature": "ed25519:uQ1KKJglP9QhPN+guCOZq9iJ8sKpLd8Z3kY0zgVF4yFDMapLB7RIwk8F/Mau49YeGnKLzHj9Is2JwvjnoI9KBw==",
+    "signer_public_key": "88qH38MIlsAeCIQtVjOAGJor+moIbR4HXBvVV1Mp6K4="
+  },
+  "transcript": {
+    "artifact_id": "transcript-000000000000",
+    "content_hash": "87654e1cebea874496ad0c5f47db78893a0ea170b7b3a32bcd6110a88c071616",
+    "payload": {
+      "environment_id": "env-community-sample-001",
+      "produced_at": "2026-12-23T14:05:00+00:00",
+      "produced_by": "curator-0001",
+      "schema_version": "transcript.v1",
+      "segments": [
+        {
+          "actor_id": "curator-0001",
+          "content": "Before AI: read the frozen contributions against criteria v1; prioritise community benefit, feasibility and inclusion.",
+          "role": "chair",
+          "seq": 1,
+          "timestamp": "2026-12-23T09:00:00+00:00"
+        },
+        {
+          "actor_id": "curator-0001",
+          "content": "After AI synthesis: bind the three recognised contributions to a varied BRL 3,000 Sunflower distribution with a 14-day contest window.",
+          "role": "chair",
+          "seq": 2,
+          "timestamp": "2026-12-23T14:00:00+00:00"
+        }
+      ],
+      "session_id": "community-cycle-2026-01",
+      "source": "upload"
+    }
+  },
+  "verification": {
+    "instructions": "Run tools/verify_cdr.py on this file, or open verify_cdr_standalone.html in any browser with no network access. Exit 0 means valid.",
+    "verifier_version": "cdr.v1"
+  },
+  "version_chain": {
+    "amendment_reason": null,
+    "prior_cdo_hash": null,
+    "signed_at": "2026-12-23T14:05:00+00:00",
+    "version": 1
+  }
+}
