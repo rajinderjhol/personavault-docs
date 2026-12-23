@@ -74,7 +74,8 @@ This repository follows the same documentation taxonomy as `verilinkos-docs`. Th
 │   ├── README.md                 scope, limits, verification commands
 │   ├── receipt-valid.json        signed contribution assessment sample
 │   ├── receipt-tampered.json     tampered twin; fails at CDO hash
-│   └── CHECKSUMS.sha256          receipt hashes
+│   ├── verify_cdr_standalone.html self-contained offline browser verifier
+│   └── CHECKSUMS.sha256          receipt + HTML hashes
 │
 ├── <old-paper>.md                 redirect stub when a paper moves into academic/
 │

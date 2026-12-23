@@ -56,9 +56,10 @@ Last reviewed: 2026-12-23
     browser verifier fails closed on ML-DSA; see `verification-report.json`).
   The kits are synthetic verifier fixtures, not clinical records.
 - **Community-contribution sample:** `community-contribution-sample/` is a
-  synthetic `community-contribution` v1.0 receipt (22 checks, Ed25519 +
-  signed curator mandate) plus a tampered twin; not a real community record,
-  not a payment claim and not a per-contribution credit.
+  synthetic `community-contribution` v1.0 receipt (22 Python checks, Ed25519 +
+  signed curator mandate), a tampered twin and a standalone offline browser
+  verifier; not a real community record, not a payment claim and not a
+  per-contribution credit.
 - **Disclosure profiles:** a signed receipt can be projected into an
   evidentiary or minimal view that keeps hashes, signature and structured
   dispositions but withholds transcripts, narrative and source documents.

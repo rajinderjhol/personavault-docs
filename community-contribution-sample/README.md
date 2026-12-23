@@ -25,7 +25,8 @@ The v1.0 sample is **one signed assessment decision with a payout binding**. Per
 |---|---|
 | `receipt-valid.json` | Valid signed contribution decision receipt |
 | `receipt-tampered.json` | Internally coherent rewrite with a changed rationale; must fail at the CDO hash |
-| `CHECKSUMS.sha256` | SHA-256 of the two receipts |
+| `verify_cdr_standalone.html` | Self-contained offline browser verifier; no external scripts, styles, fetches or network calls |
+| `CHECKSUMS.sha256` | SHA-256 of the three files above |
 
 ## Verify
 
@@ -41,6 +42,11 @@ python verifier/verify_cdr.py community-contribution-sample/receipt-tampered.jso
 
 The receipt binds a signed curator authority mandate, so the verifier uses
 `verifier/verify_mandate.py`.
+
+Offline browser path: disconnect from the network, open
+`verify_cdr_standalone.html` in a local browser, and load `receipt-valid.json`
+(expected: `DECISION INTEGRITY: VALID`, 22 passed checks). Load
+`receipt-tampered.json` to see failure at `CDO hash`.
 
 Verify the frozen files:
 

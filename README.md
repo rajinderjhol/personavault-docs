@@ -65,7 +65,7 @@ That runs the offline verifier against the paper's reference case. The output en
 
 The [`challenge-kit/`](challenge-kit/README.md) is a frozen signed receipt, its one-character tampered twin, and a standalone browser verifier with no network dependency. Try to break it and [file a finding](challenge-kit/FINDINGS.md). The expected results, the threat model, and the limits of what a valid receipt proves are stated up front in the kit's README. The [current offline verifier](verifier/README.md), the frozen v1 kit (18 checks), the [`challenge-kit-v2/`](challenge-kit-v2/README.md) `cdo.v2` fixture (26 checks) and the [`challenge-kit-v3/`](challenge-kit-v3/README.md) hybrid PQ co-signature fixture (27 checks; Python verifier) are alongside it; the kits are versioned snapshots.
 
-The [`community-contribution-sample/`](community-contribution-sample/README.md) is a synthetic `community-contribution` v1.0 receipt and tampered twin for a community Seed → Sunflower contribution assessment (22 Python checks). It is a demonstration fixture, not a real community record or payment claim.
+The [`community-contribution-sample/`](community-contribution-sample/README.md) is a synthetic `community-contribution` v1.0 receipt, tampered twin and standalone offline browser verifier for a community Seed → Sunflower contribution assessment (22 Python checks). It is a demonstration fixture, not a real community record or payment claim.
 
 ## What this repository is not
 
