@@ -1528,6 +1528,176 @@ def verify_evidence_reconciliation(block, passed):
     passed.append("evidence_reconciliation")
 
 
+_CONSENT_PURPOSES = frozenset({
+    "treatment", "payer", "research", "audit",
+    "claimant_only", "respondent_only",
+})
+
+
+def verify_legal_floors(
+    cdo: dict, receipt: dict, passed: list, skipped: list,
+) -> None:
+    """Cross-check declared pack legal floors against the consent projection.
+
+    New receipts carry a platform-signed ``consent_projection`` in the
+    system receipt evidence payload. When it is absent, the check is
+    skipped so historical records keep their verification semantics.
+    """
+    system = receipt.get("system_receipt") or {}
+    body = system.get("body") or {}
+    evidence = body.get("evidence") or {}
+    projection = evidence.get("consent_projection")
+    if projection is None:
+        projection = receipt.get("consent_projection")
+    if projection is None:
+        skipped.append("Legal floor cross-check (no consent projection; legacy record)")
+        return
+    if not isinstance(projection, dict):
+        raise Failure("Legal floor", "consent projection must be an object")
+    if projection.get("schema_version") != "consent_projection.v1":
+        raise Failure(
+            "Legal floor",
+            "unsupported consent projection schema: "
+            f"{projection.get('schema_version')!r}",
+        )
+    consent = cdo.get("consent") if isinstance(cdo.get("consent"), dict) else {}
+    metadata = cdo.get("metadata") if isinstance(cdo.get("metadata"), dict) else {}
+    meta_purpose = str(metadata.get("purpose") or "treatment").strip().lower()
+    decision_purpose = str(
+        projection.get("decision_purpose") or meta_purpose
+    ).strip().lower()
+    if decision_purpose not in _CONSENT_PURPOSES:
+        raise Failure(
+            "Legal floor",
+            f"unknown decision purpose {decision_purpose!r}",
+        )
+    if decision_purpose != meta_purpose:
+        raise Failure(
+            "Legal floor",
+            f"consent projection purpose {decision_purpose!r} does not match "
+            f"metadata.purpose {meta_purpose!r}",
+        )
+    status = projection.get("status_at_decision")
+    if status != "active":
+        raise Failure(
+            "Legal floor",
+            f"consent projection status at decision was {status!r}",
+        )
+    raw_purposes = projection.get("authorized_purposes")
+    if not isinstance(raw_purposes, list):
+        raise Failure(
+            "Legal floor",
+            "consent projection authorized_purposes must be a list",
+        )
+    authorized = {
+        str(value).strip().lower() for value in raw_purposes
+        if str(value or "").strip()
+    }
+    unknown_purposes = sorted(authorized - _CONSENT_PURPOSES)
+    if unknown_purposes:
+        raise Failure(
+            "Legal floor",
+            f"consent projection names unknown purpose(s): {unknown_purposes}",
+        )
+    if not authorized:
+        raise Failure(
+            "Legal floor",
+            "consent projection has no authorized purposes",
+        )
+    if decision_purpose not in authorized:
+        raise Failure(
+            "Legal floor",
+            f"decision purpose {decision_purpose!r} is not authorized by the "
+            f"consent projection {sorted(authorized)}",
+        )
+    legal_basis = projection.get("legal_basis")
+    if not isinstance(legal_basis, str) or not legal_basis.strip():
+        raise Failure("Legal floor", "consent projection legal_basis is empty")
+    consent_basis = consent.get("legal_basis")
+    if (
+        isinstance(consent_basis, str) and consent_basis.strip()
+        and consent_basis != legal_basis
+    ):
+        raise Failure(
+            "Legal floor",
+            "consent projection legal_basis disagrees with the signed consent block",
+        )
+    if (
+        consent.get("ref_kind") and projection.get("ref_kind")
+        and consent.get("ref_kind") != projection.get("ref_kind")
+    ):
+        raise Failure(
+            "Legal floor",
+            "consent projection ref_kind disagrees with the signed consent block",
+        )
+
+    raw_packs = metadata.get("packs")
+    if isinstance(raw_packs, list):
+        packs = [str(value).strip() for value in raw_packs if str(value or "").strip()]
+    elif metadata.get("pack"):
+        packs = [str(metadata["pack"]).strip()]
+    else:
+        packs = []
+    raw_floors = metadata.get("pack_legal_bases")
+    if raw_floors is None:
+        passed.append("Legal floor")
+        return
+    if not isinstance(raw_floors, dict) or not raw_floors:
+        raise Failure(
+            "Legal floor",
+            "metadata.pack_legal_bases must be a non-empty object",
+        )
+    floors: dict[str, str] = {}
+    for pack_id, floor in raw_floors.items():
+        key = str(pack_id or "").strip()
+        if not key:
+            raise Failure("Legal floor", "metadata.pack_legal_bases has an empty pack id")
+        if not isinstance(floor, str) or not floor.strip():
+            raise Failure(
+                "Legal floor",
+                f"declared legal floor for pack {key!r} is empty",
+            )
+        floors[key] = floor.strip()
+    if packs:
+        normalize = lambda value: str(value).strip().replace("_", "-")
+        floor_keys = {normalize(key): key for key in floors}
+        pack_keys = {normalize(value) for value in packs}
+        for pack_id in packs:
+            if normalize(pack_id) not in floor_keys:
+                raise Failure(
+                    "Legal floor",
+                    f"pack {pack_id!r} declares no legal floor in "
+                    "metadata.pack_legal_bases",
+                )
+        extra = sorted(set(floor_keys) - pack_keys)
+        if extra:
+            raise Failure(
+                "Legal floor",
+                f"metadata.pack_legal_bases names undeclared pack(s): {extra}",
+            )
+    authorized_floors = projection.get("authorized_floors")
+    if authorized_floors is not None:
+        if not isinstance(authorized_floors, dict):
+            raise Failure(
+                "Legal floor",
+                "consent projection authorized_floors must be an object",
+            )
+        normalized_authorized = {
+            str(key).strip(): (
+                value.strip() if isinstance(value, str) else None
+            )
+            for key, value in authorized_floors.items()
+        }
+        for pack_id, floor in floors.items():
+            if normalized_authorized.get(pack_id) != floor:
+                raise Failure(
+                    "Legal floor",
+                    f"declared legal floor for pack {pack_id!r} is not "
+                    "authorized by the consent projection",
+                )
+    passed.append("Legal floor")
+
+
 def deployment_requires_anchor() -> bool:
     """True when the deployment profile requires a signer anchor.
 
@@ -2305,6 +2475,7 @@ def verify(
         passed.append("Audio manifest")
 
     verify_system_bindings(receipt, cdo_hash, passed, skipped)
+    verify_legal_floors(cdo, receipt, passed, skipped)
     verify_execution_evidence(cdo, passed, skipped)
 
     # 5. Transcript hash

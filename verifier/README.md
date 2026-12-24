@@ -49,6 +49,12 @@ time and freshness (`current`, `revoked_after_signing` or `revoked`). An anchor
 is still installation-published, not an external root of trust; pin its digest
 with `--anchor-sha256` or obtain it over a channel you trust.
 
+For newly signed decisions, the verifier also cross-checks the signed
+`metadata.pack_legal_bases` against the platform-signed
+`consent_projection.v1` in the system-receipt evidence payload and fails closed
+as `Legal floor` on an unauthorized purpose or floor; older records without a
+projection skip that check.
+
 ## Anchor example
 
 `anchor-example.json` is a `signer-anchor.v1` document binding the v1

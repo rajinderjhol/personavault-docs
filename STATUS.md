@@ -252,6 +252,13 @@ Last reviewed: 2026-12-24
   default in the server signing path and Python verifier, and verifier output
   reports anchor binding, revocation and signing-window freshness. Anchors
   remain installation-published, not external roots.
+- **Legal-floor cross-check:** new signed decisions carry consent purposes in
+  the signed CDO and a platform-signed `consent_projection.v1` in the
+  system-receipt evidence payload. The Python and browser verifiers cross-check
+  declared `metadata.pack_legal_bases` and the decision purpose against that
+  projection (`Legal floor`); older records without a projection keep legacy
+  verification semantics. This validates the recorded consent projection, not
+  legal validity or real-world authority.
   macOS Keychain `platform_wrapped` and a PKCS#11 daemon client adapter exist;
   cloud KMS adapters, scheduled automatic rotation and external roots remain
   open; explicit rotation requests require two distinct non-requester
@@ -373,7 +380,9 @@ Last reviewed: 2026-12-24
   perimeter-route lineage, database append-only/sealed-boundary guards,
   held-set backup/restore and private-witness binding;
   signed signer-anchor policy enforcement with revocation/freshness
-  reporting, production-profile default signer-anchor enforcement
+  reporting, platform-signed consent-projection legal-floor cross-checking
+  (`Legal floor`) in the Python and browser verifiers, production-profile
+  default signer-anchor enforcement
   (`APP_ENV=production`/`PV_REQUIRE_ANCHOR=1`) across signing policy, sign
   guard, sign readiness and the Python verifier, and a read-only custody
   posture report; shared server custody
