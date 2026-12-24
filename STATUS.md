@@ -395,15 +395,18 @@ Last reviewed: 2026-12-24
   governance and research-workflow surfaces, not proof that a note is
   evidence, that a model output is correct, or that an external search was
   exhaustive.
-- **Search/list benchmark and query-plan review (2026-12-24).** Synthetic
-  seed/cleanup and EXPLAIN review helpers cover environment record search and
-  list-filter indexes. A local fresh-migrated run with 20,000 synthetic rows
-  per table type (260,000 rows) confirmed all 18 migration-0025 indexes
-  present and showed list-filter probes using indexes, while OR-heavy search
-  probes still chose sequential scans + sort at that volume. This is local
-  synthetic profiling, not a production load test, latency guarantee or
-  evidence that search results are correct/complete; search-plan tuning and
-  larger concurrent measurement remain open.
+- **Search/list benchmark, query-plan tuning and concurrent run (2026-12-24).**
+  Migration `0027_search_blob_indexes` adds search-blob expression trigram
+  indexes; service queries use the blob as a candidate filter while keeping
+  the original per-column OR recheck, bind large id sets as `ANY(array)` and
+  avoid eager all-case/title loads for unrestricted treatment search. On a
+  fresh-migrated 50,000-rows/type database (750,000 synthetic rows), all 27
+  expected indexes were present, every EXPLAIN probe used an index (no
+  sequential-scan findings), and 4-concurrent `all` search median dropped
+  from 2,864 ms before tuning to 98 ms after; an 8-concurrent run measured
+  257 ms median. This is local synthetic profiling, not a production load or
+  capacity test, latency guarantee, index write/storage-cost measurement or
+  evidence that search results are correct/complete.
 - **App-wide broad-exception guardrail (2026-12-24).** The error-handling
   guardrail now scans every Python module under `app/` (800 files), flags
   broad `except Exception`/`BaseException` and bare `except:` unless the
