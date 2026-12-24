@@ -1,6 +1,6 @@
 # Implementation Status — PersonaVault
 
-Last reviewed: 2026-12-23
+Last reviewed: 2026-12-24
 
 > **DIU pack papers:** [Robotics Intelligence](diu-packs/robotics/paper.md) and [Contract Intelligence — Swiss Law](diu-packs/contract-ch/paper.md) are evidence-led pack papers. Both describe strict-v2, signed packs and their proof boundaries; neither claims hardware control, legal advice, certification, or admissibility.
 
@@ -15,22 +15,31 @@ Last reviewed: 2026-12-23
 
 ## Verification baseline
 
-- Current private-implementation suite: **2,853 tests collected** (2026-12-23).
-  Clean full-suite run: **2,837 passed, 8 skipped, 8 xfailed, 0 failed** in
-  35:49, including the fixed Alembic fresh-install test, Studio UI
-  accountability tests, the Cognitive Lab research-note chat lookup and
-  explicit attachment slice, access/search/pagination suites and the full
-  targeted backend slices. Targeted suites during the slice passed (55
-  passed for access phase 2, access policy, knowledge map, chat document
-  scope, environment owner, membership lifecycle, chat-session ownership,
-  deliberation identity/stream and fresh Alembic migration; 16 passed for
-  access phase 2, knowledge map, document consent visibility and
-  case-document link; 15 passed for unified environment search, legacy search,
-  access phase 2 and knowledge map; 49 passed for pagination, case packs,
-  evidence reconciliation, pack composition, consent visibility, search and
-  access phase 2; earlier: 34, 44 and 23 passed targeted
-  access/session/deliberation/transcript suites). Studio Vitest:
-  **16 files, 55 tests passed**; production build succeeded.
+- Current private-implementation suite: **2,878 tests collected** (2026-12-24).
+  Latest full-suite run: **2,859 passed, 3 failed, 8 skipped, 8 xfailed** in
+  33:44. All three failures were stale test expectations after refactors: two
+  verify-gate tests still searched `scripts/verify.sh` instead of the
+  delegated `scripts/verify_static.sh`, and the signing-trace source guard
+  still scanned `governance.py` instead of the extracted
+  `governance_signing.py`. All three were fixed and the targeted rerun passed
+  (**16 passed**); a clean unsharded full-suite rerun is pending. The latest
+  refactor split the ~14.9k-line governance endpoint module into domain
+  modules while preserving existing URLs and compatibility re-exports.
+  Prior clean full-suite run (2026-12-23): **2,853 collected; 2,837 passed,
+  8 skipped, 8 xfailed, 0 failed** in 35:49, including the fixed Alembic
+  fresh-install test, Studio UI accountability tests, the Cognitive Lab
+  research-note chat lookup and explicit attachment slice,
+  access/search/pagination suites and the full targeted backend slices.
+  Targeted suites during the slice passed (55 passed for access phase 2,
+  access policy, knowledge map, chat document scope, environment owner,
+  membership lifecycle, chat-session ownership, deliberation identity/stream
+  and fresh Alembic migration; 16 passed for access phase 2, knowledge map,
+  document consent visibility and case-document link; 15 passed for unified
+  environment search, legacy search, access phase 2 and knowledge map; 49
+  passed for pagination, case packs, evidence reconciliation, pack
+  composition, consent visibility, search and access phase 2; earlier: 34,
+  44 and 23 passed targeted access/session/deliberation/transcript suites).
+  Studio Vitest: **16 files, 55 tests passed**; production build succeeded.
 - Targeted capability run (2026-12-21, private implementation repository):
   **103 passed** across challenge kits, hybrid PQ co-signature, governed
   actions, HTTP tool gate, signed mandates, external AI binding, disclosure
