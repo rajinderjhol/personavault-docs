@@ -266,6 +266,14 @@ Last reviewed: 2026-12-24
   recorded purpose. Cross-purpose and consent-denied trace/metrics reads fail
   closed. This is an operational visibility boundary, not a signature check or
   universal redaction of every diagnostic surface.
+- **Trace retention and backup propagation:** the operational trace purge
+  deletes only expired unlinked `decision_traces` rows and preserves rows
+  linked by artifact/decision id, process-trace payload references or signed
+  `process_trace_ref` hashes/run ids; signed artifacts, receipts and
+  governance events are untouched. Backups are point-in-time encrypted
+  snapshots, so pre-purge backups can retain old unlinked rows until backup
+  expiry or a post-restore dry-run/apply purge; restore drills fail on
+  orphaned trace artifact references.
   macOS Keychain `platform_wrapped` and a PKCS#11 daemon client adapter exist;
   cloud KMS adapters, scheduled automatic rotation and external roots remain
   open; explicit rotation requests require two distinct non-requester
