@@ -16,14 +16,14 @@ Last reviewed: 2026-12-24
 ## Verification baseline
 
 - Current private-implementation suite: **2,878 tests collected** (2026-12-24).
-  Latest full-suite run: **2,859 passed, 3 failed, 8 skipped, 8 xfailed** in
-  33:44. All three failures were stale test expectations after refactors: two
-  verify-gate tests still searched `scripts/verify.sh` instead of the
-  delegated `scripts/verify_static.sh`, and the signing-trace source guard
-  still scanned `governance.py` instead of the extracted
-  `governance_signing.py`. All three were fixed and the targeted rerun passed
-  (**16 passed**); a clean unsharded full-suite rerun is pending. The latest
-  refactor split the ~14.9k-line governance endpoint module into domain
+  Clean full-suite run: **2,862 passed, 8 skipped, 8 xfailed, 0 failed** in
+  35:38. This followed an earlier 2026-12-24 run with three stale test
+  expectations after refactors (two verify-gate tests still searched
+  `scripts/verify.sh` instead of the delegated `scripts/verify_static.sh`,
+  and the signing-trace source guard still scanned `governance.py` instead
+  of the extracted `governance_signing.py`); all three were fixed and the
+  targeted rerun passed (**16 passed**) before the clean full rerun. The
+  latest refactor split the ~14.9k-line governance endpoint module into domain
   modules while preserving existing URLs and compatibility re-exports.
   Prior clean full-suite run (2026-12-23): **2,853 collected; 2,837 passed,
   8 skipped, 8 xfailed, 0 failed** in 35:49, including the fixed Alembic
