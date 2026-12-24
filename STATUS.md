@@ -396,6 +396,15 @@ Last reviewed: 2026-12-24
   synthetic profiling, not a production load test, latency guarantee or
   evidence that search results are correct/complete; search-plan tuning and
   larger concurrent measurement remain open.
+- **App-wide broad-exception guardrail (2026-12-24).** The error-handling
+  guardrail now scans every Python module under `app/` (800 files), flags
+  broad `except Exception`/`BaseException` and bare `except:` unless the
+  handler logs, re-raises or carries an explicit `# noqa: BLE001 - reason`,
+  and is covered by guardrail tests. The sweep documented 174 previously
+  unflagged handlers across 87 modules and fixed bare-except detection. This
+  enforces an explicit local disposition at those sites; it does not prove
+  error-recovery correctness, runtime crash isolation or universal exception
+  safety, and `scripts/`, `sdk/` and `tools/` remain outside the AST guardrail.
 - **Proof-carrying runtime slices (2026-12-22).** A curated action-path
   coverage manifest and read-only report with watched-surface route-drift
   checking; a unified `model_invocation.v1` record across
