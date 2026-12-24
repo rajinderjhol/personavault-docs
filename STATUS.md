@@ -270,9 +270,17 @@ Last reviewed: 2026-12-24
   labels/controls, protected-route redirect, Process Trace redacted/raw views
   and Decision Replay redacted/raw views against deterministic mocked API
   responses; it runs in the static/CI gate. Login now persists auth state
-  before redirect. This is UI smoke only; a live-backend
-  deliberation→review→sign→verify browser flow, formal accessibility audit,
-  visual regression, load and penetration testing remain open.
+  before redirect. This is UI smoke only for those mocked surfaces.
+- **Studio live-backend browser E2E:** a separate Playwright flow runs against
+  a freshly migrated isolated `personavault_e2e` database, live FastAPI
+  backend and Vite frontend. It covers login → deliberation room message and
+  transcript → Review Queue submit → browser-generated/enrolled chair key
+  signing with password re-auth → receipt CDR verification. It runs in a
+  dedicated `browser-e2e` CI job (`scripts/verify_browser_e2e.sh`). Scope is
+  one synthetic ethics-committee scenario on the development default
+  environment; it makes no external model/Ollama call, does not cover every
+  role, vertical or error state, and formal accessibility audit, visual
+  regression, load and penetration testing remain open.
 - **Trace retention and backup propagation:** the operational trace purge
   deletes only expired unlinked `decision_traces` rows and preserves rows
   linked by artifact/decision id, process-trace payload references or signed
