@@ -266,6 +266,13 @@ Last reviewed: 2026-12-24
   recorded purpose. Cross-purpose and consent-denied trace/metrics reads fail
   closed. This is an operational visibility boundary, not a signature check or
   universal redaction of every diagnostic surface.
+- **Studio browser smoke:** a Playwright smoke covers accessible login
+  labels/controls, protected-route redirect, Process Trace redacted/raw views
+  and Decision Replay redacted/raw views against deterministic mocked API
+  responses; it runs in the static/CI gate. Login now persists auth state
+  before redirect. This is UI smoke only; a live-backend
+  deliberation→review→sign→verify browser flow, formal accessibility audit,
+  visual regression, load and penetration testing remain open.
 - **Trace retention and backup propagation:** the operational trace purge
   deletes only expired unlinked `decision_traces` rows and preserves rows
   linked by artifact/decision id, process-trace payload references or signed
