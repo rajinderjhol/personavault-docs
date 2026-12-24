@@ -259,6 +259,13 @@ Last reviewed: 2026-12-24
   projection (`Legal floor`); older records without a projection keep legacy
   verification semantics. This validates the recorded consent projection, not
   legal validity or real-world authority.
+- **Process-trace visibility:** ordinary environment members receive a
+  redacted operational summary (stage/status/timing aggregates without raw
+  refs or payloads); raw trace refs/payload require an environment
+  owner/admin (or platform admin) and a purpose matching the decision's
+  recorded purpose. Cross-purpose and consent-denied trace/metrics reads fail
+  closed. This is an operational visibility boundary, not a signature check or
+  universal redaction of every diagnostic surface.
   macOS Keychain `platform_wrapped` and a PKCS#11 daemon client adapter exist;
   cloud KMS adapters, scheduled automatic rotation and external roots remain
   open; explicit rotation requests require two distinct non-requester
