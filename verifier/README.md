@@ -39,10 +39,14 @@ Python (browser HTML fails closed because Web Crypto has no ML-DSA).
 
 The current verifier also enforces a receipt's signed
 `signature_requirements.policy_require_anchor` flag: when it is true and no
-anchor is supplied the check fails closed. With an anchor, the CLI prints a
-`SIGNER ANCHOR` block with owner, institution, key status, signing time and
-freshness (`current`, `revoked_after_signing` or `revoked`). An anchor is
-still installation-published, not an external root of trust; pin its digest
+anchor is supplied the check fails closed. The deployment profile
+`APP_ENV=production` (or `prod`) or `PV_REQUIRE_ANCHOR=1` makes the Python
+verifier require an anchor by default, so the unanchored fixtures above are
+verified under the local-development profile unless `--anchor` is supplied.
+An explicit `--require-anchor` still works in any profile. With an anchor, the
+CLI prints a `SIGNER ANCHOR` block with owner, institution, key status, signing
+time and freshness (`current`, `revoked_after_signing` or `revoked`). An anchor
+is still installation-published, not an external root of trust; pin its digest
 with `--anchor-sha256` or obtain it over a channel you trust.
 
 ## Anchor example

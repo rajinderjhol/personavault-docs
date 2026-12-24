@@ -83,7 +83,14 @@ Last reviewed: 2026-12-24
   `/.well-known/personavault-trust-anchor.json` binds signing keys to owners
   and institutions. The Python and browser verifiers accept it with
   `--anchor` / an optional argument and report a `Signer anchor` check.
-  Without an anchor the check is skipped, so existing receipts are unchanged.
+  Under the production deployment profile (`APP_ENV=production`/`prod` or
+  `PV_REQUIRE_ANCHOR=1`), the server signing policy/sign guard and Python
+  verifier require an active signer anchor by default and fail closed without
+  one; local development keeps anchors optional so synthetic fixtures remain
+  verifiable without an anchor unless `PV_REQUIRE_ANCHOR=1` or
+  `--require-anchor` is set. Browser/standalone verifiers do not read the
+  server environment and still need an explicit anchor or signed
+  `policy_require_anchor`.
 - **Verifier parity:** the current Python and browser verifiers both report
   `DECISION INTEGRITY: VALID` with 17 pass-labels for the signed override
   exhibit. Whole-number floats in the frozen DQI snapshot are normalized at
@@ -240,9 +247,11 @@ Last reviewed: 2026-12-24
   requires separate verification.
 - **Signature integrity is not present authority.** A verified signature
   proves the recorded key signed the bytes. A receipt whose signed
-  `policy_require_anchor` flag is true fails closed without an anchor, and
-  verifier output reports anchor binding, revocation and signing-window
-  freshness. Anchors remain installation-published, not external roots.
+  `policy_require_anchor` flag is true fails closed without an anchor, the
+  production deployment profile also requires an active signer anchor by
+  default in the server signing path and Python verifier, and verifier output
+  reports anchor binding, revocation and signing-window freshness. Anchors
+  remain installation-published, not external roots.
   macOS Keychain `platform_wrapped` and a PKCS#11 daemon client adapter exist;
   cloud KMS adapters, scheduled automatic rotation and external roots remain
   open; explicit rotation requests require two distinct non-requester
@@ -364,7 +373,10 @@ Last reviewed: 2026-12-24
   perimeter-route lineage, database append-only/sealed-boundary guards,
   held-set backup/restore and private-witness binding;
   signed signer-anchor policy enforcement with revocation/freshness
-  reporting and a read-only custody posture report; shared server custody
+  reporting, production-profile default signer-anchor enforcement
+  (`APP_ENV=production`/`PV_REQUIRE_ANCHOR=1`) across signing policy, sign
+  guard, sign readiness and the Python verifier, and a read-only custody
+  posture report; shared server custody
   profiles for legacy/file, macOS Keychain/Linux Secret Service/Windows DPAPI
   platform-wrapped and PKCS#11 daemon client paths (including the PKCS#11
   ML-DSA co-signature daemon contract), with PQ co-signature seed support for

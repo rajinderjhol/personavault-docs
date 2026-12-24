@@ -14,6 +14,7 @@ Exit code:
 import base64
 import hashlib
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -1527,11 +1528,25 @@ def verify_evidence_reconciliation(block, passed):
     passed.append("evidence_reconciliation")
 
 
+def deployment_requires_anchor() -> bool:
+    """True when the deployment profile requires a signer anchor.
+
+    Production (``APP_ENV=production``/``prod``) fails closed regardless of
+    other flags. Elsewhere an explicit ``PV_REQUIRE_ANCHOR=1`` enables the
+    same guard; local development keeps anchors optional for fixtures.
+    """
+    app_env = os.environ.get("APP_ENV", "development").strip().lower()
+    if app_env in ("production", "prod"):
+        return True
+    raw = os.environ.get("PV_REQUIRE_ANCHOR", "").strip().lower()
+    return raw in ("1", "true", "yes", "on")
+
+
 def verify(
     receipt: dict,
     skipped_out: list[str] | None = None,
     anchor: dict | None = None,
-    require_anchor: bool = False,
+    require_anchor: bool | None = None,
     anchor_info_out: dict | None = None,
 ) -> list[str]:
     """Return a list of check names that passed. Raise Failure on first failure.
@@ -1541,24 +1556,30 @@ def verify(
     them. An auditor can then tell "not required" from "missing".
 
     ``require_anchor`` is a verifier policy, not a record field. When true,
-    a missing anchor is a failure: the verifier will not claim chair
-    attribution without the external key binding. The signed deployment
-    policy field ``signature_requirements.policy_require_anchor`` is also
-    enforced when it is true. Neither changes the record or the default
-    behaviour for records that do not require an anchor.
+    or when the deployment profile requires anchors (``APP_ENV=production``
+    or ``PV_REQUIRE_ANCHOR=1``), a missing anchor is a failure: the verifier
+    will not claim chair attribution without the external key binding. An
+    explicit False cannot disable a deployment that requires anchors; local
+    development leaves anchors optional when neither is set. The signed
+    deployment policy field ``signature_requirements.policy_require_anchor``
+    is also enforced when true.
 
     Optional `anchor_info_out` receives structured anchor binding,
     revocation and signing-window detail when an anchor is verified.
     """
     passed: list[str] = []
     skipped = skipped_out if skipped_out is not None else []
+    _deployment_requires_anchor = deployment_requires_anchor()
+    _effective_require_anchor = bool(require_anchor) or _deployment_requires_anchor
     _cdo_for_policy = receipt.get("cdo_payload") or {}
     _sig_req_for_policy = _cdo_for_policy.get("signature_requirements") or {}
     _signed_policy_requires_anchor = (
         isinstance(_sig_req_for_policy, dict)
         and _sig_req_for_policy.get("policy_require_anchor") is True
     )
-    if (require_anchor or _signed_policy_requires_anchor) and anchor is None:
+    if (
+        _effective_require_anchor or _signed_policy_requires_anchor
+    ) and anchor is None:
         raise Failure(
             "Signer anchor",
             "an anchor is required by policy; supply --anchor",
@@ -2716,7 +2737,7 @@ def main():
     path = None
     anchor = None
     anchor_sha256 = None
-    require_anchor = False
+    require_anchor = None
     args = sys.argv[1:]
     i = 0
     while i < len(args):
