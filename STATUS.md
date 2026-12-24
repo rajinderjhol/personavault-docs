@@ -271,16 +271,22 @@ Last reviewed: 2026-12-24
   and Decision Replay redacted/raw views against deterministic mocked API
   responses; it runs in the static/CI gate. Login now persists auth state
   before redirect. This is UI smoke only for those mocked surfaces.
-- **Studio live-backend browser E2E:** a separate Playwright flow runs against
-  a freshly migrated isolated `personavault_e2e` database, live FastAPI
-  backend and Vite frontend. It covers login → deliberation room message and
-  transcript → Review Queue submit → browser-generated/enrolled chair key
-  signing with password re-auth → receipt CDR verification. It runs in a
+- **Studio live-backend browser E2E:** a separate Playwright suite runs
+  against a freshly migrated isolated `personavault_e2e` database, live
+  FastAPI backend and Vite frontend. It covers ethics and Swiss legal
+  (`contract-ch`) login → deliberation room message and transcript → Review
+  Queue submit → browser-generated/enrolled chair key signing with password
+  re-auth → receipt CDR verification, plus viewer read-only room + live
+  backend write denial, environment-admin Environment Settings vs
+  platform-accounts denial, and unknown review/session/receipt error states.
+  Non-admin login now redirects away from the admin-only legacy dashboard and
+  `ProtectedRoute` waits for auth revalidation on refresh. It runs in a
   dedicated `browser-e2e` CI job (`scripts/verify_browser_e2e.sh`). Scope is
-  one synthetic ethics-committee scenario on the development default
+  selected synthetic scenarios/roles/error states on the development default
   environment; it makes no external model/Ollama call, does not cover every
-  role, vertical or error state, and formal accessibility audit, visual
-  regression, load and penetration testing remain open.
+  role, vertical, branch or server-error state, and formal accessibility
+  audit, visual regression, production load and penetration testing remain
+  open.
 - **Trace retention and backup propagation:** the operational trace purge
   deletes only expired unlinked `decision_traces` rows and preserves rows
   linked by artifact/decision id, process-trace payload references or signed
@@ -404,9 +410,16 @@ Last reviewed: 2026-12-24
   expected indexes were present, every EXPLAIN probe used an index (no
   sequential-scan findings), and 4-concurrent `all` search median dropped
   from 2,864 ms before tuning to 98 ms after; an 8-concurrent run measured
-  257 ms median. This is local synthetic profiling, not a production load or
-  capacity test, latency guarantee, index write/storage-cost measurement or
-  evidence that search results are correct/complete.
+  257 ms median. A later local sustained mixed-load sweep at concurrency
+  1/4/8/16/32 measured 21.39/38.68/31.43/40.11/36.01 req/s (0 failures) with
+  p95 rising from 95.7 ms to 1,582.5 ms; `scripts/benchmark_search_index_costs.py`
+  measured compact 0027 index storage of 49.1 MB (46.83 MiB; 18.4% of
+  indexed-table index bytes, vs 92.3 MB/88.03 MiB immediately post-seed before
+  compaction), 12.8 s rebuild for the 9 indexes, and a rolled-back workload
+  median duration/WAL of 1,090.5 ms/20.00 MiB with indexes vs 669.2 ms/12.41
+  MiB without. These are local synthetic observations, not production
+  load/capacity/SLA/storage/migration-time/fsync guarantees and not evidence
+  that search results are correct/complete.
 - **App-wide broad-exception guardrail (2026-12-24).** The error-handling
   guardrail now scans every Python module under `app/` (800 files), flags
   broad `except Exception`/`BaseException` and bare `except:` unless the
@@ -425,6 +438,19 @@ Last reviewed: 2026-12-24
   lookup and review-response webhook failure). This validates the exercised
   ASGI/V2 boundaries, not every route, middleware, worker crash or external
   dependency, and fallback tests are not exhaustive.
+- **Studio role/vertical/error browser coverage and console cleanup
+  (2026-12-24).** The live browser suite now exercises a second vertical
+  (Swiss contract review), viewer read-only room with backend write denial,
+  environment-admin environment settings vs platform-accounts denial, and
+  missing-record error states; it found and fixed a non-admin login redirect
+  to the admin-only legacy dashboard and a refresh-time auth redirect race.
+  All 115 direct `console.*` call sites in 45 `studio/src` modules now use
+  `studio/src/lib/logger.ts` (debug/info dev-gated, warn/error retained);
+  `eslint/no-console` is enforced for `src` by `npm run lint` in
+  `scripts/verify_static.sh`, and admin-only provider/model lookups are gated
+  off for non-admin browsers. This is selected-scenario coverage and console
+  hygiene, not formal accessibility, visual regression, production load or
+  penetration evidence.
 - **Proof-carrying runtime slices (2026-12-22).** A curated action-path
   coverage manifest and read-only report with watched-surface route-drift
   checking; a unified `model_invocation.v1` record across
