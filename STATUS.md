@@ -414,8 +414,17 @@ Last reviewed: 2026-12-24
   and is covered by guardrail tests. The sweep documented 174 previously
   unflagged handlers across 87 modules and fixed bare-except detection. This
   enforces an explicit local disposition at those sites; it does not prove
-  error-recovery correctness, runtime crash isolation or universal exception
-  safety, and `scripts/`, `sdk/` and `tools/` remain outside the AST guardrail.
+  error-recovery correctness, universal exception safety or coverage of
+  `scripts/`, `sdk/` and `tools/`.
+- **V2 runtime error isolation and fallback validation (2026-12-24).** The
+  previously unregistered global exception handler is registered: unhandled
+  exceptions return a generic structured 500 with request id and server-side
+  traceback logging rather than leaking exception text. Tests fault-inject V2
+  service and dependency failures, verify subsequent requests still succeed,
+  and cover selected fallback paths (environment metrics gateway/config
+  lookup and review-response webhook failure). This validates the exercised
+  ASGI/V2 boundaries, not every route, middleware, worker crash or external
+  dependency, and fallback tests are not exhaustive.
 - **Proof-carrying runtime slices (2026-12-22).** A curated action-path
   coverage manifest and read-only report with watched-surface route-drift
   checking; a unified `model_invocation.v1` record across
