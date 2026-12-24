@@ -387,6 +387,15 @@ Last reviewed: 2026-12-24
   governance and research-workflow surfaces, not proof that a note is
   evidence, that a model output is correct, or that an external search was
   exhaustive.
+- **Search/list benchmark and query-plan review (2026-12-24).** Synthetic
+  seed/cleanup and EXPLAIN review helpers cover environment record search and
+  list-filter indexes. A local fresh-migrated run with 20,000 synthetic rows
+  per table type (260,000 rows) confirmed all 18 migration-0025 indexes
+  present and showed list-filter probes using indexes, while OR-heavy search
+  probes still chose sequential scans + sort at that volume. This is local
+  synthetic profiling, not a production load test, latency guarantee or
+  evidence that search results are correct/complete; search-plan tuning and
+  larger concurrent measurement remain open.
 - **Proof-carrying runtime slices (2026-12-22).** A curated action-path
   coverage manifest and read-only report with watched-surface route-drift
   checking; a unified `model_invocation.v1` record across
