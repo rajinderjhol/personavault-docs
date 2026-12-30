@@ -1,6 +1,6 @@
 # Implementation Status — PersonaVault
 
-Last reviewed: 2026-12-24 (surgical-autonomy synthetic kit and whitepaper added 2026-12-30)
+Last reviewed: 2026-12-24 (surgical-autonomy and insurance synthetic kits/whitepapers added 2026-12-30)
 
 > **DIU pack papers:** [Robotics Intelligence](diu-packs/robotics/paper.md) and [Contract Intelligence — Swiss Law](diu-packs/contract-ch/paper.md) are evidence-led pack papers. Both describe strict-v2, signed packs and their proof boundaries; neither claims hardware control, legal advice, certification, or admissibility.
 
@@ -80,6 +80,15 @@ Last reviewed: 2026-12-24 (surgical-autonomy synthetic kit and whitepaper added 
   allocation; no robot/fleet integration or validated market demand.** The
   candidate pack's declarations and conformance vectors prove declared policy
   mechanics on synthetic inputs only.
+- **Insurance synthetic kit:** `challenge-kit-insurance/` is a synthetic
+  specialty-insurance underwriting referral fixture (25 Python checks,
+  including signed mandate, pre-AI commitment, frozen DQI snapshot and legal
+  floor; a coherent tampered twin failing at `CDO hash`; standalone offline
+  browser verifier). It accompanies
+  `whitepapers/human-oversight-evidence-gap-2027.md`. **Not a real insurer,
+  reinsurer, broker, policyholder or regulator record; not underwriting or
+  insurance advice, regulatory compliance evidence, legal finding or liability
+  allocation; all entities and keys are fictional TEST ONLY.**
 - **Disclosure profiles:** a signed receipt can be projected into an
   evidentiary or minimal view that keeps hashes, signature and structured
   dispositions but withholds transcripts, narrative and source documents.

@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent Verifier Challenge Kit</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; background: #0f1115; color: #e6e8ec; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #9aa3b2; margin-bottom: 24px; }
+  .card { background: #181b22; border: 1px solid #2a2f3a; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  label { display: block; font-weight: 600; margin-bottom: 8px; }
+  input[type=file] { width: 100%; padding: 10px; border: 1px dashed #3a4150; border-radius: 8px; background: #12151b; color: inherit; }
+  textarea { width: 100%; height: 130px; box-sizing: border-box; background: #12151b; color: inherit; border: 1px solid #2a2f3a; border-radius: 8px; padding: 10px; font-family: ui-monospace, monospace; font-size: 12px; }
+  button { background: #2f6fed; color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .verdict { font-size: 18px; font-weight: 700; padding: 12px 14px; border-radius: 8px; margin: 8px 0 16px; }
+  .valid { background: #10331f; color: #7ee2a8; border: 1px solid #1f6b40; }
+  .invalid { background: #3a1418; color: #ff9aa2; border: 1px solid #7a2a33; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { padding: 3px 0; }
+  .pass::before { content: "✓ "; color: #7ee2a8; }
+  .skip::before { content: "– "; color: #9aa3b2; }
+  .fail { color: #ff9aa2; font-weight: 600; }
+  .review { color: #e6c07b; padding: 5px 0; border-bottom: 1px solid #242833; }
+  .meta { color: #9aa3b2; font-size: 12px; margin-top: 12px; }
+  code { background: #12151b; padding: 1px 5px; border-radius: 4px; }
+  .notice { font-size: 13px; color: #9aa3b2; border-left: 3px solid #2f6fed; padding-left: 12px; margin-top: 18px; }
+  .contact { font-size: 12px; color: #9aa3b2; border-top: 1px solid #2a2f3a; padding-top: 14px; margin-top: 24px; }
+  .trust-row { padding: 8px 0; border-bottom: 1px solid #242833; }
+  .trust-row:last-child { border-bottom: 0; }
+  .trust-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .trust-label { font-weight: 600; }
+  .trust-status { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+  .trust-status.ok { color: #7ee2a8; }
+  .trust-status.warn { color: #e6c07b; }
+  .trust-status.bad { color: #ff9aa2; }
+  .trust-status.neutral { color: #c7cdd8; }
+  .trust-detail { font-size: 12px; color: #9aa3b2; margin-top: 3px; line-height: 1.45; }
+  .trust-facts { font-size: 12px; color: #c7cdd8; margin-top: 8px; display: grid; gap: 4px; }
+  .trust-fact { display: grid; grid-template-columns: minmax(140px, 190px) 1fr; gap: 8px; }
+  .trust-fact span:first-child { color: #9aa3b2; }
+  .cardTitle { font-weight: 600; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Independent Verifier Challenge Kit</h1>
+  <div class="sub">Nothing is uploaded. All checks run in this browser, with no network access,
+  no account, and no trust in PersonaVault. Open the two supplied receipts: the valid one
+  passes; the one-byte-tampered one fails at the CDO integrity check.</div>
+
+  <div class="card">
+    <label for="file">Load a CDR document (<code>receipt.cdr.json</code>)</label>
+    <input type="file" id="file" accept="application/json,.json">
+    <div style="margin:12px 0 8px;color:#9aa3b2">or paste JSON below</div>
+    <textarea id="json" placeholder='{"schema_version":"cdr.v1", ...}'></textarea>
+    <div style="margin-top:12px"><button id="run">Verify</button></div>
+  </div>
+
+  <div id="result"></div>
+
+  <div class="notice">
+    <strong>What this proves.</strong> The record's bytes are unchanged since the chair signed
+    them; the chair's key produced the signature; the frozen DQI snapshot and any signed
+    mandate or outcome receipt are bound to this exact decision.
+    <br><br>
+    <strong>What this does not prove.</strong> Integrity is not adequacy. This verifier does
+    not re-execute the decision path, does not check that the recorded claim matches its
+    source span or its operative order, does not check that consent was current, does not
+    carry an independent receiver's attestation, and does not prove that no receipt is
+    missing. It also does not prove substantive or legal correctness, that the evidence
+    was true, or that an outcome was accurately reported. Those are separate questions,
+    and this page makes no claim about them.
+    <br><br>
+    <strong>Record properties and statutory presumptions.</strong> Under Singapore,
+    signed, canonical and timestamped record properties can be structured to engage
+    Evidence Act s 116A / Electronic Transactions Act ss 17–19; admission and weight
+    are for the court or tribunal. This is legal information, not legal advice; a
+    Singapore-qualified practitioner should confirm scope before external use.
+    <br><br>
+    <strong>Why the review panels are advisory.</strong> If a contradiction failed the
+    receipt, an operator would be tempted to suppress it and lose the immutable record.
+    Keeping the seal valid while flagging the contradiction preserves both: what happened
+    stays sealed, and what is questionable stays visible to the human reviewer.
+    <br><br>
+    <strong>Integrity is not adequacy.</strong> A sealed record can still contain a
+    recommendation an operator disagreed with, or a pre-AI commitment whose structured
+    plan is thin. The seal passes because the bytes are unchanged, not because the
+    decision was sound. That boundary is not a defect in the verifier — it is a limit
+    it states rather than hides.
+  </div>
+
+  <div class="contact">
+    PersonaVault · source and publication: <code>github.com/rajinderjhol</code>
+    <br>Shown as plain text on purpose — this page never opens a connection, so the address
+    is for you to type, not for the page to follow.
+  </div>
+</main>
+
+<script>
+/* Inlined from tools/verify_cdr_browser.js — keep the two in sync. */
+/**
+ * Offline CDR verifier — browser/Node implementation.
+ *
+ * No imports, no network, no PersonaVault dependency. This is the
+ * executable form of docs/HEALTHCARE/02-architecture/the-verification-protocol.md
+ * and must stay in parity with tools/verify_cdr.py.
+ *
+ * Exports (when used as a module): verifyReceipt(receipt) -> Promise<{
+ *   valid: boolean, passed: string[], skipped: string[],
+ *   failure: {check, reason} | null
+ * }>
+ */
+
+const KINDS = new Set([
+  'case_document', 'policy', 'clinical_record', 'guideline', 'precedent',
+  'context', 'ai_output', 'ontology_entity', 'ontology_assertion',
+  'pack_knowledge',
+  'subject_data', 'patient_data', 'pathology', 'imaging', 'genomic', 'literature',
+  'retrieved_passage', 'pattern',
+  'regulation', 'framework', 'standard', 'database',
+]);
+const AUTHORITIES = new Set([
+  'grounding', 'binding', 'advisory', 'precedent', 'contextual',
+]);
+const AVAIL = new Set([
+  'available', 'referenced', 'generated', 'retrieved_but_excluded', 'unavailable',
+]);
+const EVIDENCE_KINDS = new Set([
+  'case_document', 'policy', 'clinical_record', 'guideline', 'precedent', 'context',
+]);
+const SUPPORTED_CANONICALIZATIONS = new Set([
+  'sorted-keys-compact-rfc8785-subset',
+]);
+
+function isSha256Hex(value) {
+  return typeof value === 'string' && /^[0-9a-fA-F]{64}$/.test(value);
+}
+
+function parseIsoMillis(value) {
+  if (typeof value !== 'string' || !value) return null;
+  const ms = Date.parse(value);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+class VerifyFailure extends Error {
+  constructor(check, reason) {
+    super(reason);
+    this.check = check;
+    this.reason = reason;
+  }
+}
+function fail(check, reason) { throw new VerifyFailure(check, reason); }
+
+/** Deterministic JSON: sorted keys, compact separators, UTF-8 safe. */
+
+function hexToBytes(hex) {
+  const out = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i*2, i*2+2), 16);
+  return out;
+}
+async function sha256HexBytes(bytes) {
+  const out = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(out)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function merkleRoot(hashes) {
+  if (!hashes.length) return sha256Hex('empty');
+  let level = hashes.slice();
+  while (level.length > 1) {
+    if (level.length % 2) level.push(level[level.length - 1]);
+    const next = [];
+    for (let i = 0; i < level.length; i += 2) {
+      const pair = hexToBytes(level[i]).concat(hexToBytes(level[i + 1]));
+      next.push(await sha256HexBytes(pair));
+    }
+    level = next;
+  }
+  return level[0];
+}
+async function verifyInclusion(chunkHash, path, root) {
+  let current = chunkHash;
+  for (const step of path) {
+    const pair = step.side === 'left'
+      ? hexToBytes(step.hash).concat(hexToBytes(current))
+      : hexToBytes(current).concat(hexToBytes(step.hash));
+    current = await sha256HexBytes(pair);
+  }
+  return current === root;
+}
+
+function compareCodePoints(a, b) {
+  const ac = Array.from(a, (ch) => ch.codePointAt(0));
+  const bc = Array.from(b, (ch) => ch.codePointAt(0));
+  const n = Math.min(ac.length, bc.length);
+  for (let i = 0; i < n; i++) {
+    if (ac[i] !== bc[i]) return ac[i] - bc[i];
+  }
+  return ac.length - bc.length;
+}
+
+function canonicalize(value) {
+  if (value === null || value === undefined) return 'null';
+  if (typeof value === 'string') return JSON.stringify(value);
+  if (typeof value === 'boolean') return value ? 'true' : 'false';
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value)) fail('Canonicalization', 'non-finite number is not permitted');
+    return String(value);
+  }
+  if (Array.isArray(value)) return '[' + value.map(canonicalize).join(',') + ']';
+  if (typeof value === 'object') {
+    const keys = Object.keys(value).sort(compareCodePoints);
+    return '{' + keys.map((k) => JSON.stringify(k) + ':' + canonicalize(value[k])).join(',') + '}';
+  }
+  fail('Canonicalization', 'unsupported value type');
+}
+
+const enc = new TextEncoder();
+async function sha256Hex(text) {
+  const bytes = await crypto.subtle.digest('SHA-256', enc.encode(text));
+  return Array.from(new Uint8Array(bytes)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function canonicalHash(value) { return sha256Hex(canonicalize(value)); }
+
+function b64ToBytes(s) {
+  if (typeof s !== 'string' || !s) {
+    fail('Base64', 'missing or non-string base64 value');
+  }
+  const cleaned = s.replace(/\s+/g, '');
+  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(cleaned) || cleaned.length % 4 !== 0) {
+    fail('Base64', 'value is not standard padded base64');
+  }
+  let bin;
+  try {
+    bin = atob(cleaned);
+  } catch (e) {
+    fail('Base64', 'value is not valid base64');
+  }
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function verifyEd25519(publicKeyB64, signatureBytes, messageBytes, check) {
+  if (!crypto || !crypto.subtle) {
+    fail(check, 'this browser does not expose Web Crypto; use a current browser or the Python verifier');
+  }
+  try {
+    const key = await crypto.subtle.importKey(
+      'raw', b64ToBytes(publicKeyB64), { name: 'Ed25519' }, false, ['verify'],
+    );
+    const ok = await crypto.subtle.verify({ name: 'Ed25519' }, key, signatureBytes, messageBytes);
+    if (!ok) fail(check, 'signature does not verify against the provided public key');
+  } catch (e) {
+    if (e instanceof VerifyFailure) throw e;
+    if (e && (e.name === 'NotSupportedError' || /Ed25519/i.test(String(e.message || '')))) {
+      fail(check, 'this browser does not support Ed25519 verification; use a current browser or the Python verifier');
+    }
+    fail(check, String(e && e.message ? e.message : e));
+  }
+}
+
+function verifierRequirements(cdo) {
+  const req = (cdo && cdo.verifier_requirements) || {};
+  return {
+    transcript_required: !!req.transcript_required,
+    pre_ai_plan_required: !!req.pre_ai_plan_required,
+    ai_policies_required: !!req.ai_policies_required,
+    attribution_required: !!req.attribution_required,
+    mandate_required: !!req.mandate_required,
+    decision_links_required: !!req.decision_links_required,
+  };
+}
+
+/** Standalone mandate envelope verification (mirrors tools/verify_mandate.py). */
+async function verifyMandate(envelope, atMs = null) {
+  const errors = [];
+  if (!envelope || envelope.schema_version !== 'agent-mandate.v1') errors.push('unsupported envelope schema');
+  const payload = (envelope && envelope.payload) || {};
+  if (!payload || payload.schema_version !== 'mandate.v1') errors.push('unsupported mandate schema');
+  const hashOk = envelope && (await canonicalHash(payload)) === envelope.payload_hash;
+  if (!hashOk) errors.push('payload hash mismatch');
+  const sig = (envelope && envelope.signature) || '';
+  if (!sig.startsWith('ed25519:')) {
+    errors.push('missing Ed25519 signature');
+  } else {
+    try {
+      const pub = envelope.signer_public_key || '';
+      await verifyEd25519(pub, b64ToBytes(sig.slice(8)), hexToBytes(envelope.payload_hash), 'Signed mandate');
+    } catch (e) {
+      errors.push(e.reason || String(e.message || e));
+    }
+  }
+  // Check the mandate's validity at the signing time, not "now": a sealed
+  // historical record must verify even after the mandate has expired.
+  const now = atMs === null ? Date.now() : atMs;
+  if (payload.valid_from && Date.parse(payload.valid_from) > now) errors.push('mandate not yet active');
+  if (payload.valid_until && Date.parse(payload.valid_until) < now) errors.push('mandate expired');
+  return { valid: errors.length === 0, errors };
+}
+
+async function verifySystemBindings(receipt, cdoHash, passed, skipped) {
+  const system = receipt.system_receipt || null;
+  if (!system) { skipped.push('System receipt (absent; legacy record)'); return; }
+
+  const body = system.body || {};
+  const proof = body.proof || {};
+  const sig = system.signature || proof.signature || '';
+  const pub = system.signer_public_key || proof.signer_public_key || '';
+  if (!sig.startsWith('ed25519:') || !pub) fail('System receipt signature', 'missing Ed25519 signature or public key');
+  const signable = { ...body };
+  delete signable.proof;
+  // Prefer the exact canonical string produced by the signer (ADR 0028).
+  // Re-serializing in JS turns Python's "1.0" into "1" and breaks the
+  // signature on any receipt carrying a float.
+  const shipped = receipt.system_receipt && receipt.system_receipt.body_canonical;
+  if (shipped) {
+    // The shipped canonical string must still describe this exact body.
+    // Parsing both sides erases the 1.0/1 distinction, so this catches
+    // content tampering without creating a false float mismatch.
+    let parsed;
+    try { parsed = JSON.parse(shipped); }
+    catch { fail('System receipt signature', 'body_canonical is not valid JSON'); }
+    if (canonicalize(parsed) !== canonicalize(signable)) {
+      fail('System receipt signature', 'receipt body was altered after export');
+    }
+  }
+  const canonical = shipped || canonicalize(signable);
+  await verifyEd25519(pub, b64ToBytes(sig.slice(8)), enc.encode(canonical), 'System receipt signature');
+  passed.push('System receipt signature');
+
+  // The system receipt binds the chair's key and actor under the platform
+  // key. Cross-check them so a substituted chair identity cannot ride on a
+  // valid system receipt. Stopgap: only when a system receipt is present.
+  const ext = body.extensions || {};
+  const chair = receipt.chair || {};
+  for (const field of ['key_id', 'actor_id']) {
+    if (ext[field] && !chair[field]) {
+      fail(
+        'System receipt chair binding',
+        `the system receipt binds ${field} but the receipt omits it`,
+      );
+    }
+    if (ext[field] && chair[field] && ext[field] !== chair[field]) {
+      fail(
+        'System receipt chair binding',
+        `system receipt binds ${field} ${String(ext[field]).slice(0, 16)}… but the receipt claims ${String(chair[field]).slice(0, 16)}…`,
+      );
+    }
+  }
+
+  const snap = receipt.dqi_snapshot || null;
+  const snapPayload = (snap && snap.payload) || {};
+  const meta = (((body.extensions || {}).metadata) || {});
+  const claim = meta.dqi_snapshot_hash;
+  if (!claim) { skipped.push('Frozen DQI snapshot (no snapshot hash in receipt; legacy)'); return; }
+  if (!snap) fail('Frozen DQI snapshot', 'receipt binds a snapshot hash but none was supplied');
+  const snapHash = await canonicalHash(snapPayload);
+  if (snapHash !== snap.content_hash) fail('Frozen DQI snapshot', 'snapshot payload does not hash to its content_hash');
+  if (snapHash !== claim) fail('Frozen DQI snapshot', 'snapshot hash does not match the signed receipt binding');
+  if (snapPayload.schema_version !== 'dqi_snapshot.v1') fail('Frozen DQI snapshot', 'unsupported snapshot schema');
+  if (snapPayload.input_hash !== cdoHash) fail('Frozen DQI snapshot', 'snapshot was computed from a different CDO hash');
+  const score = Number(snapPayload.score);
+  if (!Number.isFinite(score) || score < 0 || score > 1) fail('Frozen DQI snapshot', 'snapshot score is outside [0, 1]');
+  passed.push('Frozen DQI snapshot');
+
+  const mandateId = meta.mandate_id;
+  if (!mandateId) {
+    skipped.push('Signed mandate (none bound at signing)');
+  } else {
+    const mandate = receipt.mandate || {};
+    const envelope = mandate.envelope || {};
+    if (!meta.mandate_hash || !envelope || !Object.keys(envelope).length) {
+      fail('Signed mandate', 'a mandate was bound but no envelope was supplied');
+    }
+    if ((await canonicalHash(envelope)) !== meta.mandate_hash) {
+      fail('Signed mandate', 'mandate hash does not match the signed receipt');
+    }
+    if (mandate.revoked) fail('Signed mandate', 'the mandate was revoked');
+    if ((envelope.payload || {}).mandate_id !== mandateId) {
+      fail('Signed mandate', 'mandate id mismatch between receipt and envelope');
+    }
+    const sysBody = ((receipt.system_receipt || {}).body || {});
+    const signingMs = parseIsoMillis(((sysBody.context || {}).timestamp))
+      || parseIsoMillis((receipt.attestation || {}).attested_at);
+    const result = await verifyMandate(envelope, signingMs);
+    if (!result.valid) fail('Signed mandate', result.errors.join('; '));
+    passed.push('Signed mandate');
+  }
+
+  const outcome = receipt.outcome_receipt || null;
+  if (!outcome) {
+    skipped.push('Outcome receipt (absent; decision may predate outcome)');
+  } else {
+    const op = outcome.payload || {};
+    if ((await canonicalHash(op)) !== outcome.content_hash) {
+      fail('Outcome receipt', 'outcome payload does not hash to its content_hash');
+    }
+    if (op.decision_cdo_hash !== cdoHash) {
+      fail('Outcome receipt', 'decision_cdo_hash does not match this CDO');
+    }
+    const cdoArtifactId =
+      (((receipt.cdo_payload || {}).metadata || {}).artifact_id) ||
+      ((receipt.record || {}).artifact_id);
+    if (cdoArtifactId && op.decision_artifact_id !== cdoArtifactId) {
+      fail('Outcome receipt', 'decision_artifact_id does not match this record');
+    }
+    passed.push('Outcome receipt');
+  }
+}
+
+function verifyExecutionEvidence(cdo, passed, skipped) {
+  if (!Object.prototype.hasOwnProperty.call(cdo, 'agent_execution')) {
+    skipped.push('Execution evidence (absent; legacy record)');
+    return;
+  }
+  const assessment = ((cdo.agent_execution || {}).evidence_assessment) || {};
+  const items = assessment.items || [];
+  if (assessment.rubric_version && !Array.isArray(items)) {
+    fail('Execution evidence', 'evidence_assessment.items is not a list');
+  }
+  for (const item of items) {
+    if (!item || typeof item !== 'object' || !item.reasons) {
+      fail('Execution evidence', 'an evidence item carries no reasons');
+    }
+  }
+  passed.push('Execution evidence');
+}
+
+/** Verify a full CDR document. Returns a verdict object; never throws for bad receipts. */
+function verifySignerAnchor(receipt, anchor, passed, skipped) {
+  if (!anchor) { skipped.push('Signer anchor (no anchor document supplied)'); return; }
+  if (anchor.schema_version !== 'signer-anchor.v1') fail('Signer anchor', 'unsupported anchor schema');
+  const chair = receipt.chair || {};
+  if (!chair.public_key_b64) fail('Signer anchor', 'receipt has no chair public_key_b64');
+  // Match on the public key, not the key id: the receipt's key_id is the
+  // governance_actor_keys UUID, while the anchor index is derived from the
+  // key bytes. The public key is the cryptographic identity.
+  const matches = (anchor.keys || []).filter((e) => e && e.public_key_b64 === chair.public_key_b64);
+  if (!matches.length) {
+    fail('Signer anchor', `public key ${String(chair.public_key_b64).slice(0, 16)}… not found in anchor`);
+  }
+  const sysBody = (receipt.system_receipt || {}).body || {};
+  const sysTs = (sysBody.context || {}).timestamp || '';
+  const trusted = Boolean(sysTs);
+  const signedAt = sysTs || ((receipt.attestation || {}).attested_at) || '';
+  const at = signedAt ? Date.parse(signedAt) : NaN;
+  const entry = matches.find((e) => {
+    const vf = e.valid_from || e.created_at;
+    const vu = e.valid_until || e.revoked_at;
+    if (!vf && !vu) return e.status === 'active' && !e.revoked_at;
+    if (!trusted || !Number.isFinite(at)) return false;
+    if (vf && Date.parse(vf) > at) return false;
+    if (vu && Date.parse(vu) <= at) return false;
+    return true;
+  });
+  if (!entry) {
+    const sawWindow = matches.some(
+      (e) => e.valid_from || e.created_at || e.valid_until || e.revoked_at,
+    );
+    if (sawWindow && !trusted) {
+      fail('Signer anchor', "no trusted signing time; cannot check the key's validity window");
+    }
+    fail('Signer anchor', "no anchor entry for this key was valid at the record's signing time");
+  }
+  if (!entry.owner || !entry.institution) fail('Signer anchor', 'anchor entry lacks owner or institution binding');
+  passed.push('Signer anchor');
+}
+
+const EVIDENCE_MODES = new Set(['exact', 'text', 'date', 'number']);
+const EVIDENCE_OUTCOMES = new Set(['resolved', 'uncertain', 'flagged']);
+const EVIDENCE_STATEMENT = 'Relative to the pack-declared fields and recorded claims only; '
+  + 'not a completeness or correctness claim about the underlying record.';
+const EVIDENCE_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.[0-9]+)?)?(?:Z|[+-]\d{2}:?\d{2})?)?$/;
+const EVIDENCE_NUMBER_RE = /^([+-]?)(\d+)(?:\.(\d+))?$/;
+
+function normalizeEvidenceValue(value, comparison) {
+  const raw = String(value === null || value === undefined ? '' : value);
+  const mode = String(comparison || 'text').trim().toLowerCase();
+  if (mode === 'exact') return raw.trim();
+  if (mode === 'date') {
+    const candidate = raw.trim();
+    const match = candidate.match(EVIDENCE_DATE_RE);
+    if (match && candidate === match[0]) {
+      const year = match[1], month = match[2], day = match[3];
+      const hour = match[4], minute = match[5], second = match[6];
+      const ok = Number(month) >= 1 && Number(month) <= 12
+        && Number(day) >= 1 && Number(day) <= 31
+        && (hour === undefined || (Number(hour) >= 0 && Number(hour) <= 23
+          && Number(minute) >= 0 && Number(minute) <= 59
+          && (second === undefined || (Number(second) >= 0 && Number(second) <= 59))));
+      if (ok) {
+        if (hour === undefined) return `${year}-${month}-${day}`;
+        return `${year}-${month}-${day}T${hour}:${minute}:${second || '00'}`;
+      }
+    }
+    return raw.trim().split(/\s+/).join(' ').toLowerCase();
+  }
+  if (mode === 'number') {
+    const candidate = raw.replace(/\s+/g, '').replace(/,/g, '');
+    const match = candidate.match(EVIDENCE_NUMBER_RE);
+    if (match && candidate === match[0]) {
+      const sign = match[1];
+      const intPart = match[2].replace(/^0+/, '') || '0';
+      const frac = (match[3] || '').replace(/0+$/, '');
+      const isZero = intPart === '0' && !frac;
+      const prefix = sign === '-' && !isZero ? '-' : '';
+      return prefix + intPart + (frac ? `.${frac}` : '');
+    }
+    return raw.trim().split(/\s+/).join(' ').toLowerCase();
+  }
+  return raw.trim().split(/\s+/).join(' ').toLowerCase();
+}
+
+function validateEvidenceAuthorityFields({
+  authority, scope, intakeClass, subtype, evidenceKind, authoritySource, check, requireMarker,
+}) {
+  const allowedAuthority = new Set(['binding', 'grounding', 'precedent', 'advisory', 'contextual']);
+  const allowedIntake = new Set(['authoritative', 'emergent']);
+  const allowedScope = new Set(['case', 'environment']);
+  if (authority && !allowedAuthority.has(authority)) fail(check, `authority ${authority} is not one of the five`);
+  if (scope && !allowedScope.has(scope)) fail(check, `scope ${scope} is not case or environment`);
+  if (intakeClass && !allowedIntake.has(intakeClass)) fail(check, `intake_class ${intakeClass} is invalid`);
+  if (authority === 'binding' && intakeClass === 'emergent') fail(check, 'intake_class emergent cannot pair with authority binding');
+  if (intakeClass === 'authoritative' && ['advisory', 'precedent', 'contextual'].includes(authority) && !String(subtype || '').trim()) {
+    fail(check, 'authoritative intake_class with advisory/precedent/contextual requires subtype');
+  }
+  const markerPresent = authoritySource !== undefined && authoritySource !== null;
+  const newFieldsPresent = !!(intakeClass || evidenceKind || markerPresent);
+  if (!newFieldsPresent && !requireMarker) return;
+  if (!authoritySource || typeof authoritySource !== 'object' || Array.isArray(authoritySource)) {
+    fail(check, 'authority_source must be an object');
+  }
+  const origin = String(authoritySource.origin || '');
+  if (!['pack', 'legacy_fallback'].includes(origin)) fail(check, `authority_source.origin ${origin} is invalid`);
+  if (origin === 'pack') {
+    for (const key of ['pack_id', 'pack_version', 'pack_hash']) {
+      if (!String(authoritySource[key] || '').trim()) fail(check, `authority_source.${key} is required for pack origin`);
+    }
+    if (!allowedAuthority.has(authority) || !allowedIntake.has(intakeClass)) {
+      fail(check, 'pack authority_source requires authority and intake_class');
+    }
+  } else {
+    if (authoritySource.pack_id || authoritySource.pack_version || authoritySource.pack_hash) {
+      fail(check, 'legacy_fallback authority_source must not carry pack identity');
+    }
+    if (intakeClass === 'authoritative') {
+      fail(check, 'legacy_fallback authority_source must not claim authoritative intake');
+    }
+  }
+}
+
+function evidenceClaimDoc(raw) {
+  return {
+    claim_id: raw.claim_id === undefined ? null : raw.claim_id,
+    field_key: raw.field_key === undefined ? null : raw.field_key,
+    value: raw.value === undefined ? null : raw.value,
+    normalized_value: raw.normalized_value === undefined ? null : raw.normalized_value,
+    source_kind: raw.source_kind || 'manual',
+    source_id: raw.source_id === undefined ? null : raw.source_id,
+    source_label: raw.source_label === undefined ? null : raw.source_label,
+    document_id: raw.document_id === undefined ? null : raw.document_id,
+    excerpt: raw.excerpt === undefined ? null : raw.excerpt,
+    claimed_at: raw.claimed_at === undefined ? null : raw.claimed_at,
+    actor_id: raw.actor_id === undefined ? null : raw.actor_id,
+    metadata: raw.metadata || {},
+  };
+}
+
+function evidenceAdjDoc(raw) {
+  return {
+    adjudication_id: raw.adjudication_id === undefined ? null : raw.adjudication_id,
+    field_key: raw.field_key === undefined ? null : raw.field_key,
+    outcome: raw.outcome === undefined ? null : raw.outcome,
+    chosen_value: raw.chosen_value === undefined ? null : raw.chosen_value,
+    chosen_normalized_value: raw.chosen_normalized_value === undefined ? null : raw.chosen_normalized_value,
+    reason: raw.reason === undefined ? null : raw.reason,
+    actor_id: raw.actor_id === undefined ? null : raw.actor_id,
+    conflict_signature: raw.conflict_signature === undefined ? null : raw.conflict_signature,
+    claim_ids: (raw.claim_ids || []).map(String).sort(compareCodePoints),
+    created_at: raw.created_at === undefined ? null : raw.created_at,
+  };
+}
+
+function evidenceClaimAttestationDoc(raw) {
+  return {
+    attestation_id: raw.attestation_id === undefined ? null : raw.attestation_id,
+    field_key: raw.field_key === undefined ? null : raw.field_key,
+    claim_id: raw.claim_id === undefined ? null : raw.claim_id,
+    claim_content_hash: raw.claim_content_hash === undefined ? null : raw.claim_content_hash,
+    actor_id: raw.actor_id === undefined ? null : raw.actor_id,
+    actor_role: raw.actor_role === undefined ? null : raw.actor_role,
+    note: raw.note === undefined ? null : raw.note,
+    attested_at: raw.attested_at === undefined ? null : raw.attested_at,
+  };
+}
+
+function compareEvidenceClaims(a, b) {
+  const byId = compareCodePoints(String(a.claim_id || ''), String(b.claim_id || ''));
+  if (byId !== 0) return byId;
+  return compareCodePoints(String(a.normalized_value || ''), String(b.normalized_value || ''));
+}
+
+async function evidenceFieldSignature(claims) {
+  const ordered = claims.slice().sort(compareEvidenceClaims);
+  return canonicalHash(ordered.map((c) => [
+    String(c.claim_id || ''), String(c.normalized_value || ''),
+  ]));
+}
+
+function evidenceLatestAdj(adjs) {
+  if (!adjs || !adjs.length) return null;
+  let best = adjs[0];
+  for (const adj of adjs.slice(1)) {
+    const aTime = String(adj.created_at || '');
+    const bTime = String(best.created_at || '');
+    const cmpTime = compareCodePoints(aTime, bTime);
+    if (cmpTime > 0 || (cmpTime === 0
+      && compareCodePoints(String(adj.adjudication_id || ''), String(best.adjudication_id || '')) > 0)) {
+      best = adj;
+    }
+  }
+  return best;
+}
+
+async function verifyEvidenceReconciliation(block, passed) {
+  if (!block || typeof block !== 'object' || Array.isArray(block)) {
+    fail('evidence_reconciliation', 'expected an object');
+  }
+  if (block.schema_version !== 'evidence_reconciliation.v1') {
+    fail('evidence_reconciliation.schema_version', 'expected evidence_reconciliation.v1');
+  }
+  const schema = block.schema;
+  if (!schema || typeof schema !== 'object' || Array.isArray(schema)) {
+    fail('evidence_reconciliation.schema', 'expected an object');
+  }
+  if (!Array.isArray(schema.fields)) {
+    fail('evidence_reconciliation.schema', 'fields must be a list');
+  }
+  if (await canonicalHash(schema) !== block.schema_hash) {
+    fail('evidence_reconciliation.schema_hash', 'schema does not hash to its claimed schema_hash');
+  }
+  const specs = new Map();
+  for (const raw of schema.fields) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      fail('evidence_reconciliation.schema', 'field must be an object');
+    }
+    const key = String(raw.key || '');
+    if (!key || specs.has(key)) {
+      fail('evidence_reconciliation.schema', 'field keys must be non-empty and unique');
+    }
+    const comparison = String(raw.comparison || 'text').toLowerCase();
+    if (!EVIDENCE_MODES.has(comparison)) {
+      fail('evidence_reconciliation.schema', `unknown comparison mode ${comparison}`);
+    }
+    let evidenceKinds = null;
+    if (raw.evidence_kinds !== undefined && raw.evidence_kinds !== null) {
+      const rk = raw.evidence_kinds;
+      if (!Array.isArray(rk) || !rk.length
+          || rk.some((k) => typeof k !== 'string' || !k.trim())
+          || new Set(rk.map((k) => k.trim())).size !== rk.length) {
+        fail('evidence_reconciliation.schema', 'evidence_kinds must be a non-empty unique list of kind names');
+      }
+      evidenceKinds = rk.map((k) => k.trim());
+    }
+    const spec = {
+      key,
+      label: raw.label || key,
+      description: raw.description || '',
+      comparison,
+      required: !!raw.required,
+      ...(evidenceKinds !== null ? { evidence_kinds: evidenceKinds } : {}),
+    };
+    const rawRoles = raw.attester_roles;
+    if (rawRoles !== undefined && rawRoles !== null) {
+      if (!Array.isArray(rawRoles) || !rawRoles.length
+          || rawRoles.some((r) => typeof r !== 'string' || !r.trim())
+          || new Set(rawRoles.map((r) => r.trim().toLowerCase())).size !== rawRoles.length) {
+        fail('evidence_reconciliation.schema', 'attester_roles must be a non-empty unique list of role names');
+      }
+      spec.attester_roles = rawRoles.map((r) => r.trim().toLowerCase());
+      spec.attestation_required = !!raw.attestation_required;
+    } else if (raw.attestation_required) {
+      fail('evidence_reconciliation.schema', 'attestation_required requires non-empty attester_roles');
+    }
+    specs.set(key, spec);
+  }
+
+  if (!Array.isArray(block.claims)) {
+    fail('evidence_reconciliation.claims', 'claims must be a list');
+  }
+  const claims = [];
+  const seenClaims = new Set();
+  for (const raw of block.claims) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      fail('evidence_reconciliation.claims', 'claim must be an object');
+    }
+    const doc = evidenceClaimDoc(raw);
+    const cid = String(doc.claim_id || '');
+    if (!cid || seenClaims.has(cid)) {
+      fail('evidence_reconciliation.claims', 'claim ids must be non-empty and unique');
+    }
+    seenClaims.add(cid);
+    if (await canonicalHash(doc) !== raw.content_hash) {
+      fail('evidence_reconciliation.claims', `claim ${cid.slice(0, 16)}… does not hash to its content_hash`);
+    }
+    let ea = null;
+    if (doc.metadata && doc.metadata.evidence_authority !== undefined) {
+      ea = doc.metadata.evidence_authority;
+      if (!ea || typeof ea !== 'object' || Array.isArray(ea)) {
+        fail('evidence_reconciliation.claims.evidence_authority', 'evidence_authority must be an object');
+      }
+      validateEvidenceAuthorityFields({
+        authority: ea.authority,
+        scope: ea.scope,
+        intakeClass: ea.intake_class,
+        subtype: ea.subtype,
+        evidenceKind: ea.evidence_kind,
+        authoritySource: ea.authority_source,
+        check: 'evidence_reconciliation.claims.evidence_authority',
+        requireMarker: true,
+      });
+    }
+    const key = String(doc.field_key || '');
+    const spec = specs.get(key);
+    if (!spec) {
+      fail('evidence_reconciliation.claims', `claim references undeclared field ${key}`);
+    }
+    if (spec.evidence_kinds && ea && ea.evidence_kind && !spec.evidence_kinds.includes(ea.evidence_kind)) {
+      fail('evidence_reconciliation.claims.evidence_authority',
+        `evidence_kind ${ea.evidence_kind} is not allowed for field ${key}`);
+    }
+    const expectedNorm = normalizeEvidenceValue(doc.value, spec.comparison);
+    if (doc.normalized_value !== expectedNorm) {
+      fail('evidence_reconciliation.claims', `claim ${cid.slice(0, 16)}… carries a non-canonical value`);
+    }
+    claims.push({ ...doc, content_hash: raw.content_hash });
+  }
+
+  if (!Array.isArray(block.adjudications)) {
+    fail('evidence_reconciliation.adjudications', 'adjudications must be a list');
+  }
+  const adjudications = [];
+  const seenAdjs = new Set();
+  for (const raw of block.adjudications) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      fail('evidence_reconciliation.adjudications', 'adjudication must be an object');
+    }
+    const doc = evidenceAdjDoc(raw);
+    const aid = String(doc.adjudication_id || '');
+    if (!aid || seenAdjs.has(aid)) {
+      fail('evidence_reconciliation.adjudications', 'adjudication ids must be non-empty and unique');
+    }
+    seenAdjs.add(aid);
+    if (await canonicalHash(doc) !== raw.content_hash) {
+      fail('evidence_reconciliation.adjudications', `adjudication ${aid.slice(0, 16)}… does not hash to its content_hash`);
+    }
+    const key = String(doc.field_key || '');
+    const spec = specs.get(key);
+    if (!spec) {
+      fail('evidence_reconciliation.adjudications', `adjudication references undeclared field ${key}`);
+    }
+    if (!EVIDENCE_OUTCOMES.has(doc.outcome)) {
+      fail('evidence_reconciliation.adjudications', `unknown adjudication outcome ${doc.outcome}`);
+    }
+    if (!String(doc.reason || '').trim()) {
+      fail('evidence_reconciliation.adjudications', 'adjudication reason must be non-empty');
+    }
+    if (!String(doc.actor_id || '').trim()) {
+      fail('evidence_reconciliation.adjudications', 'adjudication actor_id must be non-empty');
+    }
+    const chosen = doc.chosen_value;
+    const chosenNorm = doc.chosen_normalized_value;
+    if (chosen !== null) {
+      if (chosenNorm !== normalizeEvidenceValue(chosen, spec.comparison)) {
+        fail('evidence_reconciliation.adjudications', 'chosen value is not canonically normalized');
+      }
+    } else if (chosenNorm !== null) {
+      fail('evidence_reconciliation.adjudications', 'chosen_normalized_value without chosen_value');
+    }
+    if (doc.outcome === 'resolved') {
+      if (!String(chosen || '').trim()) {
+        fail('evidence_reconciliation.adjudications', 'resolved adjudication requires a chosen value');
+      }
+      const distinct = new Set(claims
+        .filter((c) => String(c.field_key || '') === key)
+        .map((c) => String(c.normalized_value || '')));
+      if (!distinct.has(chosenNorm)) {
+        fail('evidence_reconciliation.adjudications', "resolved value is not one of the field's claims");
+      }
+    }
+    adjudications.push({ ...doc, content_hash: raw.content_hash });
+  }
+
+  const claimsById = new Map();
+  for (const claim of claims) {
+    claimsById.set(String(claim.claim_id || ''), claim);
+  }
+
+  const rawClaimAtts = block.claim_attestations === undefined ? [] : block.claim_attestations;
+  if (rawClaimAtts !== null && !Array.isArray(rawClaimAtts)) {
+    fail('evidence_reconciliation.claim_attestations', 'claim_attestations must be a list');
+  }
+  const claimAttestations = [];
+  const seenClaimAtts = new Set();
+  for (const raw of (rawClaimAtts || [])) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+      fail('evidence_reconciliation.claim_attestations', 'claim attestation must be an object');
+    }
+    const doc = evidenceClaimAttestationDoc(raw);
+    const aid = String(doc.attestation_id || '');
+    if (!aid || seenClaimAtts.has(aid)) {
+      fail('evidence_reconciliation.claim_attestations', 'claim attestation ids must be non-empty and unique');
+    }
+    seenClaimAtts.add(aid);
+    if (await canonicalHash(doc) !== raw.content_hash) {
+      fail('evidence_reconciliation.claim_attestations', `claim attestation ${aid.slice(0, 16)}… does not hash to its content_hash`);
+    }
+    const key = String(doc.field_key || '');
+    const spec = specs.get(key);
+    if (!spec) {
+      fail('evidence_reconciliation.claim_attestations', `claim attestation references undeclared field ${key}`);
+    }
+    if (!spec.attester_roles || !spec.attester_roles.length) {
+      fail('evidence_reconciliation.claim_attestations', `field ${key} has no pack-declared attester_roles`);
+    }
+    const claim = claimsById.get(String(doc.claim_id || ''));
+    if (!claim) {
+      fail('evidence_reconciliation.claim_attestations', `claim attestation references unknown claim ${doc.claim_id}`);
+    }
+    if (String(claim.field_key || '') !== key) {
+      fail('evidence_reconciliation.claim_attestations', 'claim attestation field does not match claim field');
+    }
+    if (String(doc.claim_content_hash || '') !== String(claim.content_hash || '')) {
+      fail('evidence_reconciliation.claim_attestations', 'claim attestation does not bind the claim content hash');
+    }
+    if (!String(doc.actor_id || '').trim()) {
+      fail('evidence_reconciliation.claim_attestations', 'claim attestation actor_id must be non-empty');
+    }
+    if (!String(doc.note || '').trim()) {
+      fail('evidence_reconciliation.claim_attestations', 'claim attestation note must be non-empty');
+    }
+    if (!spec.attester_roles.includes(String(doc.actor_role || ''))) {
+      fail('evidence_reconciliation.claim_attestations', `actor_role ${doc.actor_role} is not allowed for field ${key}`);
+    }
+    claimAttestations.push({ ...doc, content_hash: raw.content_hash });
+  }
+
+  const byField = new Map();
+  for (const claim of claims) {
+    const key = String(claim.field_key || '');
+    if (!byField.has(key)) byField.set(key, []);
+    byField.get(key).push(claim);
+  }
+  const adjByField = new Map();
+  for (const adj of adjudications) {
+    const key = String(adj.field_key || '');
+    if (!adjByField.has(key)) adjByField.set(key, []);
+    adjByField.get(key).push(adj);
+  }
+
+  const expectedFields = [];
+  const expectedConflicts = [];
+  const fieldStates = [];
+  const sortedKeys = Array.from(specs.keys()).sort(compareCodePoints);
+  for (const key of sortedKeys) {
+    const spec = specs.get(key);
+    const fieldClaims = (byField.get(key) || []).slice().sort(compareEvidenceClaims);
+    const claimIds = fieldClaims.map((c) => String(c.claim_id || ''));
+    const distinctValues = Array.from(new Set(
+      fieldClaims.map((c) => String(c.normalized_value || '')),
+    )).sort(compareCodePoints);
+    const signature = await evidenceFieldSignature(fieldClaims);
+    const isConflict = distinctValues.length > 1;
+    const latestAdj = evidenceLatestAdj(adjByField.get(key) || []);
+    const effective = latestAdj
+      && String(latestAdj.conflict_signature || '') === signature ? latestAdj : null;
+    let state;
+    let value;
+    if (!fieldClaims.length) {
+      state = 'missing'; value = null;
+    } else if (isConflict) {
+      state = 'conflict_open'; value = null;
+    } else {
+      state = 'consistent'; value = distinctValues[0];
+    }
+    let adjudicationId = null;
+    if (effective) {
+      state = String(effective.outcome || 'flagged');
+      adjudicationId = String(effective.adjudication_id || '');
+      const chosen = effective.chosen_normalized_value;
+      value = chosen !== null && chosen !== undefined && chosen !== '' ? String(chosen) : null;
+    }
+    const conflictId = isConflict ? `conf-${signature.slice(0, 12)}` : null;
+    const fieldOut = {
+      key,
+      label: spec.label,
+      description: spec.description,
+      comparison: spec.comparison,
+      required: spec.required,
+      claim_count: fieldClaims.length,
+      distinct_values: distinctValues,
+      state,
+      conflict_id: conflictId,
+      value,
+      adjudication_id: adjudicationId,
+    };
+    if (Object.prototype.hasOwnProperty.call(spec, 'attester_roles')
+        || Object.prototype.hasOwnProperty.call(spec, 'attestation_required')) {
+      const claimHashes = new Map();
+      for (const c of fieldClaims) claimHashes.set(String(c.claim_id || ''), String(c.content_hash || ''));
+      const allowedRoles = new Set(spec.attester_roles || []);
+      const validAtt = [];
+      for (const att of claimAttestations) {
+        if (String(att.field_key || '') !== key) continue;
+        const cid = String(att.claim_id || '');
+        if (!cid || !claimHashes.has(cid)) continue;
+        if (String(att.claim_content_hash || '') !== claimHashes.get(cid)) continue;
+        if (allowedRoles.size && !allowedRoles.has(String(att.actor_role || ''))) continue;
+        if (!String(att.actor_id || '').trim()) continue;
+        validAtt.push(att);
+      }
+      fieldOut.attestation_required = !!spec.attestation_required;
+      fieldOut.attestation_count = validAtt.length;
+      fieldOut.attestation_actor_ids = Array.from(new Set(
+        validAtt.map((a) => String(a.actor_id || '')),
+      )).sort(compareCodePoints);
+      fieldOut.attestation_satisfied = validAtt.length > 0;
+    }
+    expectedFields.push(fieldOut);
+    fieldStates.push([key, state, value]);
+    if (isConflict) {
+      expectedConflicts.push({
+        conflict_id: conflictId,
+        field_key: key,
+        label: spec.label,
+        signature,
+        claim_ids: claimIds,
+        distinct_values: distinctValues,
+        status: EVIDENCE_OUTCOMES.has(state) ? state : 'open',
+        adjudication_id: adjudicationId,
+        chosen_normalized_value: effective ? value : null,
+      });
+    }
+  }
+
+  const missingRequired = expectedFields
+    .filter((f) => f.required && f.claim_count === 0)
+    .map((f) => f.key)
+    .sort(compareCodePoints);
+  const hasAttestationContract = Array.from(specs.values()).some((spec) => (
+    Object.prototype.hasOwnProperty.call(spec, 'attester_roles')
+    || Object.prototype.hasOwnProperty.call(spec, 'attestation_required')
+  ));
+  const missingAttestations = hasAttestationContract ? expectedFields
+    .filter((f) => f.attestation_required && f.claim_count > 0 && !f.attestation_satisfied)
+    .map((f) => f.key)
+    .sort(compareCodePoints) : [];
+  const openConflicts = expectedConflicts.filter((c) => c.status === 'open').length;
+  const resolvedConflicts = expectedConflicts.filter((c) => c.status === 'resolved').length;
+  const uncertainFields = expectedFields
+    .filter((f) => f.state === 'uncertain').map((f) => f.key).sort(compareCodePoints);
+  const flaggedFields = expectedFields
+    .filter((f) => f.state === 'flagged').map((f) => f.key).sort(compareCodePoints);
+  const resolvedFields = expectedFields
+    .filter((f) => f.state === 'resolved').map((f) => f.key).sort(compareCodePoints);
+  const hasGaps = !!(missingRequired.length || missingAttestations.length
+    || openConflicts || uncertainFields.length || flaggedFields.length);
+  const expectedReadiness = {
+    declared_fields: expectedFields.length,
+    present_fields: expectedFields.filter((f) => f.claim_count > 0).length,
+    missing_required: missingRequired,
+    conflict_count: expectedConflicts.length,
+    open_conflicts: openConflicts,
+    resolved_conflicts: resolvedConflicts,
+    uncertain_fields: uncertainFields,
+    flagged_fields: flaggedFields,
+    resolved_fields: resolvedFields,
+    has_required_gaps: !!(missingRequired.length || missingAttestations.length),
+    has_open_conflicts: openConflicts > 0,
+    status: hasGaps ? 'gaps_open' : 'no_open_gaps',
+    statement: EVIDENCE_STATEMENT,
+  };
+  if (hasAttestationContract) {
+    expectedReadiness.missing_attestations = missingAttestations;
+    expectedReadiness.has_missing_attestations = missingAttestations.length > 0;
+  }
+  if (await canonicalHash(expectedFields) !== await canonicalHash(block.fields)) {
+    fail('evidence_reconciliation.fields', 'field states do not match the signed claims and adjudications');
+  }
+  if (await canonicalHash(expectedConflicts) !== await canonicalHash(block.conflicts)) {
+    fail('evidence_reconciliation.conflicts', 'conflict register does not match the signed claims');
+  }
+  if (await canonicalHash(expectedReadiness) !== await canonicalHash(block.readiness)) {
+    fail('evidence_reconciliation.readiness', 'readiness summary does not match the signed claims');
+  }
+  const stateHashPayload = {
+    schema_hash: block.schema_hash,
+    claim_hashes: claims.map((c) => String(c.content_hash || '')).sort(compareCodePoints),
+    adjudication_hashes: adjudications.map((a) => String(a.content_hash || '')).sort(compareCodePoints),
+    field_states: fieldStates,
+  };
+  if (claimAttestations.length) {
+    stateHashPayload.claim_attestation_hashes = claimAttestations
+      .map((a) => String(a.content_hash || '')).sort(compareCodePoints);
+  }
+  const expectedStateHash = await canonicalHash(stateHashPayload);
+  if (expectedStateHash !== block.state_hash) {
+    fail('evidence_reconciliation.state_hash', 'evidence state hash does not match the signed block');
+  }
+  const att = block.attestation;
+  if (att !== null && att !== undefined) {
+    if (typeof att !== 'object' || Array.isArray(att)) {
+      fail('evidence_reconciliation.attestation', 'attestation must be an object');
+    }
+    const attDoc = {
+      attestation_id: att.attestation_id === undefined ? null : att.attestation_id,
+      pack_id: att.pack_id === undefined ? null : att.pack_id,
+      schema_hash: att.schema_hash === undefined ? null : att.schema_hash,
+      state_hash: att.state_hash === undefined ? null : att.state_hash,
+      actor_id: att.actor_id === undefined ? null : att.actor_id,
+      note: att.note === undefined ? null : att.note,
+      snapshot: att.snapshot === undefined ? null : att.snapshot,
+      attested_at: att.attested_at === undefined ? null : att.attested_at,
+    };
+    if (await canonicalHash(attDoc) !== att.content_hash) {
+      fail('evidence_reconciliation.attestation', 'attestation does not hash to its content_hash');
+    }
+    if (att.schema_hash !== block.schema_hash) {
+      fail('evidence_reconciliation.attestation', 'attestation schema hash does not match the block');
+    }
+    if (att.state_hash !== expectedStateHash) {
+      fail('evidence_reconciliation.attestation', 'attestation is stale for the bound evidence state');
+    }
+    if (att.pack_id !== (block.pack_id || '')) {
+      fail('evidence_reconciliation.attestation', 'attestation pack id does not match the block');
+    }
+    if (!String(att.note || '').trim()) {
+      fail('evidence_reconciliation.attestation', 'attestation note must be non-empty');
+    }
+    if (!String(att.actor_id || '').trim()) {
+      fail('evidence_reconciliation.attestation', 'attestation actor_id must be non-empty');
+    }
+    const expectedSnapshot = {
+      schema_hash: block.schema_hash,
+      state_hash: expectedStateHash,
+      declared_fields: expectedReadiness.declared_fields,
+      present_fields: expectedReadiness.present_fields,
+      missing_required: expectedReadiness.missing_required.slice(),
+      conflict_count: expectedReadiness.conflict_count,
+      open_conflicts: expectedReadiness.open_conflicts,
+      uncertain_fields: expectedReadiness.uncertain_fields.slice(),
+      flagged_fields: expectedReadiness.flagged_fields.slice(),
+      status: expectedReadiness.status,
+    };
+    if (Object.prototype.hasOwnProperty.call(expectedReadiness, 'missing_attestations')) {
+      expectedSnapshot.missing_attestations = expectedReadiness.missing_attestations.slice();
+    }
+    if (await canonicalHash(expectedSnapshot) !== await canonicalHash(att.snapshot)) {
+      fail('evidence_reconciliation.attestation', 'attestation snapshot does not match the bound state');
+    }
+  } else if (schema.require_attestation) {
+    fail('evidence_reconciliation.attestation', 'this pack requires a current evidence-readiness attestation');
+  }
+  passed.push('evidence_reconciliation');
+}
+
+async function verifyReceipt(receipt, anchor, options = {}) {
+  const passed = [];
+  const skipped = [];
+  try {
+    if (!receipt || receipt.schema_version !== 'cdr.v1') {
+      fail('Schema version', "expected 'cdr.v1'");
+    }
+    const cdo = receipt.cdo_payload || {};
+    const signedSigReq = cdo.signature_requirements || {};
+    const signedRequiresAnchor = signedSigReq.policy_require_anchor === true;
+    if ((options.requireAnchor || signedRequiresAnchor) && !anchor) {
+      fail('Signer anchor', 'an anchor is required by policy');
+    }
+    const cdoVersion = cdo.schema_version;
+    if (cdoVersion !== 'cdo.v1' && cdoVersion !== 'cdo.v2') {
+      fail('CDO schema version', "expected 'cdo.v1' or 'cdo.v2'");
+    }
+    if (cdoVersion === 'cdo.v2') {
+      const sigReq = cdo.signature_requirements;
+      if (!sigReq || typeof sigReq !== 'object') {
+        fail('signature_requirements', 'cdo.v2 requires the block');
+      }
+      if (!['signature_requirements.v1', 'signature_requirements.v2'].includes(sigReq.schema_version)) {
+        fail('signature_requirements.schema_version', 'expected signature_requirements.v1 or .v2');
+      }
+      for (const field of ['actor_id', 'key_id', 'public_key_sha256', 'algorithm', 'attestation_claim', 'policy_version']) {
+        if (!sigReq[field]) fail(`signature_requirements.${field}`, 'the field is missing');
+      }
+      // G1: the suite is explicit. This browser verifier implements
+      // Ed25519 only; a PQ suite fails closed here rather than being
+      // silently treated as Ed25519. Use the Python verifier for G1 PQ.
+      if (sigReq.schema_version === 'signature_requirements.v2') {
+        const suite = String(sigReq.suite || '').toLowerCase();
+        if (suite !== 'ed25519') {
+          fail('signature_requirements.suite', `suite ${suite || '(missing)'} is not supported by this verifier`);
+        }
+        if (String(sigReq.algorithm || '').toLowerCase() !== 'ed25519'
+            || sigReq.param_set !== 'ed25519'
+            || sigReq.prehash !== 'sha256'
+            || sigReq.signed_message !== 'cdo_hash') {
+          fail('signature_requirements.suite', 'suite parameters do not match ed25519');
+        }
+        if (sigReq.context !== null && sigReq.context !== undefined) {
+          fail('signature_requirements.context', 'ed25519 must not declare a context');
+        }
+      }
+      if (sigReq.attestation_claim !== 'chair_signed') {
+        fail('signature_requirements.attestation_claim', "expected 'chair_signed'");
+      }
+      const chairForReq = receipt.chair || {};
+      if (sigReq.actor_id !== chairForReq.actor_id) {
+        fail('signature_requirements.actor_id', 'does not match the receipt chair');
+      }
+      if (sigReq.key_id !== chairForReq.key_id) {
+        fail('signature_requirements.key_id', 'does not match the receipt key');
+      }
+      const sigAlg = String(chairForReq.signature_algorithm || 'ed25519').toLowerCase();
+      if (String(sigReq.algorithm).toLowerCase() !== sigAlg) {
+        fail('signature_requirements.algorithm', 'does not match the receipt signature algorithm');
+      }
+      let pubDigest;
+      try {
+        pubDigest = await sha256HexBytes(b64ToBytes(chairForReq.public_key_b64 || ''));
+      } catch (e) {
+        fail('signature_requirements.public_key_sha256', 'the receipt public key is not valid base64');
+      }
+      if (sigReq.public_key_sha256 !== pubDigest) {
+        fail('signature_requirements.public_key_sha256', 'does not match the receipt public key');
+      }
+      passed.push('Signature requirements');
+    }
+    passed.push('Schema version');
+
+    const canonicalStr = receipt.cdo_payload_canonical;
+    if (typeof canonicalStr !== 'string') {
+      fail('CDO canonicalization',
+        'legacy record without cdo_payload_canonical; use the Python verifier');
+    }
+    if (!SUPPORTED_CANONICALIZATIONS.has(receipt.cdo_payload_canonicalization)) {
+      fail('CDO canonicalization', 'unsupported or missing cdo_payload_canonicalization');
+    }
+    const cdoHash = await sha256Hex(canonicalStr);
+    if (typeof canonicalStr === 'string') {
+      // The canonical string is what was signed; `cdo` is what every
+      // downstream check reads. They must describe the same object.
+      let parsed;
+      try { parsed = JSON.parse(canonicalStr); }
+      catch { fail('CDO hash', 'cdo_payload_canonical is not valid JSON'); }
+      if (canonicalize(parsed) !== canonicalize(cdo)) {
+        fail('CDO hash', 'cdo_payload does not match cdo_payload_canonical');
+      }
+    }
+    if (cdoHash !== receipt.cdo_hash) fail('CDO hash', 'recomputed hash does not match receipt');
+    passed.push('CDO hash');
+
+    // Environment binding: the top-level, CDO and signed system extension
+    // must not disagree. One authoritative source per field is the rule.
+    const envValues = new Set([
+      receipt.environment_id,
+      ((cdo.environment || {}).environment_id),
+      ((((receipt.system_receipt || {}).body || {}).extensions || {}).environment_id),
+    ].filter((v) => v !== undefined && v !== null && v !== ''));
+    if (envValues.size > 1) {
+      fail('Environment binding',
+        'environment ids disagree: ' + Array.from(envValues).sort().join(', '));
+    }
+    passed.push('Environment binding');
+
+    // Optional pack-declared evidence reconciliation block. Legacy records
+    // without it verify unchanged; when present every claim, conflict,
+    // adjudication, readiness gap and attestation is recomputed.
+    if (cdo.evidence_reconciliation !== undefined && cdo.evidence_reconciliation !== null) {
+      await verifyEvidenceReconciliation(cdo.evidence_reconciliation, passed);
+    }
+
+    const ks = cdo.knowledge_state || {};
+    const entries = ks.entries || [];
+    if (ks.snapshot_hash || entries.length) {
+      const tuples = entries.filter((e) => e && typeof e === 'object').map((e) => [
+        String(e.kind || ''), String(e.source || ''),
+        String(e.version || ''), String(e.content_hash || ''),
+      ]).sort();
+      if ((await canonicalHash(tuples)) !== (ks.snapshot_hash || '')) {
+        fail('knowledge_state.snapshot_hash', "the entries' hash does not match the claimed snapshot");
+      }
+      passed.push('knowledge_state.snapshot_hash');
+
+      for (const e of entries) {
+        if (!e || typeof e !== 'object') continue;
+        const kind = String(e.kind || '');
+        if (kind && !KINDS.has(kind)) fail('knowledge_state.entry.kind', `entry kind ${kind} is not a known evidence kind`);
+        const meta = e.metadata || {};
+        const auth = String(meta.authority || '');
+        if (auth && !AUTHORITIES.has(auth)) fail('knowledge_state.entry.authority', `entry authority ${auth} is not one of the five`);
+        validateEvidenceAuthorityFields({
+          authority: meta.authority || null,
+          scope: meta.scope || null,
+          intakeClass: meta.intake_class,
+          subtype: meta.kind_subtype || meta.subtype,
+          evidenceKind: meta.evidence_kind,
+          authoritySource: meta.authority_source,
+          check: 'knowledge_state.entry.evidence_authority',
+        });
+        const ch = String(e.content_hash || '');
+        if (EVIDENCE_KINDS.has(kind) && ch.length !== 64) {
+          fail('knowledge_state.entry.content_hash', 'a evidence entry must carry a sha256 content_hash');
+        }
+        if (meta.content && EVIDENCE_KINDS.has(kind)) {
+          const computed = await sha256Hex(String(meta.content));
+          if (computed !== ch) fail('knowledge_state.entry.content_hash', 'entry content hashes to a different value');
+        }
+        // Ontology assertions carry assertion_hash as content_hash.
+        // Validate it is a well-formed sha256; no raw content verification.
+        if (kind === 'ontology_assertion' && ch) {
+          if (!isSha256Hex(ch)) {
+            fail('knowledge_state.entry.content_hash',
+              'an ontology_assertion entry must carry a sha256 assertion_hash');
+          }
+        }
+      }
+      passed.push('knowledge_state.entries');
+
+      // ADR 0065: optional external-resource envelope check. Historical
+      // receipts without the field verify exactly as before.
+      const claimedExt = ks.external_state_hash;
+      if (claimedExt) {
+        const extTuples = entries
+          .filter(e => e && typeof e === 'object' &&
+            String((e.metadata || {}).ref_kind || '') === 'external_resource')
+          .map(e => {
+            const m = e.metadata || {};
+            return [
+              String(m.resource_type || ''), String(m.resource_id || ''),
+              String(m.revision || ''), String(m.asserted_at || ''),
+              String(m.actor_id || ''), String(m.source_url || ''),
+              String(e.version || ''), String(e.content_hash || ''),
+            ];
+          })
+          .sort();
+        if (await canonicalHash(extTuples) !== claimedExt) {
+          fail('knowledge_state.external_state_hash',
+            'the external-resource envelope does not match the signed hash');
+        }
+        passed.push('knowledge_state.external_state_hash');
+      }
+
+      // ADR 0067: optional presentation-state checks. Historical receipts
+      // without the field verify as before.
+      const pres = cdo.presentation_state;
+      if (pres) {
+        const exposure = new Set(['PRIORITY', 'PRESENCE', 'CATEGORICAL', 'LOCALIZATION',
+          'QUANTITATIVE', 'NARRATIVE', 'DIRECTIVE', 'AGENTIC']);
+        const independence = new Set(['UNEXPOSED', 'INDIRECTLY_EXPOSED',
+          'DIRECTLY_EXPOSED', 'POST_ACTION']);
+        const cls = String(pres.exposure_class || '');
+        const ind = String(pres.independence_class || '');
+        if (cls && !exposure.has(cls)) fail('presentation_state.exposure_class', `unknown exposure class ${cls}`);
+        if (!independence.has(ind)) fail('presentation_state.independence_class', `unknown independence class ${ind}`);
+        if (ind === 'UNEXPOSED' && (pres.presented_at || pres.context_signal)) {
+          fail('presentation_state.independence_class', 'UNEXPOSED cannot carry a presentation or context signal');
+        }
+        if (ind === 'DIRECTLY_EXPOSED' && !pres.presented_at) {
+          fail('presentation_state.independence_class', 'DIRECTLY_EXPOSED requires presented_at');
+        }
+        passed.push('presentation_state');
+      }
+
+      // Connectivity declaration — optional additive check. Legacy receipts
+      // and the frozen 16-check kit carry no field and verify as before.
+      const conn = cdo.connectivity;
+      if (conn) {
+        const modes = new Set(['air_gapped', 'hybrid']);
+        if (conn.schema_version !== 'connectivity.v1') fail('connectivity.schema_version', 'expected connectivity.v1');
+        if (!modes.has(conn.mode)) fail('connectivity.mode', `unknown connectivity mode ${conn.mode}`);
+        if (!modes.has(conn.policy_ceiling)) fail('connectivity.policy_ceiling', `unknown ceiling ${conn.policy_ceiling}`);
+        if (conn.mode === 'hybrid' && conn.policy_ceiling !== 'hybrid') fail('connectivity.mode', 'hybrid exceeds policy ceiling');
+        if (!Array.isArray(conn.not_claimed) || !conn.not_claimed.every(x => typeof x === 'string')) {
+          fail('connectivity.not_claimed', 'expected a list of strings');
+        }
+        passed.push('connectivity');
+      }
+
+      // Insurance decision projection — optional additive check. Historical
+      // receipts and the frozen 16-check kit carry no field and verify as before.
+      const ins = cdo.insurance;
+      if (ins) {
+        if (ins.schema_version !== 'insurance.v1') fail('insurance.schema_version', 'expected insurance.v1');
+        if (ins.decision_type !== null && !['underwriting', 'claims', 'renewal', 'prior_authorization'].includes(ins.decision_type)) {
+          fail('insurance.decision_type', `unknown decision type ${ins.decision_type}`);
+        }
+        if (!Array.isArray(ins.not_claimed) || !ins.not_claimed.every(x => typeof x === 'string')) {
+          fail('insurance.not_claimed', 'expected a list of strings');
+        }
+        passed.push('insurance');
+      }
+
+      // Decision links — optional additive check (ADR 0072). The block
+      // carries the pack's declared relations and target hashes. Target
+      // existence is a bundle-level check, not a per-record one.
+      const _linksReq = verifierRequirements(cdo);
+      const linksBlock = cdo.decision_links;
+      const _hasLinksBlock = !!linksBlock && (
+        typeof linksBlock !== 'object' || Object.keys(linksBlock).length > 0
+      );
+      if (_linksReq.decision_links_required && !_hasLinksBlock) {
+        fail('decision_links.required', 'this pack requires signed decision links; none are present');
+      }
+      if (_hasLinksBlock) {
+        if (typeof linksBlock !== 'object' || Array.isArray(linksBlock)) {
+          fail('decision_links', 'expected an object');
+        }
+        if (linksBlock.schema_version !== 'decision_links.v1') {
+          fail('decision_links.schema_version', 'expected decision_links.v1');
+        }
+        const relations = linksBlock.relations;
+        if (!Array.isArray(relations) || relations.length === 0) {
+          fail('decision_links.relations', 'expected a non-empty list');
+        }
+        const maxLinks = Number(linksBlock.max_links || 10);
+        if (!Number.isInteger(maxLinks) || maxLinks < 1 || maxLinks > 50) {
+          fail('decision_links.max_links', 'must be between 1 and 50');
+        }
+        const links = linksBlock.links;
+        if (!Array.isArray(links)) {
+          fail('decision_links.links', 'expected a list');
+        }
+        if (links.length > maxLinks) {
+          fail('decision_links.links', 'more links than max_links');
+        }
+        const seenTargets = new Set();
+        for (const link of links) {
+          if (typeof link !== 'object' || link === null || Array.isArray(link)) {
+            fail('decision_links.links', 'expected link objects');
+          }
+          const target = link.target_cdo_hash;
+          if (typeof target !== 'string' || !/^[0-9a-f]{64}$/i.test(target)) {
+            fail('decision_links.target', 'expected a sha256 hex digest');
+          }
+          if (seenTargets.has(target)) {
+            fail('decision_links.target', 'duplicate target');
+          }
+          seenTargets.add(target);
+          if (!relations.includes(link.relation)) {
+            fail('decision_links.relation', 'relation is not declared');
+          }
+        }
+        passed.push('decision_links');
+      }
+
+      // Attribution — optional additive check. Packs, case authorization
+      // and the authority/mandate behind the actor. Legacy records carry none.
+      const _attrReq = verifierRequirements(cdo);
+      const attr = cdo.attribution;
+      if (_attrReq.attribution_required && !attr) {
+        fail('attribution.required', 'this pack requires signed attribution; none is present');
+      }
+      if (attr) {
+        if (attr.schema_version !== 'attribution.v1') fail('attribution.schema_version', 'expected attribution.v1');
+        if (!Array.isArray(attr.packs) || attr.packs.length === 0) {
+          fail('attribution.packs', 'expected a non-empty pack list');
+        } else {
+          for (const pack of attr.packs) {
+            if (!pack || typeof pack.pack_id !== 'string' || !pack.pack_id) {
+              fail('attribution.packs', 'each pack needs a pack_id');
+            }
+          }
+        }
+        const caseAuth = attr.case_authorization || {};
+        const mismatch = attr.mismatch || {};
+        if (mismatch.detected && caseAuth.complete) {
+          fail('attribution.mismatch', `unauthorized packs: ${(mismatch.unauthorized_packs || []).join(', ')}`);
+        }
+        const auth = attr.authority || {};
+        if (_attrReq.mandate_required && auth.status !== 'recorded') {
+          fail('attribution.mandate', 'this pack requires a recorded mandate; none is present');
+        }
+        if (auth.status === 'recorded') {
+          const mandate = auth.mandate;
+          if (!mandate || typeof mandate !== 'object') {
+            fail('attribution.mandate', 'recorded authority has no mandate envelope');
+          } else {
+            if (await canonicalHash(mandate.payload || {}) !== mandate.payload_hash) {
+              fail('attribution.mandate', 'mandate payload hash does not match');
+            }
+            if (await canonicalHash(mandate) !== auth.mandate_hash) {
+              fail('attribution.mandate', 'bound mandate hash does not match');
+            }
+            const sig = mandate.signature || '';
+            if (!sig.startsWith('ed25519:')) {
+              fail('attribution.mandate', 'missing mandate signature');
+            } else {
+              await verifyEd25519(
+                mandate.signer_public_key || '',
+                b64ToBytes(sig.slice(8)),
+                hexToBytes(mandate.payload_hash),
+                'attribution.mandate',
+              );
+            }
+          }
+        }
+        passed.push('attribution');
+      }
+
+      // Completeness attestation — optional, additive. Absence verifies as before.
+      const comp = ks.completeness_attestation;
+      if (comp) {
+        const universe = ks.declared_universe || {};
+        if (!universe || !Object.keys(universe).length) {
+          fail('completeness_attestation', 'attestation present but declared universe is missing');
+        } else if (await canonicalHash(universe) !== comp.declared_universe_hash) {
+          fail('completeness_attestation', 'declared universe changed after attestation');
+        }
+        const actual = [...new Set(entries
+          .filter(e => e && e.kind && ['case_document','policy','clinical_record',
+            'guideline','precedent','context'].includes(e.kind))
+          .map(e => String((e.metadata || {}).ref_id || e.source || ''))
+          .filter(Boolean))].sort();
+        if (JSON.stringify(comp.sequence) !== JSON.stringify(actual)) {
+          fail('completeness_attestation', 'attested sequence does not match the sealed entries');
+        }
+        const expected = new Set((universe.expected_refs || []).map(String));
+        const missing = [...expected].filter(x => !actual.includes(x));
+        if (missing.length) {
+          fail('completeness_attestation', 'missing evidence: ' + missing.slice(0, 5).join(', '));
+        }
+        if (!comp.terminal_marker) fail('completeness_attestation', 'no terminal marker');
+        passed.push('completeness_attestation');
+      }
+
+      // 2a-ii. Local evidence (L1) — Merkle chain and companion signature
+      let localSeen = 0;
+      let ocrSeen = 0;
+      for (const e of entries) {
+        const le = (((e || {}).metadata || {}).local_evidence) || {};
+        if (!le || !Object.keys(le).length) continue;
+        localSeen += 1;
+        if (le.schema_version !== 'pv-local-evidence.v1') fail('Local evidence', 'unsupported schema');
+        const hashes = le.chunk_hashes || [];
+        // The entry's top-level content_hash must be the L1 range hash.
+        if ((e.content_hash || '') !== le.range_hash) {
+          fail('Local evidence', 'entry content hash does not match L1 range hash');
+        }
+        const root = await merkleRoot(hashes);
+        if (root !== le.canonical_root) fail('Local evidence', 'canonical root mismatch');
+        const idx = Number.isInteger(le.chunk_index) ? le.chunk_index : 0;
+        if (idx < 0 || idx >= hashes.length) fail('Local evidence', 'chunk_index is out of range');
+        if (!await verifyInclusion(hashes[idx], le.inclusion_proof || [], le.canonical_root || '')) {
+          fail('Local evidence', 'Merkle inclusion proof failed');
+        }
+        if (!String(le.signature || '').startsWith('ed25519:')) {
+          fail('Local evidence', 'missing companion signature');
+        }
+        if (le.proof_class === 'ocr') {
+          ocrSeen += 1;
+          // OCR is a distinct, engine-dependent proof class. Never present
+          // it as byte-derivable deterministic extraction.
+          if (le.deterministic !== false) fail('OCR evidence', 'OCR proof must declare deterministic=false');
+          if (!le.engine_binary_hash || !le.language_data_hash || le.language_data_hash === 'not-pinned') {
+            fail('OCR evidence', 'OCR engine or weights are not pinned');
+          }
+        }
+      }
+      if (localSeen) passed.push(`Local evidence (${localSeen} L1 proof(s))`);
+      if (ocrSeen) {
+        passed.push(`OCR evidence (${ocrSeen} proof(s), engine/weights pinned; non-deterministic — not byte-derivable)`);
+      }
+
+      for (const e of entries) {
+        if (!e || typeof e !== 'object') continue;
+        if (!AVAIL.has(e.availability)) fail('Provenance completeness', `unknown availability ${e.availability}`);
+      }
+      const u = ks.declared_universe;
+      if (u && Number(u.retrieved_count || 0) > Number(u.available_count || 0)) {
+        fail('Provenance completeness', 'retrieved_count > available_count');
+      }
+      passed.push('Provenance completeness');
+    }
+
+    const consent = cdo.consent || {};
+    if (consent.ref_kind === 'fhir_consent') {
+      // Only an active consent can ground a decision. A blacklist of
+      // bad values failed open on expired, null, or misspelled statuses.
+      if (consent.status_at_decision !== 'active') {
+        fail('Consent', `consent status at decision was ${consent.status_at_decision}`);
+      }
+      passed.push(consent.ref_hash ? 'Consent reference (unresolved)' : 'Consent reference');
+    } else {
+      passed.push('Consent (pack basis)');
+    }
+
+    const att = receipt.attestation || {};
+    if (cdoHash !== att.signed_payload_hash) fail('Attestation signed payload hash', 'CDO hash != signed_payload_hash');
+    passed.push('Attestation signed payload hash');
+
+    const chair = receipt.chair || {};
+    if (!chair.public_key_b64 || !att.signature_b64) fail('Ed25519 signature', 'missing public_key_b64 or signature_b64');
+    await verifyEd25519(chair.public_key_b64, b64ToBytes(att.signature_b64), hexToBytes(cdoHash), 'Ed25519 signature');
+    passed.push('Ed25519 signature');
+    if (receipt.archive_countersignature) {
+      skipped.push('Archive countersignature (use the Python verifier for the PQ check)');
+    } else {
+      skipped.push('Archive countersignature (absent)');
+    }
+    if (receipt.pq_co_signature) {
+      fail('PQ co-signature', 'this verifier cannot check ML-DSA; use the Python verifier');
+    }
+    {
+      const sigReqForPq = (cdo.signature_requirements || {});
+      const policyMode = String(sigReqForPq.policy_mode || 'classical').toLowerCase();
+      if (!receipt.pq_co_signature && policyMode === 'hybrid') {
+        fail('PQ co-signature', 'hybrid policy requires an institution ML-DSA co-signature');
+      }
+      if (!receipt.pq_co_signature) skipped.push('PQ co-signature (absent)');
+    }
+    verifySignerAnchor(receipt, anchor, passed, skipped);
+
+    // 4a. Audio manifest (ADR 0032 §8)
+    const sysBody = (receipt.system_receipt || {}).body || {};
+    const audioClaim = (((sysBody.extensions || {}).audio_manifest_hash));
+    const audioManifest = receipt.audio_manifest || null;
+    if (!audioClaim) {
+      skipped.push('Audio manifest (none bound at signing)');
+    } else {
+      if (!audioManifest) fail('Audio manifest', 'the receipt binds audio but no manifest was supplied');
+      const payload = audioManifest.payload || {};
+      if ((await canonicalHash(payload)) !== audioManifest.content_hash) {
+        fail('Audio manifest', 'manifest payload does not hash to its content_hash');
+      }
+      if (audioManifest.content_hash !== audioClaim) {
+        fail('Audio manifest', 'manifest hash does not match the signed receipt binding');
+      }
+      if (payload.captures !== undefined && !Array.isArray(payload.captures)) {
+        fail('Audio manifest', 'captures is not an array');
+      }
+      let segments = [];
+      for (const cap of (payload.captures || [])) {
+        if (!cap || !Array.isArray(cap.segments)) {
+          fail('Audio manifest', 'a capture is missing its segments array');
+        }
+        segments = segments.concat(cap.segments);
+      }
+      for (const seg of segments) {
+        if (!seg.audio_hash || String(seg.audio_hash).length !== 64) {
+          fail('Audio manifest', 'a segment is missing its sha256 audio_hash');
+        }
+        if (!['client', 'diarized', 'unknown'].includes(seg.attribution_provenance)) {
+          fail('Audio manifest', 'a segment has invalid attribution provenance');
+        }
+      }
+      passed.push('Audio manifest');
+    }
+
+    await verifySystemBindings(receipt, cdoHash, passed, skipped);
+    verifyExecutionEvidence(cdo, passed, skipped);
+
+    const requirements = verifierRequirements(cdo);
+    const transcript = receipt.transcript || null;
+    if (!transcript && requirements.transcript_required) fail('Transcript hash', 'pack requires a transcript but the receipt carries none');
+    if (!transcript) {
+      skipped.push('Transcript hash (absent; not required by pack)');
+      skipped.push('Transcript binding (absent; not required by pack)');
+    } else {
+      const tHash = await canonicalHash(transcript.payload || {});
+      if (tHash !== transcript.content_hash) fail('Transcript hash', 'recomputed transcript hash does not match the receipt');
+      passed.push('Transcript hash');
+      const cdoDelib = cdo.human_deliberation || {};
+      if (cdoDelib.transcript_hash && cdoDelib.transcript_hash !== tHash) {
+        fail('Transcript binding', 'transcript hash does not match the CDO binding');
+      }
+      passed.push('Transcript binding');
+    }
+
+    const aiRec = cdo.ai_recommendation || {};
+    const aiPresent = Object.keys(aiRec).length > 0;
+    const policiesPresent = Array.isArray(aiRec.policies) ? aiRec.policies.length > 0 : !!aiRec.policies;
+    if (requirements.ai_policies_required && aiPresent && !policiesPresent) {
+      fail('AI policies', 'pack requires AI policies but none are recorded');
+    }
+    if (policiesPresent || (requirements.pre_ai_plan_required && aiPresent)) {
+      const pac = cdo.pre_ai_commitment;
+      const pai = cdo.pre_ai_assessment;
+      if (!pac || !pai) fail('Pre-AI commitment', 'CDO carries AI policies but no pre-AI commitment');
+      const planStr = canonicalize({
+        plan_text: pai.plan_text,
+        plan_structured: pai.plan_structured || {},
+      });
+      const expected = await sha256Hex(planStr);
+      if (pac.plan_hash !== expected) fail('Pre-AI commitment', 'plan_hash does not match recomputed hash');
+      const committed = pac.committed_at;
+      const captured = (cdo.knowledge_state || {}).captured_at;
+      if (committed && captured && committed >= captured) {
+        fail('Pre-AI commitment', 'committed_at does not precede knowledge_state.captured_at');
+      }
+      passed.push('Pre-AI commitment');
+    } else {
+      skipped.push(requirements.pre_ai_plan_required
+        ? 'Pre-AI commitment (no AI participation; requirement not applicable)'
+        : 'Pre-AI commitment (no AI policies; not required by pack)');
+    }
+
+    const record = receipt.record || null;
+    if (record) {
+      const rCanonical = record.payload_canonical;
+      const rHash = typeof rCanonical === 'string'
+        ? await sha256Hex(rCanonical)
+        : await canonicalHash(record.payload || {});
+      if (rHash !== record.content_hash) fail('Record hash', 'recomputed record hash does not match the receipt');
+      if (typeof rCanonical === 'string') {
+        let fromCanon;
+        try { fromCanon = JSON.parse(rCanonical); }
+        catch { fail('Record hash', 'payload_canonical is not valid JSON'); }
+        if (canonicalize(fromCanon) !== canonicalize(record.payload || {})) {
+          fail('Record hash', 'record.payload does not match record.payload_canonical');
+        }
+      }
+      passed.push('Record hash');
+
+      if (record.payload !== undefined && record.payload !== null) {
+        if (canonicalize(record.payload) !== canonicalize(cdo)) {
+          fail('Record binding', 'record.payload does not match cdo_payload');
+        }
+        passed.push('Record binding');
+      }
+    }
+
+    const vc = receipt.version_chain || cdo.version_chain || {};
+    if (vc.version === 1 && vc.prior_cdo_hash !== null && vc.prior_cdo_hash !== undefined) {
+      fail('Version chain', 'version 1 must have prior_cdo_hash == null');
+    }
+    if (vc.version && vc.version > 1 && !vc.prior_cdo_hash) {
+      fail('Version chain', 'version > 1 must have a prior_cdo_hash');
+    }
+    passed.push('Version chain');
+
+    const attestedAt = att.attested_at;
+    if (!attestedAt) fail('Attestation timestamp', 'attestation.attested_at is missing from the CDR');
+    const attestedMs = parseIsoMillis(attestedAt);
+    if (attestedMs === null) fail('Attestation timestamp', 'attestation.attested_at is not ISO 8601');
+    const decidedAt = ((cdo.human_decision || {}).decided_at);
+    if (decidedAt) {
+      const decidedMs = parseIsoMillis(decidedAt);
+      if (decidedMs === null) fail('Attestation timestamp', 'human_decision.decided_at is not ISO 8601');
+      if (attestedMs < decidedMs) fail('Attestation timestamp', 'attested_at is before decided_at');
+    }
+    passed.push('Attestation timestamp');
+
+    const provenance = cdo.ai_provenance || {};
+    if (Object.keys(provenance).length) {
+      const nodes = provenance.nodes || [];
+      for (const n of nodes) {
+        if (!n.node_id || !n.kind) fail('AI provenance graph', 'node missing node_id or kind');
+        for (const field of ['system_prompt_hash', 'prompt_hash']) {
+          const value = n[field];
+          if (value && !isSha256Hex(value)) {
+            fail('AI provenance graph',
+              'node ' + n.node_id + ' ' + field + ' is not a 64-hex SHA-256');
+          }
+        }
+        const generatedAt = n.generated_at;
+        if (generatedAt) {
+          const generatedMs = parseIsoMillis(generatedAt);
+          if (generatedMs === null) {
+            fail('AI provenance graph',
+              'node ' + n.node_id + ' generated_at is not ISO 8601: ' + generatedAt);
+          }
+          const commitmentMs = parseIsoMillis(
+            ((cdo.pre_ai_commitment || {}).committed_at));
+          const capturedMs = parseIsoMillis(
+            ((cdo.knowledge_state || {}).captured_at));
+          if (commitmentMs !== null && generatedMs < commitmentMs) {
+            fail('AI provenance graph',
+              'node ' + n.node_id + ' generated_at is before pre_ai_commitment.committed_at');
+          }
+          if (capturedMs !== null && generatedMs < capturedMs) {
+            fail('AI provenance graph',
+              'node ' + n.node_id + ' generated_at is before knowledge_state.captured_at');
+          }
+          const attestedMs = parseIsoMillis(
+            ((receipt.attestation || {}).attested_at));
+          if (attestedMs !== null && generatedMs > attestedMs) {
+            fail('AI provenance graph',
+              'node ' + n.node_id + ' generated_at is after attestation');
+          }
+        }
+      }
+
+      const meta = cdo.metadata || {};
+      const aiRec = cdo.ai_recommendation || {};
+      const packHashes = [meta.pack_hash, aiRec.pack_hash].filter(Boolean);
+      for (const value of packHashes) {
+        if (!isSha256Hex(value)) {
+          fail('AI provenance graph',
+            'pack_hash ' + String(value).slice(0, 16) + '… is not a 64-hex SHA-256');
+        }
+      }
+      if (new Set(packHashes.map(String)).size > 1) {
+        fail('AI provenance graph',
+          'metadata.pack_hash and ai_recommendation.pack_hash disagree');
+      }
+      passed.push('AI provenance graph');
+    }
+
+    return { valid: true, passed, skipped, failure: null };
+  } catch (e) {
+    if (e instanceof VerifyFailure) {
+      return { valid: false, passed, skipped, failure: { check: e.check, reason: e.reason } };
+    }
+    return {
+      valid: false, passed, skipped,
+      failure: { check: 'Unexpected error', reason: String(e && e.message ? e.message : e) },
+    };
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// Adequacy & completeness review — ADVISORY, not part of the 16
+// integrity checks. These are deterministic review prompts over
+// the sealed document. They never change the integrity verdict.
+// ─────────────────────────────────────────────────────────────
+const THERAPY_CLASSES = {
+  targeted: ['targeted therapy', 'targeted', 'tki', 'osimertinib', 'egfr'],
+  cytotoxic: ['carboplatin', 'cisplatin', 'pemetrexed', 'chemotherapy', 'cytotoxic'],
+  immunotherapy: ['immunotherapy', 'pd-l1', 'pembrolizumab', 'checkpoint'],
+};
+
+function therapyClasses(text) {
+  const s = String(text == null ? '' : text).toLowerCase();
+  return Object.keys(THERAPY_CLASSES).filter(
+    (k) => THERAPY_CLASSES[k].some((token) => s.includes(token))
+  );
+}
+
+function matchedTherapyTokens(text) {
+  const s = String(text == null ? '' : text).toLowerCase();
+  const out = [];
+  for (const tokens of Object.values(THERAPY_CLASSES)) {
+    for (const token of tokens) {
+      if (s.includes(token) && out.indexOf(token) === -1) out.push(token);
+    }
+  }
+  return out;
+}
+
+function auditAdequacy(receipt) {
+  const cdo = (receipt && receipt.cdo_payload) || {};
+  const findings = [];
+  const add = (id, message) => { findings.push({ id: id, message: message }); };
+
+  const commitment = cdo.pre_ai_commitment || {};
+  const meta = commitment.metadata || {};
+  const structured = meta.plan_structured;
+  if (structured && typeof structured === 'object' &&
+      Object.keys(structured).length === 0 && meta.plan_hash) {
+    add('empty_structured_plan',
+      'Pre-AI commitment has a plan hash but an empty structured plan; the committed plan cannot be inspected offline.');
+  }
+
+  const content = ((cdo.human_decision || {}).content) || {};
+  const adopted = Array.isArray(content.adopted_items) ? content.adopted_items : [];
+  const details = content.decision_details || {};
+  const regimen = details.regimen || {};
+  const orderText = [regimen.name, regimen.intent, content.recommendation,
+    (details.structured_order || {}).fhir_code]
+    .filter((x) => x !== null && x !== undefined && x !== '')
+    .join(' ');
+
+  for (let i = 0; i < adopted.length; i++) {
+    const text = adopted[i].text || '';
+    const a = therapyClasses(text);
+    const o = therapyClasses(orderText);
+    if (a.length && o.length && a.every((c) => o.indexOf(c) === -1)) {
+      add('adopted_item_order_conflict',
+        'Adopted item "' + text + '" signals ' + a.join(', ') +
+        ' but the operative order names ' + o.join(', ') +
+        ' [' + matchedTherapyTokens(orderText).join(', ') + ']' +
+        ' — lexical contradiction for human review.');
+      break;
+    }
+  }
+
+  const rec = cdo.ai_recommendation || {};
+  const citesProposal = adopted.some(
+    (x) => x.ai_proposal_seq !== null && x.ai_proposal_seq !== undefined
+  );
+  if (citesProposal && (rec.content === null || rec.content === undefined || rec.content === '')) {
+    add('null_ai_content_with_adopted_citation',
+      'Adopted items cite AI proposal sequences, but the sealed AI recommendation content is null; the cited proposal cannot be inspected offline.');
+  }
+
+  if (adopted.length && adopted.every(
+    (x) => !Array.isArray(x.evidence_citations) || x.evidence_citations.length === 0
+  )) {
+    add('no_evidence_citations',
+      'Adopted items carry no evidence citations in the sealed record.');
+  }
+
+  const provenance = cdo.ai_provenance || {};
+  for (const node of (provenance.nodes || [])) {
+    if (!node || node.kind !== 'generative_model') continue;
+    const nodeId = node.node_id || '(unnamed)';
+    const missing = ['system_prompt_hash', 'prompt_hash']
+      .filter((field) => !node[field]);
+    if (missing.length) {
+      add('prompt_hashes_not_recorded',
+        'Generative node ' + nodeId + ' does not record ' + missing.join(', ') +
+        '; the exact prompt bytes cannot be checked offline.');
+    }
+    if (!node.generated_at) {
+      add('ai_provenance_timestamp_absent',
+        'Generative node ' + nodeId + ' carries no generated_at; the verifier ' +
+        'cannot order generation against the pre-AI commitment or the chair\'s attestation.');
+    }
+  }
+
+  const cdoMetadata = cdo.metadata || {};
+  const cdoAiRecommendation = cdo.ai_recommendation || {};
+  if (!(cdoMetadata.pack_hash || cdoAiRecommendation.pack_hash)) {
+    add('pack_hash_transitive',
+      'The CDO does not carry pack_hash directly; it is reachable only through ' +
+      'ai_bom_ref, which is not embedded in the CDR.');
+  }
+
+  return { findings: findings, reviewed: 4 };
+}
+
+function auditCompleteness(receipt) {
+  const cdo = (receipt && receipt.cdo_payload) || {};
+  const findings = [];
+  const add = (id, message) => { findings.push({ id: id, message: message }); };
+
+  const transcript = receipt.transcript || {};
+  const payload = transcript.payload || {};
+  const segments = Array.isArray(payload.segments) ? payload.segments : [];
+  const seqs = segments
+    .map((s) => s.seq)
+    .filter((n) => Number.isInteger(n))
+    .sort((a, b) => a - b);
+  if (seqs.length > 1) {
+    const gaps = [];
+    for (let i = 1; i < seqs.length; i++) {
+      if (seqs[i] !== seqs[i - 1] + 1) gaps.push(seqs[i - 1] + ' -> ' + seqs[i]);
+    }
+    if (gaps.length) {
+      add('transcript_sequence_gap',
+        'Transcript excerpt has a sequence gap: ' + gaps.join(', '));
+    }
+  }
+
+  const hasTerminal = segments.some((s) =>
+    (s.role === 'chair' || s.role === 'system') || s.event_type || s.decision
+  ) || !!receipt.outcome_receipt;
+  if (!hasTerminal) {
+    add('no_terminal_marker',
+      'No terminal marker in the sealed transcript excerpt; absence of later records cannot be excluded from this document alone.');
+  }
+
+  const auditKs = cdo.knowledge_state || {};
+  if (!auditKs.declared_universe) {
+    add('no_declared_universe',
+      'No declared universe of expected actions; completeness cannot be asserted.');
+  } else if (!auditKs.completeness_attestation) {
+    add('no_completeness_attestation',
+      'Declared universe present but no completeness attestation is bound to it.');
+  }
+
+  return { findings: findings, reviewed: 3 };
+}
+
+
+</script>
+
+<script>
+(function () {
+  const fileInput = document.getElementById('file');
+  const jsonBox = document.getElementById('json');
+  const runBtn = document.getElementById('run');
+  const result = document.getElementById('result');
+
+  fileInput.addEventListener('change', async () => {
+    const f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    jsonBox.value = await f.text();
+  });
+
+  const hasValue = (value) => {
+    if (value === null || value === undefined) return false;
+    if (typeof value === 'string') return value.trim().length > 0;
+    if (Array.isArray(value)) return value.length > 0;
+    if (typeof value === 'object') return Object.keys(value).length > 0;
+    return Boolean(value);
+  };
+
+  const shortHash = (value, n) => {
+    if (!value) return '';
+    const size = n || 20;
+    return value.length > size ? value.slice(0, size) + '…' : value;
+  };
+
+  const trustDimensions = (v, receipt) => {
+    const cdo = (receipt && receipt.cdo_payload) || {};
+    const passed = Array.isArray(v.passed) ? v.passed : [];
+    const skipped = Array.isArray(v.skipped) ? v.skipped : [];
+    const consent = cdo.consent || {};
+    const authority = (cdo.attribution && cdo.attribution.authority) || {};
+    const docMandate = receipt.mandate || {};
+    const attrMandate = authority.mandate;
+    const referencedDocument = consent.ref_id
+      ? String(consent.authority_ref_kind || consent.ref_kind || 'authority').replace(/[_-]+/g, ' ')
+        + ' · ' + String(consent.ref_id)
+      : null;
+    const signedMandateId = authority.mandate_id || docMandate.mandate_id
+      || (attrMandate && typeof attrMandate === 'object' && attrMandate.payload && attrMandate.payload.mandate_id)
+      || null;
+    const signedMandatePresent = Boolean(
+      docMandate.envelope
+      || (attrMandate && typeof attrMandate === 'object' && hasValue(attrMandate))
+      || (authority.status === 'recorded' && signedMandateId)
+    );
+    const signedMandateChecked = passed.includes('Signed mandate');
+    const trustAnchorVerified = Boolean(
+      signedMandatePresent && signedMandateChecked && passed.includes('Signer anchor')
+    );
+    const bounded = Boolean(consent.ref_id || consent.ref_hash || signedMandateId || authority.grant_id);
+    const missing = [];
+    if (!(cdo.pre_ai_commitment && (hasValue(cdo.pre_ai_commitment.plan_hash)
+      || hasValue(cdo.pre_ai_commitment.committed_at)
+      || hasValue((cdo.pre_ai_assessment || {}).plan_text)))) {
+      missing.push('pre-AI commitment');
+    }
+    if (!(Array.isArray((cdo.knowledge_state || {}).entries)
+      && cdo.knowledge_state.entries.length > 0)) {
+      missing.push('bound evidence');
+    }
+    if (!(cdo.ai_recommendation && (hasValue(cdo.ai_recommendation.content)
+      || hasValue(cdo.ai_recommendation.response)
+      || hasValue(cdo.ai_recommendation.proposal_seqs)))) {
+      missing.push('AI contribution');
+    }
+    if (!(cdo.human_decision && (cdo.human_decision.approval_type
+      && cdo.human_decision.approval_type !== 'pending'
+      || hasValue(cdo.human_decision.content)))) {
+      missing.push('human decision');
+    }
+    if (!(receipt.transcript && (receipt.transcript.artifact_id
+      || receipt.transcript.content_hash)
+      || (cdo.human_deliberation || {}).transcript_hash)) {
+      missing.push('transcript');
+    }
+    const outcome = receipt.outcome || null;
+    const outcomeReceipt = receipt.outcome_receipt || null;
+    const outcomePayload = (outcomeReceipt && outcomeReceipt.payload) || null;
+    const outcomeHash = (outcome && outcome.decision_cdo_hash)
+      || (outcomePayload && outcomePayload.decision_cdo_hash) || null;
+    const outcomeArtifactId = (outcome && outcome.outcome_artifact_id)
+      || (outcomeReceipt && outcomeReceipt.artifact_id) || null;
+    const outcomeMatches = Boolean(outcomeHash && receipt.cdo_hash && outcomeHash === receipt.cdo_hash);
+    const outcomeVerified = passed.includes('Outcome receipt');
+
+    let authorityNote;
+    if (!signedMandatePresent) {
+      authorityNote = authority.status === 'grant_without_mandate'
+        ? 'No signed mandate envelope is bound. A grant is recorded without a signed mandate envelope.'
+        : 'No signed mandate envelope is bound to this record.';
+    } else if (trustAnchorVerified) {
+      authorityNote = 'Signed authority envelope verified against the supplied trust anchor.';
+    } else if (signedMandateChecked) {
+      authorityNote = 'Signed envelope was cryptographically checked, but no trust anchor was supplied to bind its issuer.';
+    } else {
+      authorityNote = 'Signed envelope is present but was not verified in this run.';
+    }
+
+    const dimensions = [
+      {
+        label: 'Integrity verified',
+        status: v.valid ? 'Verified' : 'Not verified',
+        tone: v.valid ? 'ok' : (v.failure && v.failure.check === 'Signer anchor' ? 'warn' : 'bad'),
+        detail: v.valid
+          ? passed.length + ' offline checks passed. Establishes bytes, hashes and signature only — not truth or correctness.'
+          : 'Failed at ' + ((v.failure && v.failure.check) || 'unknown check') + ' — ' + ((v.failure && v.failure.reason) || 'not verified'),
+      },
+      {
+        label: 'Process recorded',
+        status: missing.length === 0 ? 'Recorded' : 'Partial',
+        tone: missing.length === 0 ? 'neutral' : 'warn',
+        detail: missing.length === 0
+          ? 'Declared process artifacts are present: pre-AI commitment, bound evidence, AI contribution, human decision and transcript.'
+          : 'Declared process artifacts missing: ' + missing.join(', ') + '.',
+      },
+      {
+        label: 'Authority bound',
+        status: bounded ? 'Bound' : 'Not bound',
+        tone: bounded ? 'neutral' : 'warn',
+        detail: referencedDocument
+          ? 'Included in the signed record: ' + referencedDocument
+            + (consent.ref_hash ? ' · hash ' + shortHash(String(consent.ref_hash)) : '')
+            + (consent.legal_basis ? ' Legal basis recorded: ' + consent.legal_basis + '.' : '')
+          : signedMandateId
+            ? 'Signed mandate ' + signedMandateId + ' is referenced in the signed record.'
+            : 'No authority reference is included in the signed record.',
+      },
+      {
+        label: 'Authority verified',
+        status: trustAnchorVerified ? 'Verified' : 'Not verified',
+        tone: trustAnchorVerified ? 'ok' : (signedMandatePresent ? 'warn' : 'neutral'),
+        detail: authorityNote,
+      },
+      {
+        label: 'Correctness',
+        status: 'Not assessed',
+        tone: 'neutral',
+        detail: 'PersonaVault does not adjudicate substantive or legal correctness. The record evidences properties — bytes, attribution, sequence, time and integrity — not that the decision was correct or legally sufficient.',
+      },
+      {
+        label: 'Outcome',
+        status: (outcome || outcomeReceipt)
+          ? (outcomeMatches ? 'Separately recorded' : 'Recorded — join mismatch')
+          : 'Not recorded',
+        tone: (outcome || outcomeReceipt) && !outcomeMatches ? 'bad' : 'neutral',
+        detail: (outcome || outcomeReceipt)
+          ? (outcomeMatches
+              ? 'Hash-linked outcome artifact ' + (outcomeArtifactId || 'unknown')
+                + (outcomeVerified ? '; offline verifier confirmed the outcome payload hash and join' : '')
+                + '. This does not establish causation or correctness.'
+              : 'Outcome artifact ' + (outcomeArtifactId || 'unknown') + ' does not hash-join to this decision.')
+          : 'No separately recorded outcome artifact is linked to this decision yet.',
+      },
+    ];
+    return { dimensions, consent, authority, docMandate, referencedDocument, signedMandateId, signedMandatePresent, trustAnchorVerified, authorityNote, grantId: authority.grant_id || null };
+  };
+
+  const appendTrustPanel = (container, v, receipt) => {
+    if (!receipt) return;
+    const t = trustDimensions(v, receipt);
+    const panel = document.createElement('div');
+    panel.className = 'card';
+    const heading = document.createElement('div');
+    heading.className = 'cardTitle';
+    heading.textContent = 'Trust dimensions — independent statuses';
+    panel.appendChild(heading);
+    const intro = document.createElement('div');
+    intro.className = 'meta';
+    intro.textContent = 'Each dimension is reported independently from the signed document and offline verifier. One dimension never promotes another.';
+    panel.appendChild(intro);
+    for (const d of t.dimensions) {
+      const row = document.createElement('div');
+      row.className = 'trust-row';
+      const head = document.createElement('div');
+      head.className = 'trust-head';
+      const label = document.createElement('span');
+      label.className = 'trust-label';
+      label.textContent = d.label;
+      const status = document.createElement('span');
+      status.className = 'trust-status ' + d.tone;
+      status.textContent = d.status;
+      head.appendChild(label);
+      head.appendChild(status);
+      row.appendChild(head);
+      const detail = document.createElement('div');
+      detail.className = 'trust-detail';
+      detail.textContent = d.detail;
+      row.appendChild(detail);
+      panel.appendChild(row);
+    }
+    const authHeading = document.createElement('div');
+    authHeading.className = 'cardTitle';
+    authHeading.style.marginTop = '12px';
+    authHeading.textContent = 'Authority transparency';
+    panel.appendChild(authHeading);
+    const facts = document.createElement('div');
+    facts.className = 'trust-facts';
+    const rows = [
+      ['Referenced document', t.referencedDocument || 'None recorded'],
+      ['Bound in signed record', t.consent.ref_id || t.consent.ref_hash || t.signedMandateId || t.grantId ? 'Yes' : 'No'],
+      ['Legal basis recorded', t.consent.legal_basis || '—'],
+      ['Signed mandate envelope', t.signedMandatePresent
+        ? (t.signedMandateId ? 'Bound · ' + t.signedMandateId : 'Bound')
+        : 'Not bound'],
+      ['Authority verification', t.authorityNote],
+      ['Legal sufficiency', 'Not adjudicated by this system — separate legal question for qualified counsel under applicable law'],
+    ];
+    for (const [label, value] of rows) {
+      const line = document.createElement('div');
+      line.className = 'trust-fact';
+      const a = document.createElement('span');
+      a.textContent = label;
+      const b = document.createElement('span');
+      b.textContent = value;
+      line.appendChild(a);
+      line.appendChild(b);
+      facts.appendChild(line);
+    }
+    panel.appendChild(facts);
+    const note = document.createElement('div');
+    note.className = 'meta';
+    note.textContent = 'A bound reference proves what was included in the signed record, not that the authorization was legally sufficient. Authority verification requires a signed mandate envelope checked against a supplied trust anchor. Record properties only: signed, canonical and timestamped records can be structured to engage statutory presumptions (e.g., Singapore Evidence Act s 116A / Electronic Transactions Act ss 17–19); admission and weight remain for the court or tribunal. This is legal information, not legal advice; a qualified practitioner should confirm scope before external use.';
+    panel.appendChild(note);
+    container.appendChild(panel);
+  };
+
+  function render(v, reviews, receipt) {
+    result.innerHTML = '';
+    const box = document.createElement('div');
+    box.className = 'card';
+
+    const verdict = document.createElement('div');
+    verdict.className = 'verdict ' + (v.valid ? 'valid' : 'invalid');
+    verdict.textContent = v.valid ? 'DECISION INTEGRITY: VALID' : 'DECISION INTEGRITY: INVALID';
+    box.appendChild(verdict);
+
+    if (v.failure) {
+      const f = document.createElement('div');
+      f.className = 'fail';
+      f.textContent = 'Failed at: ' + v.failure.check + ' — ' + v.failure.reason;
+      box.appendChild(f);
+      box.appendChild(document.createElement('hr'));
+    }
+
+    const ul = document.createElement('ul');
+    for (const c of v.passed) {
+      const li = document.createElement('li');
+      li.className = 'pass';
+      li.textContent = c;
+      ul.appendChild(li);
+    }
+    for (const s of v.skipped) {
+      const li = document.createElement('li');
+      li.className = 'skip';
+      li.textContent = s;
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = 'Checks passed: ' + v.passed.length + ' · Checks not run: ' + v.skipped.length;
+    box.appendChild(meta);
+
+    result.appendChild(box);
+    appendTrustPanel(result, v, receipt);
+
+    // Advisory review — deliberately separate from the integrity verdict.
+    // These findings never change the 16-check result above.
+    if (reviews) {
+      for (const [title, audit] of [
+        ['ADEQUACY REVIEW — advisory, not an integrity check', reviews.adequacy],
+        ['COMPLETENESS REVIEW — advisory, not an integrity check', reviews.completeness],
+      ]) {
+        if (!audit) continue;
+        const panel = document.createElement('div');
+        panel.className = 'card';
+        const heading = document.createElement('div');
+        heading.className = 'cardTitle';
+        heading.textContent = title;
+        panel.appendChild(heading);
+        const desc = document.createElement('div');
+        desc.className = 'meta';
+        desc.textContent = 'Deterministic review prompts over the sealed document. ' +
+          'A finding is a question for a human reviewer, not a failed check.';
+        panel.appendChild(desc);
+        const list = document.createElement('ul');
+        if (!audit.findings.length) {
+          const li = document.createElement('li');
+          li.className = 'skip';
+          li.textContent = 'no findings';
+          list.appendChild(li);
+        }
+        for (const f of audit.findings) {
+          const li = document.createElement('li');
+          li.className = 'review';
+          const code = document.createElement('code');
+          code.textContent = f.id;
+          li.appendChild(code);
+          li.appendChild(document.createTextNode(' — ' + f.message));
+          list.appendChild(li);
+        }
+        panel.appendChild(list);
+        result.appendChild(panel);
+      }
+    }
+  }
+
+  runBtn.addEventListener('click', async () => {
+    let receipt;
+    try {
+      receipt = JSON.parse(jsonBox.value);
+    } catch (e) {
+      result.innerHTML = '';
+      const card = document.createElement('div');
+      card.className = 'card';
+      const verdict = document.createElement('div');
+      verdict.className = 'verdict invalid';
+      verdict.textContent = 'INVALID JSON';
+      const fail = document.createElement('div');
+      fail.className = 'fail';
+      fail.textContent = e.message;
+      card.appendChild(verdict);
+      card.appendChild(fail);
+      result.appendChild(card);
+      return;
+    }
+    runBtn.disabled = true;
+    runBtn.textContent = 'Verifying…';
+    try {
+      const v = await verifyReceipt(receipt);
+      render(v, {
+        adequacy: auditAdequacy(receipt),
+        completeness: auditCompleteness(receipt),
+      }, receipt);
+    } catch (e) {
+      render({ valid: false, passed: [], skipped: [], failure: { check: 'Verifier error', reason: String(e.message || e) } }, null, receipt);
+    } finally {
+      runBtn.disabled = false;
+      runBtn.textContent = 'Verify';
+    }
+  });
+})();
+</script>
+</body>
+</html>

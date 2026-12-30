@@ -78,6 +78,15 @@ This repository follows the same documentation taxonomy as `verilinkos-docs`. Th
 │   ├── keys/                     TEST ONLY public keys
 │   ├── UNSIGNED_SURFACE.md
 │   └── CHECKSUMS.sha256
+├── challenge-kit-insurance/      synthetic insurance underwriting evidence
+│   ├── README.md                 scope, limits, verification commands
+│   ├── underwriting-01-valid-override.json
+│   ├── underwriting-02-tampered-rationale.json
+│   ├── verify_cdr_standalone.html
+│   ├── expected/expected-results.json
+│   ├── keys/                     TEST ONLY public keys
+│   ├── UNSIGNED_SURFACE.md
+│   └── CHECKSUMS.sha256
 │
 ├── community-contribution-sample/ synthetic community-contribution v1.0 receipt
 │   ├── README.md                 scope, limits, verification commands
@@ -158,5 +167,6 @@ Reserved and not created: `standards/`, `technical/`, `investor/`, `blog-posts/`
 | `docs/HORIZONTAL_CLAIM.md` | `references/claim-boundaries.md` |
 | `challenge-kit/` (implementation repo) | `challenge-kit/` (canonical public kit) |
 | `challenge-kit-surgical-autonomy/` (implementation repo) | `challenge-kit-surgical-autonomy/` (synthetic candidate kit; not a released pack claim) |
+| `challenge-kit-insurance-public/` (implementation repo) | `challenge-kit-insurance/` (generic synthetic insurance kit; not a real insurer record) |
 
 Not published: `docs/papers/defensible-autonomy/READINESS_ASSESSMENT.md` (internal working document), ADRs, and other private engineering notes.

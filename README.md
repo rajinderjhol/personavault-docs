@@ -43,6 +43,7 @@ This repository is the **public evidence layer** for PersonaVault: the papers, s
 
 - [Models Propose, the Control Plane Disposes](whitepapers/models-propose-control-plane-disposes.md)
 - [Authority Evidence for Surgical Autonomy](whitepapers/surgical-autonomy-authority-evidence.md) — perspective whitepaper for a synthetic candidate surgical-autonomy pack and offline challenge kit; not a clinical, regulatory, safety or liability claim.
+- [The Human Oversight Evidence Gap](whitepapers/human-oversight-evidence-gap-2027.md) — perspective whitepaper for insurers and reinsurers on proving AI-assisted human oversight in 2027; accompanies a synthetic insurance challenge kit and is not legal, underwriting or compliance advice.
 
 ## Specification and boundaries
 
@@ -70,6 +71,8 @@ The [`community-contribution-sample/`](community-contribution-sample/README.md) 
 
 The [`challenge-kit-surgical-autonomy/`](challenge-kit-surgical-autonomy/README.md) is a synthetic surgical-autonomy authority-evidence fixture (task pause/confirmation, signed mandate, authority-chain and displayed-terms fields, valid + tampered twin, standalone offline browser verifier; 23 Python checks). It accompanies the [surgical autonomy whitepaper](whitepapers/surgical-autonomy-authority-evidence.md) and a candidate DIU pack; it is not a real clinical/OR record, regulatory clearance, safety certification or liability-allocation claim.
 
+The [`challenge-kit-insurance/`](challenge-kit-insurance/README.md) is a synthetic insurance underwriting referral fixture (pre-AI commitment, delegated authority mandate, excluded regulatory notice, human override of an AI bind recommendation, valid + tampered twin, standalone offline browser verifier; 25 Python checks). It accompanies [The Human Oversight Evidence Gap](whitepapers/human-oversight-evidence-gap-2027.md); it is not a real insurer/reinsurer/policyholder record, underwriting advice, regulatory compliance evidence or liability-allocation claim.
+
 ## What this repository is not
 
 It is not the product implementation. The Clinical Decision Object, its pipeline, the compiler, and the internal engineering records live in a separate private repository. This repo contains what a reader needs to evaluate the claims.
@@ -78,7 +81,7 @@ It does not claim that a conforming record documents a good decision. Cryptograp
 
 ## Repository structure
 
-See [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md) for the full taxonomy and naming rules: `academic/` for papers, `enterprise/` for evaluator and buyer guides, `diu-packs/` for Domain Intelligence Unit papers, `whitepapers/` for long-form arguments, `protocols/` for versioned specifications, `references/` for claim-boundary documents, `benchmark/` for the ten-record suite, `verifier/` for the current offline verifier, `challenge-kit/`, `challenge-kit-v2/`, `challenge-kit-v3/` and `challenge-kit-surgical-autonomy/` for the adversarial/synthetic challenge kits, and `community-contribution-sample/` for the synthetic community-contribution receipt sample.
+See [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md) for the full taxonomy and naming rules: `academic/` for papers, `enterprise/` for evaluator and buyer guides, `diu-packs/` for Domain Intelligence Unit papers, `whitepapers/` for long-form arguments, `protocols/` for versioned specifications, `references/` for claim-boundary documents, `benchmark/` for the ten-record suite, `verifier/` for the current offline verifier, `challenge-kit/`, `challenge-kit-v2/`, `challenge-kit-v3/`, `challenge-kit-surgical-autonomy/` and `challenge-kit-insurance/` for the adversarial/synthetic challenge kits, and `community-contribution-sample/` for the synthetic community-contribution receipt sample.
 
 ## Cite
 
