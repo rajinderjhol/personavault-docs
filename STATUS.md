@@ -1,6 +1,6 @@
 # Implementation Status — PersonaVault
 
-Last reviewed: 2026-12-24 (surgical-autonomy and insurance synthetic kits/whitepapers added 2026-12-30)
+Last reviewed: 2026-12-31 (learning-authority synthetic kit, v2 corrected kits, claim-level assurance and trust boundaries added)
 
 > **DIU pack papers:** [Robotics Intelligence](diu-packs/robotics/paper.md) and [Contract Intelligence — Swiss Law](diu-packs/contract-ch/paper.md) are evidence-led pack papers. Both describe strict-v2, signed packs and their proof boundaries; neither claims hardware control, legal advice, certification, or admissibility.
 

@@ -4,11 +4,11 @@
 
 PersonaVault lets AI assist high-stakes decisions without letting it own them. Each deliberation produces a **Cryptographic Decision Receipt (CDR)**: a signed, offline-verifiable record of what the human knew before the AI spoke, the exact advice the AI gave, the evidence available at that moment, and what the human did with that advice. Models generate intelligence; PersonaVault accumulates it. The customer's own experts are the reward signal, and the provenance-backed knowledge they create becomes more valuable the longer the system is used.
 
-The substrate is the foundation. The product is the packs: sixteen Domain Intelligence Units that give each domain its own vocabulary, form, decision kinds, and AI action perimeter — clinical, legal, insurance, compliance, security, procurement, tax, robotics, employment, education and community contribution.
+The substrate is the foundation. The product is the packs: the implementation repository carries eighteen Domain Intelligence Units — clinical, legal, insurance, compliance, security, procurement, tax, robotics, employment, education, community contribution, document sharing, and the synthetic candidate `surgical-autonomy-authority` pack — that give each domain its own vocabulary, form, decision kinds and AI action perimeter.
 
-This repository is the **public evidence layer** for PersonaVault: the papers, specification, benchmark, challenge kits, and evaluator guides. The implementation lives in a separate private repository.
+This repository is the **public evidence layer** for PersonaVault: the papers, whitepapers, specifications, benchmark, challenge kits, assurance and trust-boundary references, and evaluator guides. The implementation lives in a separate private repository.
 
-> **Current implementation status:** [STATUS.md](STATUS.md) (reviewed 2026-12-22). It supersedes older claims in the paper and benchmark material. PersonaVault is a separate system from VeriLinkOS; no interoperation is defined or claimed.
+> **Current implementation status:** [STATUS.md](STATUS.md) (reviewed 2026-12-31). It supersedes older claims in the paper and benchmark material. PersonaVault is a separate system from VeriLinkOS; no interoperation is defined or claimed.
 
 ## Start here
 
@@ -20,7 +20,7 @@ This repository is the **public evidence layer** for PersonaVault: the papers, s
 | Answer a sovereign / hospital procurement review | [Sovereign decision evidence pack](enterprise/sovereign-decision-evidence.md) |
 | Give an auditor something to test | [Third-party audit path](enterprise/third-party-audit-path.md) |
 | Trace how a learned belief came to exist | [Knowledge Provenance Graph](references/knowledge-provenance.md) |
-| See what a receipt proves and does not | [The horizontal claim](references/claim-boundaries.md) and [claim matrix](references/claim-matrix.md) |
+| See what a receipt proves and does not, and the evidence/trust boundaries | [The horizontal claim](references/claim-boundaries.md), [claim matrix](references/claim-matrix.md) and [assurance and trust boundaries](references/assurance-trust-boundaries.md) |
 | See which AI-risk mitigations we report | [Mitigation register (PRIMER)](references/mitigation-register.md) |
 | Understand receipt status and mandatory quality gates | [Receipt quality specification](references/receipt-quality-specification.md) |
 | Compare our record shape with current self-improvement research | [Continual RSI research note](references/continual-rsi-research-note.md) |
@@ -38,12 +38,10 @@ This repository is the **public evidence layer** for PersonaVault: the papers, s
 
 - [A Verifiable Decision Layer for Clinical AI](whitepapers/verifiable-decision-layer-for-clinical-ai.md)
 - [Measuring Clinical Judgment](whitepapers/measuring-clinical-judgment.md)
-
 - [Sovereignty Claims Need Evidence](whitepapers/sovereignty-claims-need-evidence.md)
-
 - [Models Propose, the Control Plane Disposes](whitepapers/models-propose-control-plane-disposes.md)
-- [Authority Evidence for Surgical Autonomy](whitepapers/surgical-autonomy-authority-evidence.md) — perspective whitepaper for a synthetic candidate surgical-autonomy pack and offline challenge kit; not a clinical, regulatory, safety or liability claim.
-- [The Human Oversight Evidence Gap](whitepapers/human-oversight-evidence-gap-2027.md) — perspective whitepaper for insurers and reinsurers on proving AI-assisted human oversight in 2027; accompanies a synthetic insurance challenge kit and is not legal, underwriting or compliance advice.
+- [Authority Evidence for Surgical Autonomy](whitepapers/surgical-autonomy-authority-evidence.md) — perspective whitepaper for the synthetic candidate surgical-autonomy pack, `challenge-kit-surgical-autonomy-v2/` and `challenge-kit-learning-authority/`; not a clinical, regulatory, safety or liability claim.
+- [The Human Oversight Evidence Gap](whitepapers/human-oversight-evidence-gap-2027.md) — perspective whitepaper for insurers and reinsurers on proving AI-assisted human oversight in 2027; accompanies `challenge-kit-insurance-v2/` and is not legal, underwriting or compliance advice.
 
 ## Specification and boundaries
 
@@ -70,9 +68,9 @@ The [`challenge-kit/`](challenge-kit/README.md) is a frozen signed receipt, its 
 
 The [`community-contribution-sample/`](community-contribution-sample/README.md) is a synthetic `community-contribution` v1.0 receipt, tampered twin and standalone offline browser verifier for a community Seed → Sunflower contribution assessment (22 Python checks). It is a demonstration fixture, not a real community record or payment claim.
 
-The [`challenge-kit-surgical-autonomy-v2/`](challenge-kit-surgical-autonomy-v2/README.md) is a synthetic surgical-autonomy authority-evidence fixture (task pause/confirmation, signed mandate, authority-chain and displayed-terms fields, valid + tampered twin, standalone offline browser verifier; 24 Python checks). It accompanies the [surgical autonomy whitepaper](whitepapers/surgical-autonomy-authority-evidence.md) and a candidate DIU pack; it is not a real clinical/OR record, regulatory clearance, safety certification or liability-allocation claim.
+The [`challenge-kit-surgical-autonomy-v2/`](challenge-kit-surgical-autonomy-v2/README.md) is a synthetic surgical-autonomy authority-evidence fixture (task pause/confirmation, signed mandate, authority-chain and displayed-terms fields, valid + tampered twin, standalone offline browser verifier; 24 Python checks). It accompanies the [surgical autonomy whitepaper](whitepapers/surgical-autonomy-authority-evidence.md) and a candidate DIU pack; it is not a real clinical/OR record, regulatory clearance, safety certification or liability-allocation claim. The earlier `challenge-kit-surgical-autonomy/` v1 snapshot remains frozen.
 
-The [`challenge-kit-insurance-v2/`](challenge-kit-insurance-v2/README.md) is a synthetic insurance underwriting referral fixture (pre-AI commitment, delegated authority mandate, excluded regulatory notice, human override of an AI bind recommendation, valid + tampered twin, standalone offline browser verifier; 26 Python checks). It accompanies [The Human Oversight Evidence Gap](whitepapers/human-oversight-evidence-gap-2027.md); it is not a real insurer/reinsurer/policyholder record, underwriting advice, regulatory compliance evidence or liability-allocation claim.
+The [`challenge-kit-insurance-v2/`](challenge-kit-insurance-v2/README.md) is a synthetic insurance underwriting referral fixture (pre-AI commitment, delegated authority mandate, excluded regulatory notice, human override of an AI bind recommendation, valid + tampered twin, standalone offline browser verifier; 26 Python checks). It accompanies [The Human Oversight Evidence Gap](whitepapers/human-oversight-evidence-gap-2027.md); it is not a real insurer/reinsurer/policyholder record, underwriting advice, regulatory compliance evidence or liability-allocation claim. The earlier `challenge-kit-insurance/` v1 snapshot remains frozen.
 
 The [`challenge-kit-learning-authority/`](challenge-kit-learning-authority/README.md) is a synthetic learning-authority fixture for a surgical fleet update (contribution opt-in, adoption/version pinning, update authority, stewardship/rollback; pre-AI commitment, signed mandate, excluded post-market signal, valid + tampered twin, standalone offline browser verifier; 24 Python checks). It closes the public demonstration gap for the learning axis; it is not a real fleet, device, hospital or regulatory record or enforcement claim.
 
@@ -80,7 +78,7 @@ The [`challenge-kit-learning-authority/`](challenge-kit-learning-authority/READM
 
 It is not the product implementation. The Clinical Decision Object, its pipeline, the compiler, and the internal engineering records live in a separate private repository. This repo contains what a reader needs to evaluate the claims.
 
-It does not claim that a conforming record documents a good decision. Cryptography proves sequence integrity, not independent cognition; the offline verifier cannot check that the declared evidence universe was complete. PersonaVault is evidence infrastructure, not a medical device, and it does not give clinical advice.
+It does not claim that a conforming record documents a good decision or proves human understanding, independent judgment or competence. Cryptography proves integrity, sequence binding and attribution under the declared trust model, not independent cognition or truth; the offline verifier cannot check that the declared evidence universe was complete. PersonaVault is evidence infrastructure, not a medical device, assessor, credentialing body or competence authority, and it does not give clinical advice.
 
 ## Repository structure
 

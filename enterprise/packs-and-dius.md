@@ -6,14 +6,16 @@ This document describes what ships today. For the theory of why the receipt is p
 
 ## The pack catalogue
 
-Fifteen packs declare a `pack.yaml` and compile successfully. They are organised by the work they govern:
+Eighteen packs declare a `pack.yaml` and compile successfully. They are organised by the work they govern:
 
 | Domain | Packs |
 |---|---|
 | Clinical | `oncology-tumor-board-governance`, `molecular-tumor-board-governance`, `infection-control-governance`, `ethics-committee-governance` |
 | Legal | `contract`, `contract-ch`, `contract-eu` |
-| Risk and compliance | `compliance`, `insurance`, `security`, `procurement`, `swiss-tax-advisory`, `robotics` |
+| Risk and compliance | `compliance`, `insurance`, `security`, `procurement`, `swiss-tax-advisory`, `robotics`, `document-share-governance` |
 | Employment and education | `employment-governance`, `education-governance` |
+| Community | `community-contribution` |
+| Candidate (synthetic) | `surgical-autonomy-authority` — synthetic candidate for discovery conversations; not a released production pack or clinical/regulatory/safety/liability claim |
 
 The last two target the Annex III high-risk categories that take effect on
 **2 December 2027** under the EU AI Act as amended by Regulation (EU)
