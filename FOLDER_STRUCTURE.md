@@ -69,6 +69,15 @@ This repository follows the same documentation taxonomy as `verilinkos-docs`. Th
 │   ├── receipt-valid.json
 │   ├── receipt-tampered.json
 │   └── verify_cdr_standalone.html
+├── challenge-kit-surgical-autonomy/ synthetic surgical-autonomy authority evidence
+│   ├── README.md                 scope, limits, verification commands
+│   ├── sa-01-valid-task-authorization.json
+│   ├── sa-02-tampered-rationale.json
+│   ├── verify_cdr_standalone.html
+│   ├── expected/expected-results.json
+│   ├── keys/                     TEST ONLY public keys
+│   ├── UNSIGNED_SURFACE.md
+│   └── CHECKSUMS.sha256
 │
 ├── community-contribution-sample/ synthetic community-contribution v1.0 receipt
 │   ├── README.md                 scope, limits, verification commands
@@ -148,5 +157,6 @@ Reserved and not created: `standards/`, `technical/`, `investor/`, `blog-posts/`
 | `docs/CLAIM_MATRIX.md` | `references/claim-matrix.md` |
 | `docs/HORIZONTAL_CLAIM.md` | `references/claim-boundaries.md` |
 | `challenge-kit/` (implementation repo) | `challenge-kit/` (canonical public kit) |
+| `challenge-kit-surgical-autonomy/` (implementation repo) | `challenge-kit-surgical-autonomy/` (synthetic candidate kit; not a released pack claim) |
 
 Not published: `docs/papers/defensible-autonomy/READINESS_ASSESSMENT.md` (internal working document), ADRs, and other private engineering notes.

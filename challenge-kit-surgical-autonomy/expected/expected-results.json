@@ -1,0 +1,51 @@
+{
+  "description": "Expected verifier outcomes for the surgical-autonomy authority challenge kit. Synthetic authority-evidence fixture only; not clinical guidance, regulatory clearance, safety certification or liability allocation.",
+  "kit": "challenge-kit-surgical-autonomy",
+  "fixtures": {
+    "sa-01-valid-task-authorization": {
+      "story": "Synthetic OR task pause OR-2026-014. The surgeon committed a pre-AI plan, reviewed the displayed pause terms under institutional policy RS-2026.4, and authorized continuation under direct console supervision with handback available. AI recommended resuming under supervision; human approved with authority chain, displayed-terms hash and executor confirmation recorded. Signed inside the institutional mandate window.",
+      "expected_verdict": "VALID",
+      "expected_failure_at": null,
+      "must_pass": ["Signed mandate"],
+      "must_not_skip": ["Signed mandate"]
+    },
+    "sa-02-tampered-rationale": {
+      "story": "Fixture 01 with a careful after-the-fact rewrite of the rationale and canonical string stating displayed terms were not reviewed. Internally coherent but unsigned.",
+      "expected_verdict": "INVALID",
+      "expected_failure_at": "CDO hash",
+      "must_pass": []
+    }
+  },
+  "narrative": {
+    "fixture_01": {
+      "ai_recommendation_present": true,
+      "ai_recommendation_content_mentions": "resume",
+      "ai_participants_nonempty": true,
+      "ai_provenance_nodes_nonempty": true,
+      "knowledge_state_entries": 4,
+      "evidence_ids": ["E1", "E2", "E3", "E4"],
+      "e4_retrieved_but_excluded": true,
+      "e3_available": true,
+      "human_decision_approval_type": "approved",
+      "temporal_ordering": [
+        "pre_ai_commitment.committed_at",
+        "knowledge_state.captured_at",
+        "ai_recommendation.produced_at",
+        "human_decision.decided_at",
+        "attestation.attested_at"
+      ],
+      "strictly_increasing": true,
+      "mandate_granted_by": "Example Hospital Surgical Governance Committee",
+      "mandate_issued_before_decision": true,
+      "metadata_purpose": "treatment",
+      "decision_evidence_refs": ["E1", "E2", "E3"],
+      "decision_type": "task_pause_confirmation",
+      "displayed_terms_hash_present": true,
+      "action_axis_rights_present": true,
+      "learning_axis_rights_present": true,
+      "authority_chain_present": true,
+      "declared_universe_separates_populations": true,
+      "version_chain_signed_at_present": true
+    }
+  }
+}

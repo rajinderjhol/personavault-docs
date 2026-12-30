@@ -1,6 +1,6 @@
 # Implementation Status — PersonaVault
 
-Last reviewed: 2026-12-24
+Last reviewed: 2026-12-24 (surgical-autonomy synthetic kit and whitepaper added 2026-12-30)
 
 > **DIU pack papers:** [Robotics Intelligence](diu-packs/robotics/paper.md) and [Contract Intelligence — Swiss Law](diu-packs/contract-ch/paper.md) are evidence-led pack papers. Both describe strict-v2, signed packs and their proof boundaries; neither claims hardware control, legal advice, certification, or admissibility.
 
@@ -67,6 +67,19 @@ Last reviewed: 2026-12-24
   signed curator mandate), a tampered twin and a standalone offline browser
   verifier; not a real community record, not a payment claim and not a
   per-contribution credit.
+- **Surgical-autonomy synthetic kit:** `challenge-kit-surgical-autonomy/` is a
+  synthetic task-pause/confirmation authority-evidence fixture for a candidate
+  `surgical-autonomy-authority` pack (v0.1.0, contract_version 2), with a
+  valid receipt (23 Python checks, including signed mandate, pre-AI
+  commitment, authority-chain/action-axis/learning-axis fields and displayed
+  terms reference), a coherent tampered twin failing at `CDO hash`, and a
+  standalone offline browser verifier. It accompanies
+  `whitepapers/surgical-autonomy-authority-evidence.md`. **Not a real OR,
+  patient, hospital, manufacturer or regulator record; not clinical guidance,
+  regulatory clearance, safety certification, legal finding or liability
+  allocation; no robot/fleet integration or validated market demand.** The
+  candidate pack's declarations and conformance vectors prove declared policy
+  mechanics on synthetic inputs only.
 - **Disclosure profiles:** a signed receipt can be projected into an
   evidentiary or minimal view that keeps hashes, signature and structured
   dispositions but withholds transcripts, narrative and source documents.

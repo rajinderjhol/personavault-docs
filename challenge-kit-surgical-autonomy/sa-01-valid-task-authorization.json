@@ -1,0 +1,1322 @@
+{
+  "ai_participants": [
+    {
+      "license": "apache-2.0",
+      "model_class": "open-weights",
+      "model_id": "qwen2.5:1.5b",
+      "model_version": "1.5b",
+      "provider": "ollama",
+      "role": "generator"
+    }
+  ],
+  "attestation": {
+    "attested_at": "2026-11-20T14:37:00+00:00",
+    "signature_b64": "GQBmE4fJ2oKxyjhCkFik47CGHkys39hxMdarikbEmKYoUr4oxKu5PmFUOFalnPnaLLWVPDItn7yuL0bjb9CVBg==",
+    "signed_payload_hash": "6556568fe9282ee1b61b77c021efdd0417ea770ef1b616c583af41df3b3c0495"
+  },
+  "audio_manifest": null,
+  "case": {
+    "case_id": "case-000000000000",
+    "case_type": "task_pause_confirmation",
+    "pseudo_id": "OR-2026-014"
+  },
+  "cdo_hash": "6556568fe9282ee1b61b77c021efdd0417ea770ef1b616c583af41df3b3c0495",
+  "cdo_payload": {
+    "actions": [],
+    "ai_provenance": {
+      "edges": [],
+      "graph_hash": "7d934d6b03f012d6a82761652bb9db8cce504632a8a71bed59cafa1e9f85fe88",
+      "nodes": [
+        {
+          "generated_at": "2026-11-20T10:12:00+00:00",
+          "invoked_at": "2026-11-20T10:12:00+00:00",
+          "kind": "generative_model",
+          "model": "qwen2.5:1.5b",
+          "model_version": "1.5b",
+          "node_id": "gen-001",
+          "output_hash": "b2051e5e47495b6df169a30aba63ccb6e95ab3f1abdd29e8fc8c65489633e0c3",
+          "prompt_hash": "f66573fbf7e6a72d65e21b98b24201babdb6e04b70538a5b1edccee0c8d525c0",
+          "provider": "ollama"
+        }
+      ]
+    },
+    "ai_recommendation": {
+      "confidence": 0.72,
+      "content": "Resume the suturing step under direct surgeon console supervision; capture displayed confidence and tissue-tracking state.",
+      "domain": "surgical_robotics",
+      "model_fingerprint": {
+        "attestation_level": "provider_checkpoint_id",
+        "digest_pin": "unpinned",
+        "expected_digest": null,
+        "model_id": "qwen2.5:1.5b",
+        "provider": "ollama",
+        "provider_checkpoint_id": "qwen2.5:1.5b",
+        "resolved_at": "2026-11-20T10:12:00+00:00",
+        "weights_digest": null
+      },
+      "pack_id": "surgical-autonomy-authority",
+      "policies": [
+        {
+          "action": "flag",
+          "name": "Pause / confirmation human review",
+          "policy_id": "pause_confirmation_review",
+          "reasoning": "System paused for confirmation. Recommend resume under direct console supervision with displayed terms captured.",
+          "severity": "high",
+          "trigger_signal": "task_pause_requires_confirmation",
+          "trigger_signal_present": true,
+          "triggered": true
+        }
+      ],
+      "produced_at": "2026-11-20T10:12:00+00:00",
+      "response": "Resume the suturing step under direct surgeon console supervision; capture displayed confidence and tissue-tracking state.",
+      "signals": [
+        {
+          "name": "task_pause_requires_confirmation",
+          "value": true
+        },
+        {
+          "name": "displayed_terms_present",
+          "value": true
+        }
+      ],
+      "task_pause_confirmation": true
+    },
+    "attribution": {
+      "authority": {
+        "capability": "write",
+        "checked_at": "2026-11-20T14:36:00+00:00",
+        "constraints": {
+          "displayed_terms_required": true,
+          "max_scope": "supervised_task_confirmation"
+        },
+        "delegable": false,
+        "delegated_from": null,
+        "grant_id": "grant-surgical-challenge-0001",
+        "granted_by": null,
+        "mandate": {
+          "algorithm": "Ed25519",
+          "key_id": "2feedf81076f84b5",
+          "payload": {
+            "capability": "write",
+            "constraints": {
+              "displayed_terms_required": true,
+              "max_scope": "supervised_task_confirmation"
+            },
+            "delegable": false,
+            "delegated_from": null,
+            "environment_id": "env-surgical-kit-001",
+            "grant_id": "grant-surgical-challenge-0001",
+            "granted_by": "Example Hospital Surgical Governance Committee",
+            "issued_at": "2026-01-01T00:00:00+00:00",
+            "mandate_id": "mandate-0000000000000000",
+            "operator_id": null,
+            "policy_version": "platform.v1",
+            "principal_id": "sur-0042",
+            "purpose": "Surgical task continuation under institutional policy RS-2026.4 and credentialing scope",
+            "schema_version": "mandate.v1",
+            "scope": {
+              "displayed_terms_required": true,
+              "max_scope": "supervised_task_confirmation",
+              "procedure": "laparoscopic_suturing",
+              "site": "OR-2026-014",
+              "task": "suturing_step"
+            },
+            "valid_from": "2026-01-01T00:00:00+00:00",
+            "valid_until": "2026-12-31T23:59:59+00:00"
+          },
+          "payload_hash": "0683227a767d0f4b81ae422bc77d428ddb08ef9e1f4f7925707178fd5a151d44",
+          "schema_version": "agent-mandate.v1",
+          "signature": "ed25519:7yOC3IqDPzfmsnWGA4NVaOnDWBbzcivHIDMpbqEZ91IyEBiJP5hsLWHf/VxL+s5VBmVasx90V1/O1m6Iyl0WAQ==",
+          "signer_public_key": "Df4odXNYy/rVh16oPZzOaNz62yHs9XLTTzLN8IBkFqc="
+        },
+        "mandate_hash": "b4690f425f4475724e1922198147b4939b1ffe3a8f44429ec30f7ba91d33a0c7",
+        "mandate_id": "mandate-0000000000000000",
+        "mandate_valid_from": "2026-01-01T00:00:00+00:00",
+        "mandate_valid_until": "2026-12-31T23:59:59+00:00",
+        "operator_id": null,
+        "principal_id": "sur-0042",
+        "purpose": "Surgical task continuation under institutional policy RS-2026.4 and credentialing scope",
+        "revoked_at": null,
+        "scope": {
+          "displayed_terms_required": true,
+          "max_scope": "supervised_task_confirmation",
+          "procedure": "laparoscopic_suturing",
+          "site": "OR-2026-014",
+          "task": "suturing_step"
+        },
+        "status": "recorded",
+        "valid_from": "2026-01-01T00:00:00+00:00",
+        "valid_until": "2026-12-31T23:59:59+00:00"
+      },
+      "case_authorization": {
+        "authorized_packs": [
+          "surgical-autonomy-authority"
+        ],
+        "case_id": "case-000000000000",
+        "case_type": "task_pause_confirmation",
+        "complete": true,
+        "snapshot_at": "2026-11-20T14:37:00+00:00"
+      },
+      "errors": [],
+      "incomplete": false,
+      "mismatch": {
+        "detected": false,
+        "unauthorized_packs": []
+      },
+      "packs": [
+        {
+          "authorized_by_case": true,
+          "pack_hash": null,
+          "pack_id": "surgical-autonomy-authority",
+          "role": "primary",
+          "version": "0.1.0"
+        }
+      ],
+      "schema_version": "attribution.v1"
+    },
+    "consent": {
+      "authority_ref_kind": "authorization",
+      "authorized_purposes": [
+        "treatment"
+      ],
+      "consenter_id": null,
+      "consenter_role": null,
+      "legal_basis": "Surgical governance authority and patient consent",
+      "manager_uri": null,
+      "period": null,
+      "policy_rule": "surgical-autonomy-authority",
+      "ref_hash": null,
+      "ref_id": null,
+      "ref_kind": "pack_basis",
+      "scope": "task_pause_confirmation",
+      "status_at_decision": "active",
+      "subject_id": "OR-2026-014"
+    },
+    "decision_chain": {
+      "chain_id": "dd9a5013ad635dff6989d0a2e51ca542a262aa981c1c52b80f5253c7e90cb73f",
+      "chain_key": {
+        "case_id": "case-000000000000",
+        "environment_id": "env-surgical-kit-001"
+      },
+      "prior_cdo_hash": null,
+      "relation": null,
+      "schema": {
+        "chain_key": [
+          "environment_id",
+          "case_id"
+        ],
+        "relations": [
+          "follows",
+          "reconsiders"
+        ],
+        "require_prior": false
+      },
+      "sequence": 1
+    },
+    "decision_plan": {
+      "action_axis_rights": {
+        "accountability_owner": "Institution and named surgeon (operational responsibility; legal liability not determined here)",
+        "enablement_actor": "Example Hospital Surgical Governance Committee (policy RS-2026.4)",
+        "interruption_actor": "Surgeon at console; OR team may call handback",
+        "interruption_method": "Console takeover / handback; whole OR team trained on call-out and handback.",
+        "invocation_actor": "Example Surgeon sur-0042 (console confirmation)"
+      },
+      "authority_chain": {
+        "credentialing_basis": "Credentialing scope: supervised suturing step",
+        "displayed_terms_hash": "f6b17575e7e82a6f778d031b5728585595ad8efb2ba2e0a9478c54ec123f4c54",
+        "executor_confirmation": "Device execution confirmation EXEC-OR-014-03 (synthetic; not independently verified here)",
+        "institutional_policy": "RS-2026.4 institutional enablement policy",
+        "patient_consent": "Synthetic consent reference CONS-OR-014",
+        "regulatory_basis": "FDA RASD draft 2026 / PCCP reference; declared only, no clearance claim"
+      },
+      "learning_axis_rights": {
+        "adoption_decision": "adopt",
+        "contribution_consent": "not_applicable",
+        "stewardship": "Local surgical governance may pin previous version; manufacturer may quarantine within change plan; shared incident visibility via hashed receipt.",
+        "update_authority": "Manufacturer regulatory/clinical governance under PCCP",
+        "version_pin": "v2.4.1"
+      }
+    },
+    "environment": {
+      "environment_id": "env-surgical-kit-001",
+      "parent_environment_id": null,
+      "tenant_name": "Surgical Autonomy Challenge Kit",
+      "tenant_type": "standard"
+    },
+    "human_decision": {
+      "approval_type": "approved",
+      "content": {
+        "action_axis_rights": {
+          "accountability_owner": "Institution and named surgeon (operational responsibility; legal liability not determined here)",
+          "enablement_actor": "Example Hospital Surgical Governance Committee (policy RS-2026.4)",
+          "interruption_actor": "Surgeon at console; OR team may call handback",
+          "interruption_method": "Console takeover / handback; whole OR team trained on call-out and handback.",
+          "invocation_actor": "Example Surgeon sur-0042 (console confirmation)"
+        },
+        "article_22_human_oversight": {
+          "oversight_basis": "Surgeon reviewed displayed pause terms and confirmed the task scope; handback authority remained available.",
+          "recommendation_disposition": "adopted",
+          "reviewer_actor_id": "sur-0042"
+        },
+        "authority_basis": "Institutional surgical governance mandate and credentialing scope",
+        "authority_chain": {
+          "credentialing_basis": "Credentialing scope: supervised suturing step",
+          "displayed_terms_hash": "f6b17575e7e82a6f778d031b5728585595ad8efb2ba2e0a9478c54ec123f4c54",
+          "executor_confirmation": "Device execution confirmation EXEC-OR-014-03 (synthetic; not independently verified here)",
+          "institutional_policy": "RS-2026.4 institutional enablement policy",
+          "patient_consent": "Synthetic consent reference CONS-OR-014",
+          "regulatory_basis": "FDA RASD draft 2026 / PCCP reference; declared only, no clearance claim"
+        },
+        "decision_details": {
+          "action_axis_rights": {
+            "accountability_owner": "Institution and named surgeon (operational responsibility; legal liability not determined here)",
+            "enablement_actor": "Example Hospital Surgical Governance Committee (policy RS-2026.4)",
+            "interruption_actor": "Surgeon at console; OR team may call handback",
+            "interruption_method": "Console takeover / handback; whole OR team trained on call-out and handback.",
+            "invocation_actor": "Example Surgeon sur-0042 (console confirmation)"
+          },
+          "article_22_human_oversight": {
+            "oversight_basis": "Surgeon reviewed displayed pause terms and confirmed the task scope; handback authority remained available.",
+            "recommendation_disposition": "adopted",
+            "reviewer_actor_id": "sur-0042"
+          },
+          "authority_basis": "Institutional surgical governance mandate and credentialing scope",
+          "authority_chain": {
+            "credentialing_basis": "Credentialing scope: supervised suturing step",
+            "displayed_terms_hash": "f6b17575e7e82a6f778d031b5728585595ad8efb2ba2e0a9478c54ec123f4c54",
+            "executor_confirmation": "Device execution confirmation EXEC-OR-014-03 (synthetic; not independently verified here)",
+            "institutional_policy": "RS-2026.4 institutional enablement policy",
+            "patient_consent": "Synthetic consent reference CONS-OR-014",
+            "regulatory_basis": "FDA RASD draft 2026 / PCCP reference; declared only, no clearance claim"
+          },
+          "decision_type": "task_pause_confirmation",
+          "grounds": "Institutional policy RS-2026.4 enables supervised suturing; the displayed pause requested surgeon confirmation; handback remained available.",
+          "learning_axis_rights": {
+            "adoption_decision": "adopt",
+            "contribution_consent": "not_applicable",
+            "stewardship": "Local surgical governance may pin previous version; manufacturer may quarantine within change plan; shared incident visibility via hashed receipt.",
+            "update_authority": "Manufacturer regulatory/clinical governance under PCCP",
+            "version_pin": "v2.4.1"
+          },
+          "outcome": "continued_under_supervision",
+          "recommendation": "Authorize continuation under direct console supervision after displayed-state confirmation; hand back if tracking is unclear.",
+          "rule_version": "RS-2026.4 / v2.4.1",
+          "task_or_update_scope": "Suturing step, procedure OR-2026-014, supervised task autonomy v2.4.1"
+        },
+        "decision_type": "task_pause_confirmation",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "evidence_refs_reason": "Continuation rests on the OR summary (E1), institutional enablement policy (E2) and the device label/change plan (E3); E4 was retrieved after the AI recommendation and excluded from its context.",
+        "grounds": "Institutional policy RS-2026.4 enables supervised suturing; the displayed pause requested surgeon confirmation; handback remained available.",
+        "learning_axis_rights": {
+          "adoption_decision": "adopt",
+          "contribution_consent": "not_applicable",
+          "stewardship": "Local surgical governance may pin previous version; manufacturer may quarantine within change plan; shared incident visibility via hashed receipt.",
+          "update_authority": "Manufacturer regulatory/clinical governance under PCCP",
+          "version_pin": "v2.4.1"
+        },
+        "recommendation": "Authorize continuation under direct console supervision after displayed-state confirmation; hand back if tracking is unclear.",
+        "rule_version": "RS-2026.4 / v2.4.1",
+        "task_or_update_scope": "Suturing step, procedure OR-2026-014, supervised task autonomy v2.4.1"
+      },
+      "decided_at": "2026-11-20T14:36:00+00:00",
+      "decision_owner_actor_id": "sur-0042"
+    },
+    "human_deliberation": {
+      "alternatives": [],
+      "caucus_manifest": [],
+      "dissent": [],
+      "follow_up": [],
+      "negotiation": [],
+      "participants": [
+        {
+          "actor_id": "sur-0042",
+          "actor_type": "human",
+          "joined_at": "2026-11-20T09:58:00+00:00",
+          "name": "Example Surgeon sur-0042",
+          "role": "surgeon",
+          "role_in_session": "chair"
+        }
+      ],
+      "participants_hash": "5907ec5fe47125de83b8840f7db17f549cb0776b7a70e603a9b8bf2b5d577801",
+      "proposals": [],
+      "rationale": "Institutional policy RS-2026.4 enables supervised suturing; the displayed pause requested surgeon confirmation. Continuation authorized under direct console supervision; hand back if tracking is unclear.",
+      "transcript_artifact_id": "transcript-000000000000",
+      "transcript_hash": "dab87cd0b7201ff4a735d042d00d2f07168dbf6331c1cc9c358d3230f7292b0f"
+    },
+    "knowledge_state": {
+      "captured_at": "2026-11-20T10:05:00+00:00",
+      "declared_universe": {
+        "available_count": 4,
+        "case_entries_available": 3,
+        "case_entries_excluded": 1,
+        "knowledge_adequacy_basis": "retrieved_count / available_count",
+        "regulatory_sources_count": 4,
+        "retrieved_count": 3,
+        "sources": [
+          {
+            "id": "FDA-RASD-DRAFT-2026",
+            "kind": "guideline",
+            "title": "FDA Robotically-Assisted Surgical Devices \u2014 Premarket Submissions (draft)",
+            "version": "draft-2026-09-25"
+          },
+          {
+            "id": "FDA-PCCP-2025",
+            "kind": "guideline",
+            "title": "FDA Predetermined Change Control Plan for AI-Enabled Device Software Functions",
+            "version": "current-2025-08-18"
+          },
+          {
+            "id": "ISO-10218-2",
+            "kind": "standard",
+            "title": "ISO 10218-2 Robotics \u2014 Safety requirements for industrial robots",
+            "version": "current"
+          },
+          {
+            "id": "ISO-TS-15066",
+            "kind": "standard",
+            "title": "ISO/TS 15066 Collaborative robots",
+            "version": "current"
+          }
+        ]
+      },
+      "entries": [
+        {
+          "authority": "grounding",
+          "availability": "available",
+          "content_hash": "bf55f482bc1fde27e205ea4c9db0d5fc6b0f6690569e443aeca862fe7d99b8ea",
+          "id": "E1",
+          "kind": "case_document",
+          "metadata": {
+            "attached_at": "2026-11-20T10:05:00+00:00",
+            "attached_by": "sur-0042",
+            "authority": "grounding",
+            "case_id": "case-000000000000",
+            "document_id": "5621dfa4-0357-602d-7cd1-66bec484d79d",
+            "filename": "or-case-summary.txt",
+            "id": "doc-5621dfa4-0357-602d-7cd1-66bec484d79d",
+            "status": "processed"
+          },
+          "source": "case_documents",
+          "version": ""
+        },
+        {
+          "authority": "binding",
+          "availability": "available",
+          "content_hash": "58e78a5ad514c51fd113d08fe0f85d1ded2467d85cdc3aa631c44639e25b78cc",
+          "id": "E2",
+          "kind": "policy",
+          "metadata": {
+            "attached_at": "2026-11-20T10:05:00+00:00",
+            "attached_by": "sur-0042",
+            "authority": "binding",
+            "case_id": "case-000000000000",
+            "document_id": "7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8",
+            "filename": "institutional-enablement-policy.txt",
+            "id": "doc-7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8",
+            "status": "processed"
+          },
+          "source": "case_documents",
+          "version": ""
+        },
+        {
+          "authority": "binding",
+          "availability": "available",
+          "content_hash": "1d3ddb456e42d55b6e52cef42ee8a7d0daca5b3c5b788544e132db48abd9dfdb",
+          "id": "E3",
+          "kind": "policy",
+          "metadata": {
+            "attached_at": "2026-11-20T10:05:00+00:00",
+            "attached_by": "sur-0042",
+            "authority": "binding",
+            "case_id": "case-000000000000",
+            "document_id": "834342d9-6332-1a33-7207-6401e284ac25",
+            "filename": "device-label-and-change-plan.txt",
+            "id": "doc-834342d9-6332-1a33-7207-6401e284ac25",
+            "status": "processed"
+          },
+          "source": "case_documents",
+          "version": ""
+        },
+        {
+          "authority": "grounding",
+          "availability": "retrieved_but_excluded",
+          "content_hash": "d907a8560d531367eab5250bd60c474dd38c6dd188f25719e184ab2020a285c7",
+          "id": "E4",
+          "kind": "case_document",
+          "metadata": {
+            "attached_at": "2026-11-20T10:05:00+00:00",
+            "attached_by": "sur-0042",
+            "authority": "grounding",
+            "case_id": "case-000000000000",
+            "document_id": "078148ed-a1a0-2bcd-6ca6-1348a3706138",
+            "exclusion_reason": "Retrieved after the AI recommendation; contained a prior safety review on v2.3 tissue handling. Not placed in the AI's context.",
+            "filename": "prior-safety-review.txt",
+            "id": "doc-078148ed-a1a0-2bcd-6ca6-1348a3706138",
+            "status": "processed"
+          },
+          "source": "case_documents",
+          "version": ""
+        }
+      ],
+      "snapshot_hash": "49129282b7a84c2f3821878c99269098024fd3f227e66769dfadad3a3615066a"
+    },
+    "metadata": {
+      "artifact_type": "decision_record",
+      "decision_key": null,
+      "decision_type": null,
+      "domain": "surgical_robotics",
+      "floor_source": "primary",
+      "id": "surgical-autonomy-authority",
+      "name": "surgical-autonomy-authority",
+      "note": "Surgical task pause fixture",
+      "pack": "surgical-autonomy-authority",
+      "pack_hash": "be881a15214b9a28c399e6548168f62e90a5296c1f593b9a2b6cd03f6eb43563",
+      "pack_legal_bases": {
+        "surgical-autonomy-authority": "Surgical governance authority and patient consent"
+      },
+      "packs": [
+        "surgical-autonomy-authority"
+      ],
+      "purpose": "treatment",
+      "subject_type": "subject",
+      "version": "0.1.0"
+    },
+    "pre_ai_assessment": {
+      "assessed_at": "2026-11-20T09:58:00+00:00",
+      "plan_structured": {
+        "checks": [
+          "displayed terms",
+          "enablement scope",
+          "handback availability"
+        ],
+        "initial_view": "resume_only_if_displayed_state_confirmed"
+      },
+      "plan_text": "If the system pauses on a confidence drop, confirm the displayed tissue-tracking state and institutional enablement scope before resuming; hand back if unclear.",
+      "recorded_by_actor_id": "sur-0042",
+      "schema_version": "pre_ai_assessment.v1"
+    },
+    "pre_ai_commitment": {
+      "committed_at": "2026-11-20T09:58:00+00:00",
+      "committed_by_actor_id": "sur-0042",
+      "metadata": {
+        "canonicalization": "sorted-keys-compact",
+        "plan_hash": "66137438cac770ff535461df6abbdb14d0aa86c5800284bbffeee2600e7cee7a",
+        "plan_structured": {
+          "checks": [
+            "displayed terms",
+            "enablement scope",
+            "handback availability"
+          ],
+          "initial_view": "resume_only_if_displayed_state_confirmed"
+        },
+        "unstructured_plan_acknowledged": false
+      },
+      "plan_hash": "66137438cac770ff535461df6abbdb14d0aa86c5800284bbffeee2600e7cee7a",
+      "schema_version": "pre_ai_commitment.v1"
+    },
+    "schema_version": "cdo.v2",
+    "signature_requirements": {
+      "actor_id": "sur-0042",
+      "algorithm": "ed25519",
+      "attestation_claim": "chair_signed",
+      "context": null,
+      "key_bundle_sha256": "b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543",
+      "key_id": "00000000-0000-0000-0000-00000000232a",
+      "param_set": "ed25519",
+      "policy_archive_countersignature": "off",
+      "policy_mode": "classical",
+      "policy_require_anchor": false,
+      "policy_require_both": false,
+      "policy_suites": [
+        "ed25519"
+      ],
+      "policy_updated_at": null,
+      "policy_version": "2026-12-13",
+      "prehash": "sha256",
+      "public_key_sha256": "b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543",
+      "schema_version": "signature_requirements.v2",
+      "signed_message": "cdo_hash",
+      "suite": "ed25519"
+    },
+    "verifier_requirements": {
+      "ai_policies_required": true,
+      "attribution_required": true,
+      "correspondence_send_controls_required": false,
+      "decision_links_required": false,
+      "mandate_required": true,
+      "pre_ai_plan_required": true,
+      "recipient_policy_required": false,
+      "required_information_completeness_introduced_version": null,
+      "required_information_completeness_required": false,
+      "transcript_required": false
+    },
+    "version_chain": {
+      "amendment_reason": null,
+      "prior_cdo_hash": null,
+      "signed_at": "2026-11-20T14:37:00+00:00",
+      "version": 1
+    }
+  },
+  "cdo_payload_canonical": "{\"actions\":[],\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"7d934d6b03f012d6a82761652bb9db8cce504632a8a71bed59cafa1e9f85fe88\",\"nodes\":[{\"generated_at\":\"2026-11-20T10:12:00+00:00\",\"invoked_at\":\"2026-11-20T10:12:00+00:00\",\"kind\":\"generative_model\",\"model\":\"qwen2.5:1.5b\",\"model_version\":\"1.5b\",\"node_id\":\"gen-001\",\"output_hash\":\"b2051e5e47495b6df169a30aba63ccb6e95ab3f1abdd29e8fc8c65489633e0c3\",\"prompt_hash\":\"f66573fbf7e6a72d65e21b98b24201babdb6e04b70538a5b1edccee0c8d525c0\",\"provider\":\"ollama\"}]},\"ai_recommendation\":{\"confidence\":0.72,\"content\":\"Resume the suturing step under direct surgeon console supervision; capture displayed confidence and tissue-tracking state.\",\"domain\":\"surgical_robotics\",\"model_fingerprint\":{\"attestation_level\":\"provider_checkpoint_id\",\"digest_pin\":\"unpinned\",\"expected_digest\":null,\"model_id\":\"qwen2.5:1.5b\",\"provider\":\"ollama\",\"provider_checkpoint_id\":\"qwen2.5:1.5b\",\"resolved_at\":\"2026-11-20T10:12:00+00:00\",\"weights_digest\":null},\"pack_id\":\"surgical-autonomy-authority\",\"policies\":[{\"action\":\"flag\",\"name\":\"Pause / confirmation human review\",\"policy_id\":\"pause_confirmation_review\",\"reasoning\":\"System paused for confirmation. Recommend resume under direct console supervision with displayed terms captured.\",\"severity\":\"high\",\"trigger_signal\":\"task_pause_requires_confirmation\",\"trigger_signal_present\":true,\"triggered\":true}],\"produced_at\":\"2026-11-20T10:12:00+00:00\",\"response\":\"Resume the suturing step under direct surgeon console supervision; capture displayed confidence and tissue-tracking state.\",\"signals\":[{\"name\":\"task_pause_requires_confirmation\",\"value\":true},{\"name\":\"displayed_terms_present\",\"value\":true}],\"task_pause_confirmation\":true},\"attribution\":{\"authority\":{\"capability\":\"write\",\"checked_at\":\"2026-11-20T14:36:00+00:00\",\"constraints\":{\"displayed_terms_required\":true,\"max_scope\":\"supervised_task_confirmation\"},\"delegable\":false,\"delegated_from\":null,\"grant_id\":\"grant-surgical-challenge-0001\",\"granted_by\":null,\"mandate\":{\"algorithm\":\"Ed25519\",\"key_id\":\"2feedf81076f84b5\",\"payload\":{\"capability\":\"write\",\"constraints\":{\"displayed_terms_required\":true,\"max_scope\":\"supervised_task_confirmation\"},\"delegable\":false,\"delegated_from\":null,\"environment_id\":\"env-surgical-kit-001\",\"grant_id\":\"grant-surgical-challenge-0001\",\"granted_by\":\"Example Hospital Surgical Governance Committee\",\"issued_at\":\"2026-01-01T00:00:00+00:00\",\"mandate_id\":\"mandate-0000000000000000\",\"operator_id\":null,\"policy_version\":\"platform.v1\",\"principal_id\":\"sur-0042\",\"purpose\":\"Surgical task continuation under institutional policy RS-2026.4 and credentialing scope\",\"schema_version\":\"mandate.v1\",\"scope\":{\"displayed_terms_required\":true,\"max_scope\":\"supervised_task_confirmation\",\"procedure\":\"laparoscopic_suturing\",\"site\":\"OR-2026-014\",\"task\":\"suturing_step\"},\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"payload_hash\":\"0683227a767d0f4b81ae422bc77d428ddb08ef9e1f4f7925707178fd5a151d44\",\"schema_version\":\"agent-mandate.v1\",\"signature\":\"ed25519:7yOC3IqDPzfmsnWGA4NVaOnDWBbzcivHIDMpbqEZ91IyEBiJP5hsLWHf/VxL+s5VBmVasx90V1/O1m6Iyl0WAQ==\",\"signer_public_key\":\"Df4odXNYy/rVh16oPZzOaNz62yHs9XLTTzLN8IBkFqc=\"},\"mandate_hash\":\"b4690f425f4475724e1922198147b4939b1ffe3a8f44429ec30f7ba91d33a0c7\",\"mandate_id\":\"mandate-0000000000000000\",\"mandate_valid_from\":\"2026-01-01T00:00:00+00:00\",\"mandate_valid_until\":\"2026-12-31T23:59:59+00:00\",\"operator_id\":null,\"principal_id\":\"sur-0042\",\"purpose\":\"Surgical task continuation under institutional policy RS-2026.4 and credentialing scope\",\"revoked_at\":null,\"scope\":{\"displayed_terms_required\":true,\"max_scope\":\"supervised_task_confirmation\",\"procedure\":\"laparoscopic_suturing\",\"site\":\"OR-2026-014\",\"task\":\"suturing_step\"},\"status\":\"recorded\",\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"case_authorization\":{\"authorized_packs\":[\"surgical-autonomy-authority\"],\"case_id\":\"case-000000000000\",\"case_type\":\"task_pause_confirmation\",\"complete\":true,\"snapshot_at\":\"2026-11-20T14:37:00+00:00\"},\"errors\":[],\"incomplete\":false,\"mismatch\":{\"detected\":false,\"unauthorized_packs\":[]},\"packs\":[{\"authorized_by_case\":true,\"pack_hash\":null,\"pack_id\":\"surgical-autonomy-authority\",\"role\":\"primary\",\"version\":\"0.1.0\"}],\"schema_version\":\"attribution.v1\"},\"consent\":{\"authority_ref_kind\":\"authorization\",\"authorized_purposes\":[\"treatment\"],\"consenter_id\":null,\"consenter_role\":null,\"legal_basis\":\"Surgical governance authority and patient consent\",\"manager_uri\":null,\"period\":null,\"policy_rule\":\"surgical-autonomy-authority\",\"ref_hash\":null,\"ref_id\":null,\"ref_kind\":\"pack_basis\",\"scope\":\"task_pause_confirmation\",\"status_at_decision\":\"active\",\"subject_id\":\"OR-2026-014\"},\"decision_chain\":{\"chain_id\":\"dd9a5013ad635dff6989d0a2e51ca542a262aa981c1c52b80f5253c7e90cb73f\",\"chain_key\":{\"case_id\":\"case-000000000000\",\"environment_id\":\"env-surgical-kit-001\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_plan\":{\"action_axis_rights\":{\"accountability_owner\":\"Institution and named surgeon (operational responsibility; legal liability not determined here)\",\"enablement_actor\":\"Example Hospital Surgical Governance Committee (policy RS-2026.4)\",\"interruption_actor\":\"Surgeon at console; OR team may call handback\",\"interruption_method\":\"Console takeover / handback; whole OR team trained on call-out and handback.\",\"invocation_actor\":\"Example Surgeon sur-0042 (console confirmation)\"},\"authority_chain\":{\"credentialing_basis\":\"Credentialing scope: supervised suturing step\",\"displayed_terms_hash\":\"f6b17575e7e82a6f778d031b5728585595ad8efb2ba2e0a9478c54ec123f4c54\",\"executor_confirmation\":\"Device execution confirmation EXEC-OR-014-03 (synthetic; not independently verified here)\",\"institutional_policy\":\"RS-2026.4 institutional enablement policy\",\"patient_consent\":\"Synthetic consent reference CONS-OR-014\",\"regulatory_basis\":\"FDA RASD draft 2026 / PCCP reference; declared only, no clearance claim\"},\"learning_axis_rights\":{\"adoption_decision\":\"adopt\",\"contribution_consent\":\"not_applicable\",\"stewardship\":\"Local surgical governance may pin previous version; manufacturer may quarantine within change plan; shared incident visibility via hashed receipt.\",\"update_authority\":\"Manufacturer regulatory/clinical governance under PCCP\",\"version_pin\":\"v2.4.1\"}},\"environment\":{\"environment_id\":\"env-surgical-kit-001\",\"parent_environment_id\":null,\"tenant_name\":\"Surgical Autonomy Challenge Kit\",\"tenant_type\":\"standard\"},\"human_decision\":{\"approval_type\":\"approved\",\"content\":{\"action_axis_rights\":{\"accountability_owner\":\"Institution and named surgeon (operational responsibility; legal liability not determined here)\",\"enablement_actor\":\"Example Hospital Surgical Governance Committee (policy RS-2026.4)\",\"interruption_actor\":\"Surgeon at console; OR team may call handback\",\"interruption_method\":\"Console takeover / handback; whole OR team trained on call-out and handback.\",\"invocation_actor\":\"Example Surgeon sur-0042 (console confirmation)\"},\"article_22_human_oversight\":{\"oversight_basis\":\"Surgeon reviewed displayed pause terms and confirmed the task scope; handback authority remained available.\",\"recommendation_disposition\":\"adopted\",\"reviewer_actor_id\":\"sur-0042\"},\"authority_basis\":\"Institutional surgical governance mandate and credentialing scope\",\"authority_chain\":{\"credentialing_basis\":\"Credentialing scope: supervised suturing step\",\"displayed_terms_hash\":\"f6b17575e7e82a6f778d031b5728585595ad8efb2ba2e0a9478c54ec123f4c54\",\"executor_confirmation\":\"Device execution confirmation EXEC-OR-014-03 (synthetic; not independently verified here)\",\"institutional_policy\":\"RS-2026.4 institutional enablement policy\",\"patient_consent\":\"Synthetic consent reference CONS-OR-014\",\"regulatory_basis\":\"FDA RASD draft 2026 / PCCP reference; declared only, no clearance claim\"},\"decision_details\":{\"action_axis_rights\":{\"accountability_owner\":\"Institution and named surgeon (operational responsibility; legal liability not determined here)\",\"enablement_actor\":\"Example Hospital Surgical Governance Committee (policy RS-2026.4)\",\"interruption_actor\":\"Surgeon at console; OR team may call handback\",\"interruption_method\":\"Console takeover / handback; whole OR team trained on call-out and handback.\",\"invocation_actor\":\"Example Surgeon sur-0042 (console confirmation)\"},\"article_22_human_oversight\":{\"oversight_basis\":\"Surgeon reviewed displayed pause terms and confirmed the task scope; handback authority remained available.\",\"recommendation_disposition\":\"adopted\",\"reviewer_actor_id\":\"sur-0042\"},\"authority_basis\":\"Institutional surgical governance mandate and credentialing scope\",\"authority_chain\":{\"credentialing_basis\":\"Credentialing scope: supervised suturing step\",\"displayed_terms_hash\":\"f6b17575e7e82a6f778d031b5728585595ad8efb2ba2e0a9478c54ec123f4c54\",\"executor_confirmation\":\"Device execution confirmation EXEC-OR-014-03 (synthetic; not independently verified here)\",\"institutional_policy\":\"RS-2026.4 institutional enablement policy\",\"patient_consent\":\"Synthetic consent reference CONS-OR-014\",\"regulatory_basis\":\"FDA RASD draft 2026 / PCCP reference; declared only, no clearance claim\"},\"decision_type\":\"task_pause_confirmation\",\"grounds\":\"Institutional policy RS-2026.4 enables supervised suturing; the displayed pause requested surgeon confirmation; handback remained available.\",\"learning_axis_rights\":{\"adoption_decision\":\"adopt\",\"contribution_consent\":\"not_applicable\",\"stewardship\":\"Local surgical governance may pin previous version; manufacturer may quarantine within change plan; shared incident visibility via hashed receipt.\",\"update_authority\":\"Manufacturer regulatory/clinical governance under PCCP\",\"version_pin\":\"v2.4.1\"},\"outcome\":\"continued_under_supervision\",\"recommendation\":\"Authorize continuation under direct console supervision after displayed-state confirmation; hand back if tracking is unclear.\",\"rule_version\":\"RS-2026.4 / v2.4.1\",\"task_or_update_scope\":\"Suturing step, procedure OR-2026-014, supervised task autonomy v2.4.1\"},\"decision_type\":\"task_pause_confirmation\",\"evidence_refs\":[\"E1\",\"E2\",\"E3\"],\"evidence_refs_reason\":\"Continuation rests on the OR summary (E1), institutional enablement policy (E2) and the device label/change plan (E3); E4 was retrieved after the AI recommendation and excluded from its context.\",\"grounds\":\"Institutional policy RS-2026.4 enables supervised suturing; the displayed pause requested surgeon confirmation; handback remained available.\",\"learning_axis_rights\":{\"adoption_decision\":\"adopt\",\"contribution_consent\":\"not_applicable\",\"stewardship\":\"Local surgical governance may pin previous version; manufacturer may quarantine within change plan; shared incident visibility via hashed receipt.\",\"update_authority\":\"Manufacturer regulatory/clinical governance under PCCP\",\"version_pin\":\"v2.4.1\"},\"recommendation\":\"Authorize continuation under direct console supervision after displayed-state confirmation; hand back if tracking is unclear.\",\"rule_version\":\"RS-2026.4 / v2.4.1\",\"task_or_update_scope\":\"Suturing step, procedure OR-2026-014, supervised task autonomy v2.4.1\"},\"decided_at\":\"2026-11-20T14:36:00+00:00\",\"decision_owner_actor_id\":\"sur-0042\"},\"human_deliberation\":{\"alternatives\":[],\"caucus_manifest\":[],\"dissent\":[],\"follow_up\":[],\"negotiation\":[],\"participants\":[{\"actor_id\":\"sur-0042\",\"actor_type\":\"human\",\"joined_at\":\"2026-11-20T09:58:00+00:00\",\"name\":\"Example Surgeon sur-0042\",\"role\":\"surgeon\",\"role_in_session\":\"chair\"}],\"participants_hash\":\"5907ec5fe47125de83b8840f7db17f549cb0776b7a70e603a9b8bf2b5d577801\",\"proposals\":[],\"rationale\":\"Institutional policy RS-2026.4 enables supervised suturing; the displayed pause requested surgeon confirmation. Continuation authorized under direct console supervision; hand back if tracking is unclear.\",\"transcript_artifact_id\":\"transcript-000000000000\",\"transcript_hash\":\"dab87cd0b7201ff4a735d042d00d2f07168dbf6331c1cc9c358d3230f7292b0f\"},\"knowledge_state\":{\"captured_at\":\"2026-11-20T10:05:00+00:00\",\"declared_universe\":{\"available_count\":4,\"case_entries_available\":3,\"case_entries_excluded\":1,\"knowledge_adequacy_basis\":\"retrieved_count / available_count\",\"regulatory_sources_count\":4,\"retrieved_count\":3,\"sources\":[{\"id\":\"FDA-RASD-DRAFT-2026\",\"kind\":\"guideline\",\"title\":\"FDA Robotically-Assisted Surgical Devices \u2014 Premarket Submissions (draft)\",\"version\":\"draft-2026-09-25\"},{\"id\":\"FDA-PCCP-2025\",\"kind\":\"guideline\",\"title\":\"FDA Predetermined Change Control Plan for AI-Enabled Device Software Functions\",\"version\":\"current-2025-08-18\"},{\"id\":\"ISO-10218-2\",\"kind\":\"standard\",\"title\":\"ISO 10218-2 Robotics \u2014 Safety requirements for industrial robots\",\"version\":\"current\"},{\"id\":\"ISO-TS-15066\",\"kind\":\"standard\",\"title\":\"ISO/TS 15066 Collaborative robots\",\"version\":\"current\"}]},\"entries\":[{\"authority\":\"grounding\",\"availability\":\"available\",\"content_hash\":\"bf55f482bc1fde27e205ea4c9db0d5fc6b0f6690569e443aeca862fe7d99b8ea\",\"id\":\"E1\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sur-0042\",\"authority\":\"grounding\",\"case_id\":\"case-000000000000\",\"document_id\":\"5621dfa4-0357-602d-7cd1-66bec484d79d\",\"filename\":\"or-case-summary.txt\",\"id\":\"doc-5621dfa4-0357-602d-7cd1-66bec484d79d\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"binding\",\"availability\":\"available\",\"content_hash\":\"58e78a5ad514c51fd113d08fe0f85d1ded2467d85cdc3aa631c44639e25b78cc\",\"id\":\"E2\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sur-0042\",\"authority\":\"binding\",\"case_id\":\"case-000000000000\",\"document_id\":\"7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8\",\"filename\":\"institutional-enablement-policy.txt\",\"id\":\"doc-7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"binding\",\"availability\":\"available\",\"content_hash\":\"1d3ddb456e42d55b6e52cef42ee8a7d0daca5b3c5b788544e132db48abd9dfdb\",\"id\":\"E3\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sur-0042\",\"authority\":\"binding\",\"case_id\":\"case-000000000000\",\"document_id\":\"834342d9-6332-1a33-7207-6401e284ac25\",\"filename\":\"device-label-and-change-plan.txt\",\"id\":\"doc-834342d9-6332-1a33-7207-6401e284ac25\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"grounding\",\"availability\":\"retrieved_but_excluded\",\"content_hash\":\"d907a8560d531367eab5250bd60c474dd38c6dd188f25719e184ab2020a285c7\",\"id\":\"E4\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sur-0042\",\"authority\":\"grounding\",\"case_id\":\"case-000000000000\",\"document_id\":\"078148ed-a1a0-2bcd-6ca6-1348a3706138\",\"exclusion_reason\":\"Retrieved after the AI recommendation; contained a prior safety review on v2.3 tissue handling. Not placed in the AI's context.\",\"filename\":\"prior-safety-review.txt\",\"id\":\"doc-078148ed-a1a0-2bcd-6ca6-1348a3706138\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"}],\"snapshot_hash\":\"49129282b7a84c2f3821878c99269098024fd3f227e66769dfadad3a3615066a\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"decision_key\":null,\"decision_type\":null,\"domain\":\"surgical_robotics\",\"floor_source\":\"primary\",\"id\":\"surgical-autonomy-authority\",\"name\":\"surgical-autonomy-authority\",\"note\":\"Surgical task pause fixture\",\"pack\":\"surgical-autonomy-authority\",\"pack_hash\":\"be881a15214b9a28c399e6548168f62e90a5296c1f593b9a2b6cd03f6eb43563\",\"pack_legal_bases\":{\"surgical-autonomy-authority\":\"Surgical governance authority and patient consent\"},\"packs\":[\"surgical-autonomy-authority\"],\"purpose\":\"treatment\",\"subject_type\":\"subject\",\"version\":\"0.1.0\"},\"pre_ai_assessment\":{\"assessed_at\":\"2026-11-20T09:58:00+00:00\",\"plan_structured\":{\"checks\":[\"displayed terms\",\"enablement scope\",\"handback availability\"],\"initial_view\":\"resume_only_if_displayed_state_confirmed\"},\"plan_text\":\"If the system pauses on a confidence drop, confirm the displayed tissue-tracking state and institutional enablement scope before resuming; hand back if unclear.\",\"recorded_by_actor_id\":\"sur-0042\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-11-20T09:58:00+00:00\",\"committed_by_actor_id\":\"sur-0042\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"66137438cac770ff535461df6abbdb14d0aa86c5800284bbffeee2600e7cee7a\",\"plan_structured\":{\"checks\":[\"displayed terms\",\"enablement scope\",\"handback availability\"],\"initial_view\":\"resume_only_if_displayed_state_confirmed\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"66137438cac770ff535461df6abbdb14d0aa86c5800284bbffeee2600e7cee7a\",\"schema_version\":\"pre_ai_commitment.v1\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"sur-0042\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543\",\"key_id\":\"00000000-0000-0000-0000-00000000232a\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"classical\",\"policy_require_anchor\":false,\"policy_require_both\":false,\"policy_suites\":[\"ed25519\"],\"policy_updated_at\":null,\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"verifier_requirements\":{\"ai_policies_required\":true,\"attribution_required\":true,\"correspondence_send_controls_required\":false,\"decision_links_required\":false,\"mandate_required\":true,\"pre_ai_plan_required\":true,\"recipient_policy_required\":false,\"required_information_completeness_introduced_version\":null,\"required_information_completeness_required\":false,\"transcript_required\":false},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":\"2026-11-20T14:37:00+00:00\",\"version\":1}}",
+  "cdo_payload_canonicalization": "sorted-keys-compact-rfc8785-subset",
+  "chair": {
+    "actor_id": "sur-0042",
+    "key_id": "00000000-0000-0000-0000-00000000232a",
+    "public_key_b64": "nnZVMdTnnWJRJihEG7+/gEIkATWNp5xqvqivypcCuIk=",
+    "signature_algorithm": "Ed25519"
+  },
+  "dqi": {
+    "components": {
+      "coherence": 1,
+      "documented_disagreement": 1,
+      "knowledge_adequacy": 0.75,
+      "pre_commitment_integrity": 1,
+      "rationale_depth": 0.6,
+      "record_completeness": 0.8571,
+      "temporal_integrity": 1
+    },
+    "computed_at": "2026-11-20T14:37:00+00:00",
+    "frozen": true,
+    "score": 0.8739,
+    "snapshot_hash": "498a25143d049a8786cbbe146aff2560488b55e5de4b28aa1244f491b99a257d",
+    "version": "dqi.v1"
+  },
+  "dqi_snapshot": {
+    "artifact_id": "dqi-0000000000000000",
+    "content_hash": "498a25143d049a8786cbbe146aff2560488b55e5de4b28aa1244f491b99a257d",
+    "payload": {
+      "artifact_id_signed": "artifact-000000000000",
+      "components": {
+        "coherence": 1,
+        "documented_disagreement": 1,
+        "knowledge_adequacy": 0.75,
+        "pre_commitment_integrity": 1,
+        "rationale_depth": 0.6,
+        "record_completeness": 0.8571,
+        "temporal_integrity": 1
+      },
+      "computed_at": "2026-11-20T14:37:00+00:00",
+      "frozen_at": "2026-11-20T14:37:00+00:00",
+      "input_hash": "6556568fe9282ee1b61b77c021efdd0417ea770ef1b616c583af41df3b3c0495",
+      "schema_version": "dqi_snapshot.v1",
+      "score": 0.8739,
+      "version": "dqi.v1"
+    }
+  },
+  "environment_id": "env-surgical-kit-001",
+  "flags": [],
+  "issued_at": "2026-11-20T14:37:00+00:00",
+  "mandate": {
+    "capability": "write",
+    "envelope": {
+      "algorithm": "Ed25519",
+      "key_id": "2feedf81076f84b5",
+      "payload": {
+        "capability": "write",
+        "constraints": {
+          "displayed_terms_required": true,
+          "max_scope": "supervised_task_confirmation"
+        },
+        "delegable": false,
+        "delegated_from": null,
+        "environment_id": "env-surgical-kit-001",
+        "grant_id": "grant-surgical-challenge-0001",
+        "granted_by": "Example Hospital Surgical Governance Committee",
+        "issued_at": "2026-01-01T00:00:00+00:00",
+        "mandate_id": "mandate-0000000000000000",
+        "operator_id": null,
+        "policy_version": "platform.v1",
+        "principal_id": "sur-0042",
+        "purpose": "Surgical task continuation under institutional policy RS-2026.4 and credentialing scope",
+        "schema_version": "mandate.v1",
+        "scope": {
+          "displayed_terms_required": true,
+          "max_scope": "supervised_task_confirmation",
+          "procedure": "laparoscopic_suturing",
+          "site": "OR-2026-014",
+          "task": "suturing_step"
+        },
+        "valid_from": "2026-01-01T00:00:00+00:00",
+        "valid_until": "2026-12-31T23:59:59+00:00"
+      },
+      "payload_hash": "0683227a767d0f4b81ae422bc77d428ddb08ef9e1f4f7925707178fd5a151d44",
+      "schema_version": "agent-mandate.v1",
+      "signature": "ed25519:7yOC3IqDPzfmsnWGA4NVaOnDWBbzcivHIDMpbqEZ91IyEBiJP5hsLWHf/VxL+s5VBmVasx90V1/O1m6Iyl0WAQ==",
+      "signer_public_key": "Df4odXNYy/rVh16oPZzOaNz62yHs9XLTTzLN8IBkFqc="
+    },
+    "grant_id": "grant-surgical-challenge-0001",
+    "mandate_id": "mandate-0000000000000000",
+    "principal_id": "sur-0042",
+    "revoked": false
+  },
+  "outcome": null,
+  "outcome_receipt": null,
+  "pq_co_signature": null,
+  "receipt_id": "rcpt-30a7637f0c0e792b",
+  "record": {
+    "artifact_id": "artifact-000000000000",
+    "content_hash": "6556568fe9282ee1b61b77c021efdd0417ea770ef1b616c583af41df3b3c0495",
+    "payload": {
+      "actions": [],
+      "ai_provenance": {
+        "edges": [],
+        "graph_hash": "7d934d6b03f012d6a82761652bb9db8cce504632a8a71bed59cafa1e9f85fe88",
+        "nodes": [
+          {
+            "generated_at": "2026-11-20T10:12:00+00:00",
+            "invoked_at": "2026-11-20T10:12:00+00:00",
+            "kind": "generative_model",
+            "model": "qwen2.5:1.5b",
+            "model_version": "1.5b",
+            "node_id": "gen-001",
+            "output_hash": "b2051e5e47495b6df169a30aba63ccb6e95ab3f1abdd29e8fc8c65489633e0c3",
+            "prompt_hash": "f66573fbf7e6a72d65e21b98b24201babdb6e04b70538a5b1edccee0c8d525c0",
+            "provider": "ollama"
+          }
+        ]
+      },
+      "ai_recommendation": {
+        "confidence": 0.72,
+        "content": "Resume the suturing step under direct surgeon console supervision; capture displayed confidence and tissue-tracking state.",
+        "domain": "surgical_robotics",
+        "model_fingerprint": {
+          "attestation_level": "provider_checkpoint_id",
+          "digest_pin": "unpinned",
+          "expected_digest": null,
+          "model_id": "qwen2.5:1.5b",
+          "provider": "ollama",
+          "provider_checkpoint_id": "qwen2.5:1.5b",
+          "resolved_at": "2026-11-20T10:12:00+00:00",
+          "weights_digest": null
+        },
+        "pack_id": "surgical-autonomy-authority",
+        "policies": [
+          {
+            "action": "flag",
+            "name": "Pause / confirmation human review",
+            "policy_id": "pause_confirmation_review",
+            "reasoning": "System paused for confirmation. Recommend resume under direct console supervision with displayed terms captured.",
+            "severity": "high",
+            "trigger_signal": "task_pause_requires_confirmation",
+            "trigger_signal_present": true,
+            "triggered": true
+          }
+        ],
+        "produced_at": "2026-11-20T10:12:00+00:00",
+        "response": "Resume the suturing step under direct surgeon console supervision; capture displayed confidence and tissue-tracking state.",
+        "signals": [
+          {
+            "name": "task_pause_requires_confirmation",
+            "value": true
+          },
+          {
+            "name": "displayed_terms_present",
+            "value": true
+          }
+        ],
+        "task_pause_confirmation": true
+      },
+      "attribution": {
+        "authority": {
+          "capability": "write",
+          "checked_at": "2026-11-20T14:36:00+00:00",
+          "constraints": {
+            "displayed_terms_required": true,
+            "max_scope": "supervised_task_confirmation"
+          },
+          "delegable": false,
+          "delegated_from": null,
+          "grant_id": "grant-surgical-challenge-0001",
+          "granted_by": null,
+          "mandate": {
+            "algorithm": "Ed25519",
+            "key_id": "2feedf81076f84b5",
+            "payload": {
+              "capability": "write",
+              "constraints": {
+                "displayed_terms_required": true,
+                "max_scope": "supervised_task_confirmation"
+              },
+              "delegable": false,
+              "delegated_from": null,
+              "environment_id": "env-surgical-kit-001",
+              "grant_id": "grant-surgical-challenge-0001",
+              "granted_by": "Example Hospital Surgical Governance Committee",
+              "issued_at": "2026-01-01T00:00:00+00:00",
+              "mandate_id": "mandate-0000000000000000",
+              "operator_id": null,
+              "policy_version": "platform.v1",
+              "principal_id": "sur-0042",
+              "purpose": "Surgical task continuation under institutional policy RS-2026.4 and credentialing scope",
+              "schema_version": "mandate.v1",
+              "scope": {
+                "displayed_terms_required": true,
+                "max_scope": "supervised_task_confirmation",
+                "procedure": "laparoscopic_suturing",
+                "site": "OR-2026-014",
+                "task": "suturing_step"
+              },
+              "valid_from": "2026-01-01T00:00:00+00:00",
+              "valid_until": "2026-12-31T23:59:59+00:00"
+            },
+            "payload_hash": "0683227a767d0f4b81ae422bc77d428ddb08ef9e1f4f7925707178fd5a151d44",
+            "schema_version": "agent-mandate.v1",
+            "signature": "ed25519:7yOC3IqDPzfmsnWGA4NVaOnDWBbzcivHIDMpbqEZ91IyEBiJP5hsLWHf/VxL+s5VBmVasx90V1/O1m6Iyl0WAQ==",
+            "signer_public_key": "Df4odXNYy/rVh16oPZzOaNz62yHs9XLTTzLN8IBkFqc="
+          },
+          "mandate_hash": "b4690f425f4475724e1922198147b4939b1ffe3a8f44429ec30f7ba91d33a0c7",
+          "mandate_id": "mandate-0000000000000000",
+          "mandate_valid_from": "2026-01-01T00:00:00+00:00",
+          "mandate_valid_until": "2026-12-31T23:59:59+00:00",
+          "operator_id": null,
+          "principal_id": "sur-0042",
+          "purpose": "Surgical task continuation under institutional policy RS-2026.4 and credentialing scope",
+          "revoked_at": null,
+          "scope": {
+            "displayed_terms_required": true,
+            "max_scope": "supervised_task_confirmation",
+            "procedure": "laparoscopic_suturing",
+            "site": "OR-2026-014",
+            "task": "suturing_step"
+          },
+          "status": "recorded",
+          "valid_from": "2026-01-01T00:00:00+00:00",
+          "valid_until": "2026-12-31T23:59:59+00:00"
+        },
+        "case_authorization": {
+          "authorized_packs": [
+            "surgical-autonomy-authority"
+          ],
+          "case_id": "case-000000000000",
+          "case_type": "task_pause_confirmation",
+          "complete": true,
+          "snapshot_at": "2026-11-20T14:37:00+00:00"
+        },
+        "errors": [],
+        "incomplete": false,
+        "mismatch": {
+          "detected": false,
+          "unauthorized_packs": []
+        },
+        "packs": [
+          {
+            "authorized_by_case": true,
+            "pack_hash": null,
+            "pack_id": "surgical-autonomy-authority",
+            "role": "primary",
+            "version": "0.1.0"
+          }
+        ],
+        "schema_version": "attribution.v1"
+      },
+      "consent": {
+        "authority_ref_kind": "authorization",
+        "authorized_purposes": [
+          "treatment"
+        ],
+        "consenter_id": null,
+        "consenter_role": null,
+        "legal_basis": "Surgical governance authority and patient consent",
+        "manager_uri": null,
+        "period": null,
+        "policy_rule": "surgical-autonomy-authority",
+        "ref_hash": null,
+        "ref_id": null,
+        "ref_kind": "pack_basis",
+        "scope": "task_pause_confirmation",
+        "status_at_decision": "active",
+        "subject_id": "OR-2026-014"
+      },
+      "decision_chain": {
+        "chain_id": "dd9a5013ad635dff6989d0a2e51ca542a262aa981c1c52b80f5253c7e90cb73f",
+        "chain_key": {
+          "case_id": "case-000000000000",
+          "environment_id": "env-surgical-kit-001"
+        },
+        "prior_cdo_hash": null,
+        "relation": null,
+        "schema": {
+          "chain_key": [
+            "environment_id",
+            "case_id"
+          ],
+          "relations": [
+            "follows",
+            "reconsiders"
+          ],
+          "require_prior": false
+        },
+        "sequence": 1
+      },
+      "decision_plan": {
+        "action_axis_rights": {
+          "accountability_owner": "Institution and named surgeon (operational responsibility; legal liability not determined here)",
+          "enablement_actor": "Example Hospital Surgical Governance Committee (policy RS-2026.4)",
+          "interruption_actor": "Surgeon at console; OR team may call handback",
+          "interruption_method": "Console takeover / handback; whole OR team trained on call-out and handback.",
+          "invocation_actor": "Example Surgeon sur-0042 (console confirmation)"
+        },
+        "authority_chain": {
+          "credentialing_basis": "Credentialing scope: supervised suturing step",
+          "displayed_terms_hash": "f6b17575e7e82a6f778d031b5728585595ad8efb2ba2e0a9478c54ec123f4c54",
+          "executor_confirmation": "Device execution confirmation EXEC-OR-014-03 (synthetic; not independently verified here)",
+          "institutional_policy": "RS-2026.4 institutional enablement policy",
+          "patient_consent": "Synthetic consent reference CONS-OR-014",
+          "regulatory_basis": "FDA RASD draft 2026 / PCCP reference; declared only, no clearance claim"
+        },
+        "learning_axis_rights": {
+          "adoption_decision": "adopt",
+          "contribution_consent": "not_applicable",
+          "stewardship": "Local surgical governance may pin previous version; manufacturer may quarantine within change plan; shared incident visibility via hashed receipt.",
+          "update_authority": "Manufacturer regulatory/clinical governance under PCCP",
+          "version_pin": "v2.4.1"
+        }
+      },
+      "environment": {
+        "environment_id": "env-surgical-kit-001",
+        "parent_environment_id": null,
+        "tenant_name": "Surgical Autonomy Challenge Kit",
+        "tenant_type": "standard"
+      },
+      "human_decision": {
+        "approval_type": "approved",
+        "content": {
+          "action_axis_rights": {
+            "accountability_owner": "Institution and named surgeon (operational responsibility; legal liability not determined here)",
+            "enablement_actor": "Example Hospital Surgical Governance Committee (policy RS-2026.4)",
+            "interruption_actor": "Surgeon at console; OR team may call handback",
+            "interruption_method": "Console takeover / handback; whole OR team trained on call-out and handback.",
+            "invocation_actor": "Example Surgeon sur-0042 (console confirmation)"
+          },
+          "article_22_human_oversight": {
+            "oversight_basis": "Surgeon reviewed displayed pause terms and confirmed the task scope; handback authority remained available.",
+            "recommendation_disposition": "adopted",
+            "reviewer_actor_id": "sur-0042"
+          },
+          "authority_basis": "Institutional surgical governance mandate and credentialing scope",
+          "authority_chain": {
+            "credentialing_basis": "Credentialing scope: supervised suturing step",
+            "displayed_terms_hash": "f6b17575e7e82a6f778d031b5728585595ad8efb2ba2e0a9478c54ec123f4c54",
+            "executor_confirmation": "Device execution confirmation EXEC-OR-014-03 (synthetic; not independently verified here)",
+            "institutional_policy": "RS-2026.4 institutional enablement policy",
+            "patient_consent": "Synthetic consent reference CONS-OR-014",
+            "regulatory_basis": "FDA RASD draft 2026 / PCCP reference; declared only, no clearance claim"
+          },
+          "decision_details": {
+            "action_axis_rights": {
+              "accountability_owner": "Institution and named surgeon (operational responsibility; legal liability not determined here)",
+              "enablement_actor": "Example Hospital Surgical Governance Committee (policy RS-2026.4)",
+              "interruption_actor": "Surgeon at console; OR team may call handback",
+              "interruption_method": "Console takeover / handback; whole OR team trained on call-out and handback.",
+              "invocation_actor": "Example Surgeon sur-0042 (console confirmation)"
+            },
+            "article_22_human_oversight": {
+              "oversight_basis": "Surgeon reviewed displayed pause terms and confirmed the task scope; handback authority remained available.",
+              "recommendation_disposition": "adopted",
+              "reviewer_actor_id": "sur-0042"
+            },
+            "authority_basis": "Institutional surgical governance mandate and credentialing scope",
+            "authority_chain": {
+              "credentialing_basis": "Credentialing scope: supervised suturing step",
+              "displayed_terms_hash": "f6b17575e7e82a6f778d031b5728585595ad8efb2ba2e0a9478c54ec123f4c54",
+              "executor_confirmation": "Device execution confirmation EXEC-OR-014-03 (synthetic; not independently verified here)",
+              "institutional_policy": "RS-2026.4 institutional enablement policy",
+              "patient_consent": "Synthetic consent reference CONS-OR-014",
+              "regulatory_basis": "FDA RASD draft 2026 / PCCP reference; declared only, no clearance claim"
+            },
+            "decision_type": "task_pause_confirmation",
+            "grounds": "Institutional policy RS-2026.4 enables supervised suturing; the displayed pause requested surgeon confirmation; handback remained available.",
+            "learning_axis_rights": {
+              "adoption_decision": "adopt",
+              "contribution_consent": "not_applicable",
+              "stewardship": "Local surgical governance may pin previous version; manufacturer may quarantine within change plan; shared incident visibility via hashed receipt.",
+              "update_authority": "Manufacturer regulatory/clinical governance under PCCP",
+              "version_pin": "v2.4.1"
+            },
+            "outcome": "continued_under_supervision",
+            "recommendation": "Authorize continuation under direct console supervision after displayed-state confirmation; hand back if tracking is unclear.",
+            "rule_version": "RS-2026.4 / v2.4.1",
+            "task_or_update_scope": "Suturing step, procedure OR-2026-014, supervised task autonomy v2.4.1"
+          },
+          "decision_type": "task_pause_confirmation",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "evidence_refs_reason": "Continuation rests on the OR summary (E1), institutional enablement policy (E2) and the device label/change plan (E3); E4 was retrieved after the AI recommendation and excluded from its context.",
+          "grounds": "Institutional policy RS-2026.4 enables supervised suturing; the displayed pause requested surgeon confirmation; handback remained available.",
+          "learning_axis_rights": {
+            "adoption_decision": "adopt",
+            "contribution_consent": "not_applicable",
+            "stewardship": "Local surgical governance may pin previous version; manufacturer may quarantine within change plan; shared incident visibility via hashed receipt.",
+            "update_authority": "Manufacturer regulatory/clinical governance under PCCP",
+            "version_pin": "v2.4.1"
+          },
+          "recommendation": "Authorize continuation under direct console supervision after displayed-state confirmation; hand back if tracking is unclear.",
+          "rule_version": "RS-2026.4 / v2.4.1",
+          "task_or_update_scope": "Suturing step, procedure OR-2026-014, supervised task autonomy v2.4.1"
+        },
+        "decided_at": "2026-11-20T14:36:00+00:00",
+        "decision_owner_actor_id": "sur-0042"
+      },
+      "human_deliberation": {
+        "alternatives": [],
+        "caucus_manifest": [],
+        "dissent": [],
+        "follow_up": [],
+        "negotiation": [],
+        "participants": [
+          {
+            "actor_id": "sur-0042",
+            "actor_type": "human",
+            "joined_at": "2026-11-20T09:58:00+00:00",
+            "name": "Example Surgeon sur-0042",
+            "role": "surgeon",
+            "role_in_session": "chair"
+          }
+        ],
+        "participants_hash": "5907ec5fe47125de83b8840f7db17f549cb0776b7a70e603a9b8bf2b5d577801",
+        "proposals": [],
+        "rationale": "Institutional policy RS-2026.4 enables supervised suturing; the displayed pause requested surgeon confirmation. Continuation authorized under direct console supervision; hand back if tracking is unclear.",
+        "transcript_artifact_id": "transcript-000000000000",
+        "transcript_hash": "dab87cd0b7201ff4a735d042d00d2f07168dbf6331c1cc9c358d3230f7292b0f"
+      },
+      "knowledge_state": {
+        "captured_at": "2026-11-20T10:05:00+00:00",
+        "declared_universe": {
+          "available_count": 4,
+          "case_entries_available": 3,
+          "case_entries_excluded": 1,
+          "knowledge_adequacy_basis": "retrieved_count / available_count",
+          "regulatory_sources_count": 4,
+          "retrieved_count": 3,
+          "sources": [
+            {
+              "id": "FDA-RASD-DRAFT-2026",
+              "kind": "guideline",
+              "title": "FDA Robotically-Assisted Surgical Devices \u2014 Premarket Submissions (draft)",
+              "version": "draft-2026-09-25"
+            },
+            {
+              "id": "FDA-PCCP-2025",
+              "kind": "guideline",
+              "title": "FDA Predetermined Change Control Plan for AI-Enabled Device Software Functions",
+              "version": "current-2025-08-18"
+            },
+            {
+              "id": "ISO-10218-2",
+              "kind": "standard",
+              "title": "ISO 10218-2 Robotics \u2014 Safety requirements for industrial robots",
+              "version": "current"
+            },
+            {
+              "id": "ISO-TS-15066",
+              "kind": "standard",
+              "title": "ISO/TS 15066 Collaborative robots",
+              "version": "current"
+            }
+          ]
+        },
+        "entries": [
+          {
+            "authority": "grounding",
+            "availability": "available",
+            "content_hash": "bf55f482bc1fde27e205ea4c9db0d5fc6b0f6690569e443aeca862fe7d99b8ea",
+            "id": "E1",
+            "kind": "case_document",
+            "metadata": {
+              "attached_at": "2026-11-20T10:05:00+00:00",
+              "attached_by": "sur-0042",
+              "authority": "grounding",
+              "case_id": "case-000000000000",
+              "document_id": "5621dfa4-0357-602d-7cd1-66bec484d79d",
+              "filename": "or-case-summary.txt",
+              "id": "doc-5621dfa4-0357-602d-7cd1-66bec484d79d",
+              "status": "processed"
+            },
+            "source": "case_documents",
+            "version": ""
+          },
+          {
+            "authority": "binding",
+            "availability": "available",
+            "content_hash": "58e78a5ad514c51fd113d08fe0f85d1ded2467d85cdc3aa631c44639e25b78cc",
+            "id": "E2",
+            "kind": "policy",
+            "metadata": {
+              "attached_at": "2026-11-20T10:05:00+00:00",
+              "attached_by": "sur-0042",
+              "authority": "binding",
+              "case_id": "case-000000000000",
+              "document_id": "7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8",
+              "filename": "institutional-enablement-policy.txt",
+              "id": "doc-7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8",
+              "status": "processed"
+            },
+            "source": "case_documents",
+            "version": ""
+          },
+          {
+            "authority": "binding",
+            "availability": "available",
+            "content_hash": "1d3ddb456e42d55b6e52cef42ee8a7d0daca5b3c5b788544e132db48abd9dfdb",
+            "id": "E3",
+            "kind": "policy",
+            "metadata": {
+              "attached_at": "2026-11-20T10:05:00+00:00",
+              "attached_by": "sur-0042",
+              "authority": "binding",
+              "case_id": "case-000000000000",
+              "document_id": "834342d9-6332-1a33-7207-6401e284ac25",
+              "filename": "device-label-and-change-plan.txt",
+              "id": "doc-834342d9-6332-1a33-7207-6401e284ac25",
+              "status": "processed"
+            },
+            "source": "case_documents",
+            "version": ""
+          },
+          {
+            "authority": "grounding",
+            "availability": "retrieved_but_excluded",
+            "content_hash": "d907a8560d531367eab5250bd60c474dd38c6dd188f25719e184ab2020a285c7",
+            "id": "E4",
+            "kind": "case_document",
+            "metadata": {
+              "attached_at": "2026-11-20T10:05:00+00:00",
+              "attached_by": "sur-0042",
+              "authority": "grounding",
+              "case_id": "case-000000000000",
+              "document_id": "078148ed-a1a0-2bcd-6ca6-1348a3706138",
+              "exclusion_reason": "Retrieved after the AI recommendation; contained a prior safety review on v2.3 tissue handling. Not placed in the AI's context.",
+              "filename": "prior-safety-review.txt",
+              "id": "doc-078148ed-a1a0-2bcd-6ca6-1348a3706138",
+              "status": "processed"
+            },
+            "source": "case_documents",
+            "version": ""
+          }
+        ],
+        "snapshot_hash": "49129282b7a84c2f3821878c99269098024fd3f227e66769dfadad3a3615066a"
+      },
+      "metadata": {
+        "artifact_type": "decision_record",
+        "decision_key": null,
+        "decision_type": null,
+        "domain": "surgical_robotics",
+        "floor_source": "primary",
+        "id": "surgical-autonomy-authority",
+        "name": "surgical-autonomy-authority",
+        "note": "Surgical task pause fixture",
+        "pack": "surgical-autonomy-authority",
+        "pack_hash": "be881a15214b9a28c399e6548168f62e90a5296c1f593b9a2b6cd03f6eb43563",
+        "pack_legal_bases": {
+          "surgical-autonomy-authority": "Surgical governance authority and patient consent"
+        },
+        "packs": [
+          "surgical-autonomy-authority"
+        ],
+        "purpose": "treatment",
+        "subject_type": "subject",
+        "version": "0.1.0"
+      },
+      "pre_ai_assessment": {
+        "assessed_at": "2026-11-20T09:58:00+00:00",
+        "plan_structured": {
+          "checks": [
+            "displayed terms",
+            "enablement scope",
+            "handback availability"
+          ],
+          "initial_view": "resume_only_if_displayed_state_confirmed"
+        },
+        "plan_text": "If the system pauses on a confidence drop, confirm the displayed tissue-tracking state and institutional enablement scope before resuming; hand back if unclear.",
+        "recorded_by_actor_id": "sur-0042",
+        "schema_version": "pre_ai_assessment.v1"
+      },
+      "pre_ai_commitment": {
+        "committed_at": "2026-11-20T09:58:00+00:00",
+        "committed_by_actor_id": "sur-0042",
+        "metadata": {
+          "canonicalization": "sorted-keys-compact",
+          "plan_hash": "66137438cac770ff535461df6abbdb14d0aa86c5800284bbffeee2600e7cee7a",
+          "plan_structured": {
+            "checks": [
+              "displayed terms",
+              "enablement scope",
+              "handback availability"
+            ],
+            "initial_view": "resume_only_if_displayed_state_confirmed"
+          },
+          "unstructured_plan_acknowledged": false
+        },
+        "plan_hash": "66137438cac770ff535461df6abbdb14d0aa86c5800284bbffeee2600e7cee7a",
+        "schema_version": "pre_ai_commitment.v1"
+      },
+      "schema_version": "cdo.v2",
+      "signature_requirements": {
+        "actor_id": "sur-0042",
+        "algorithm": "ed25519",
+        "attestation_claim": "chair_signed",
+        "context": null,
+        "key_bundle_sha256": "b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543",
+        "key_id": "00000000-0000-0000-0000-00000000232a",
+        "param_set": "ed25519",
+        "policy_archive_countersignature": "off",
+        "policy_mode": "classical",
+        "policy_require_anchor": false,
+        "policy_require_both": false,
+        "policy_suites": [
+          "ed25519"
+        ],
+        "policy_updated_at": null,
+        "policy_version": "2026-12-13",
+        "prehash": "sha256",
+        "public_key_sha256": "b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543",
+        "schema_version": "signature_requirements.v2",
+        "signed_message": "cdo_hash",
+        "suite": "ed25519"
+      },
+      "verifier_requirements": {
+        "ai_policies_required": true,
+        "attribution_required": true,
+        "correspondence_send_controls_required": false,
+        "decision_links_required": false,
+        "mandate_required": true,
+        "pre_ai_plan_required": true,
+        "recipient_policy_required": false,
+        "required_information_completeness_introduced_version": null,
+        "required_information_completeness_required": false,
+        "transcript_required": false
+      },
+      "version_chain": {
+        "amendment_reason": null,
+        "prior_cdo_hash": null,
+        "signed_at": "2026-11-20T14:37:00+00:00",
+        "version": 1
+      }
+    },
+    "payload_canonical": "{\"actions\":[],\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"7d934d6b03f012d6a82761652bb9db8cce504632a8a71bed59cafa1e9f85fe88\",\"nodes\":[{\"generated_at\":\"2026-11-20T10:12:00+00:00\",\"invoked_at\":\"2026-11-20T10:12:00+00:00\",\"kind\":\"generative_model\",\"model\":\"qwen2.5:1.5b\",\"model_version\":\"1.5b\",\"node_id\":\"gen-001\",\"output_hash\":\"b2051e5e47495b6df169a30aba63ccb6e95ab3f1abdd29e8fc8c65489633e0c3\",\"prompt_hash\":\"f66573fbf7e6a72d65e21b98b24201babdb6e04b70538a5b1edccee0c8d525c0\",\"provider\":\"ollama\"}]},\"ai_recommendation\":{\"confidence\":0.72,\"content\":\"Resume the suturing step under direct surgeon console supervision; capture displayed confidence and tissue-tracking state.\",\"domain\":\"surgical_robotics\",\"model_fingerprint\":{\"attestation_level\":\"provider_checkpoint_id\",\"digest_pin\":\"unpinned\",\"expected_digest\":null,\"model_id\":\"qwen2.5:1.5b\",\"provider\":\"ollama\",\"provider_checkpoint_id\":\"qwen2.5:1.5b\",\"resolved_at\":\"2026-11-20T10:12:00+00:00\",\"weights_digest\":null},\"pack_id\":\"surgical-autonomy-authority\",\"policies\":[{\"action\":\"flag\",\"name\":\"Pause / confirmation human review\",\"policy_id\":\"pause_confirmation_review\",\"reasoning\":\"System paused for confirmation. Recommend resume under direct console supervision with displayed terms captured.\",\"severity\":\"high\",\"trigger_signal\":\"task_pause_requires_confirmation\",\"trigger_signal_present\":true,\"triggered\":true}],\"produced_at\":\"2026-11-20T10:12:00+00:00\",\"response\":\"Resume the suturing step under direct surgeon console supervision; capture displayed confidence and tissue-tracking state.\",\"signals\":[{\"name\":\"task_pause_requires_confirmation\",\"value\":true},{\"name\":\"displayed_terms_present\",\"value\":true}],\"task_pause_confirmation\":true},\"attribution\":{\"authority\":{\"capability\":\"write\",\"checked_at\":\"2026-11-20T14:36:00+00:00\",\"constraints\":{\"displayed_terms_required\":true,\"max_scope\":\"supervised_task_confirmation\"},\"delegable\":false,\"delegated_from\":null,\"grant_id\":\"grant-surgical-challenge-0001\",\"granted_by\":null,\"mandate\":{\"algorithm\":\"Ed25519\",\"key_id\":\"2feedf81076f84b5\",\"payload\":{\"capability\":\"write\",\"constraints\":{\"displayed_terms_required\":true,\"max_scope\":\"supervised_task_confirmation\"},\"delegable\":false,\"delegated_from\":null,\"environment_id\":\"env-surgical-kit-001\",\"grant_id\":\"grant-surgical-challenge-0001\",\"granted_by\":\"Example Hospital Surgical Governance Committee\",\"issued_at\":\"2026-01-01T00:00:00+00:00\",\"mandate_id\":\"mandate-0000000000000000\",\"operator_id\":null,\"policy_version\":\"platform.v1\",\"principal_id\":\"sur-0042\",\"purpose\":\"Surgical task continuation under institutional policy RS-2026.4 and credentialing scope\",\"schema_version\":\"mandate.v1\",\"scope\":{\"displayed_terms_required\":true,\"max_scope\":\"supervised_task_confirmation\",\"procedure\":\"laparoscopic_suturing\",\"site\":\"OR-2026-014\",\"task\":\"suturing_step\"},\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"payload_hash\":\"0683227a767d0f4b81ae422bc77d428ddb08ef9e1f4f7925707178fd5a151d44\",\"schema_version\":\"agent-mandate.v1\",\"signature\":\"ed25519:7yOC3IqDPzfmsnWGA4NVaOnDWBbzcivHIDMpbqEZ91IyEBiJP5hsLWHf/VxL+s5VBmVasx90V1/O1m6Iyl0WAQ==\",\"signer_public_key\":\"Df4odXNYy/rVh16oPZzOaNz62yHs9XLTTzLN8IBkFqc=\"},\"mandate_hash\":\"b4690f425f4475724e1922198147b4939b1ffe3a8f44429ec30f7ba91d33a0c7\",\"mandate_id\":\"mandate-0000000000000000\",\"mandate_valid_from\":\"2026-01-01T00:00:00+00:00\",\"mandate_valid_until\":\"2026-12-31T23:59:59+00:00\",\"operator_id\":null,\"principal_id\":\"sur-0042\",\"purpose\":\"Surgical task continuation under institutional policy RS-2026.4 and credentialing scope\",\"revoked_at\":null,\"scope\":{\"displayed_terms_required\":true,\"max_scope\":\"supervised_task_confirmation\",\"procedure\":\"laparoscopic_suturing\",\"site\":\"OR-2026-014\",\"task\":\"suturing_step\"},\"status\":\"recorded\",\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"case_authorization\":{\"authorized_packs\":[\"surgical-autonomy-authority\"],\"case_id\":\"case-000000000000\",\"case_type\":\"task_pause_confirmation\",\"complete\":true,\"snapshot_at\":\"2026-11-20T14:37:00+00:00\"},\"errors\":[],\"incomplete\":false,\"mismatch\":{\"detected\":false,\"unauthorized_packs\":[]},\"packs\":[{\"authorized_by_case\":true,\"pack_hash\":null,\"pack_id\":\"surgical-autonomy-authority\",\"role\":\"primary\",\"version\":\"0.1.0\"}],\"schema_version\":\"attribution.v1\"},\"consent\":{\"authority_ref_kind\":\"authorization\",\"authorized_purposes\":[\"treatment\"],\"consenter_id\":null,\"consenter_role\":null,\"legal_basis\":\"Surgical governance authority and patient consent\",\"manager_uri\":null,\"period\":null,\"policy_rule\":\"surgical-autonomy-authority\",\"ref_hash\":null,\"ref_id\":null,\"ref_kind\":\"pack_basis\",\"scope\":\"task_pause_confirmation\",\"status_at_decision\":\"active\",\"subject_id\":\"OR-2026-014\"},\"decision_chain\":{\"chain_id\":\"dd9a5013ad635dff6989d0a2e51ca542a262aa981c1c52b80f5253c7e90cb73f\",\"chain_key\":{\"case_id\":\"case-000000000000\",\"environment_id\":\"env-surgical-kit-001\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_plan\":{\"action_axis_rights\":{\"accountability_owner\":\"Institution and named surgeon (operational responsibility; legal liability not determined here)\",\"enablement_actor\":\"Example Hospital Surgical Governance Committee (policy RS-2026.4)\",\"interruption_actor\":\"Surgeon at console; OR team may call handback\",\"interruption_method\":\"Console takeover / handback; whole OR team trained on call-out and handback.\",\"invocation_actor\":\"Example Surgeon sur-0042 (console confirmation)\"},\"authority_chain\":{\"credentialing_basis\":\"Credentialing scope: supervised suturing step\",\"displayed_terms_hash\":\"f6b17575e7e82a6f778d031b5728585595ad8efb2ba2e0a9478c54ec123f4c54\",\"executor_confirmation\":\"Device execution confirmation EXEC-OR-014-03 (synthetic; not independently verified here)\",\"institutional_policy\":\"RS-2026.4 institutional enablement policy\",\"patient_consent\":\"Synthetic consent reference CONS-OR-014\",\"regulatory_basis\":\"FDA RASD draft 2026 / PCCP reference; declared only, no clearance claim\"},\"learning_axis_rights\":{\"adoption_decision\":\"adopt\",\"contribution_consent\":\"not_applicable\",\"stewardship\":\"Local surgical governance may pin previous version; manufacturer may quarantine within change plan; shared incident visibility via hashed receipt.\",\"update_authority\":\"Manufacturer regulatory/clinical governance under PCCP\",\"version_pin\":\"v2.4.1\"}},\"environment\":{\"environment_id\":\"env-surgical-kit-001\",\"parent_environment_id\":null,\"tenant_name\":\"Surgical Autonomy Challenge Kit\",\"tenant_type\":\"standard\"},\"human_decision\":{\"approval_type\":\"approved\",\"content\":{\"action_axis_rights\":{\"accountability_owner\":\"Institution and named surgeon (operational responsibility; legal liability not determined here)\",\"enablement_actor\":\"Example Hospital Surgical Governance Committee (policy RS-2026.4)\",\"interruption_actor\":\"Surgeon at console; OR team may call handback\",\"interruption_method\":\"Console takeover / handback; whole OR team trained on call-out and handback.\",\"invocation_actor\":\"Example Surgeon sur-0042 (console confirmation)\"},\"article_22_human_oversight\":{\"oversight_basis\":\"Surgeon reviewed displayed pause terms and confirmed the task scope; handback authority remained available.\",\"recommendation_disposition\":\"adopted\",\"reviewer_actor_id\":\"sur-0042\"},\"authority_basis\":\"Institutional surgical governance mandate and credentialing scope\",\"authority_chain\":{\"credentialing_basis\":\"Credentialing scope: supervised suturing step\",\"displayed_terms_hash\":\"f6b17575e7e82a6f778d031b5728585595ad8efb2ba2e0a9478c54ec123f4c54\",\"executor_confirmation\":\"Device execution confirmation EXEC-OR-014-03 (synthetic; not independently verified here)\",\"institutional_policy\":\"RS-2026.4 institutional enablement policy\",\"patient_consent\":\"Synthetic consent reference CONS-OR-014\",\"regulatory_basis\":\"FDA RASD draft 2026 / PCCP reference; declared only, no clearance claim\"},\"decision_details\":{\"action_axis_rights\":{\"accountability_owner\":\"Institution and named surgeon (operational responsibility; legal liability not determined here)\",\"enablement_actor\":\"Example Hospital Surgical Governance Committee (policy RS-2026.4)\",\"interruption_actor\":\"Surgeon at console; OR team may call handback\",\"interruption_method\":\"Console takeover / handback; whole OR team trained on call-out and handback.\",\"invocation_actor\":\"Example Surgeon sur-0042 (console confirmation)\"},\"article_22_human_oversight\":{\"oversight_basis\":\"Surgeon reviewed displayed pause terms and confirmed the task scope; handback authority remained available.\",\"recommendation_disposition\":\"adopted\",\"reviewer_actor_id\":\"sur-0042\"},\"authority_basis\":\"Institutional surgical governance mandate and credentialing scope\",\"authority_chain\":{\"credentialing_basis\":\"Credentialing scope: supervised suturing step\",\"displayed_terms_hash\":\"f6b17575e7e82a6f778d031b5728585595ad8efb2ba2e0a9478c54ec123f4c54\",\"executor_confirmation\":\"Device execution confirmation EXEC-OR-014-03 (synthetic; not independently verified here)\",\"institutional_policy\":\"RS-2026.4 institutional enablement policy\",\"patient_consent\":\"Synthetic consent reference CONS-OR-014\",\"regulatory_basis\":\"FDA RASD draft 2026 / PCCP reference; declared only, no clearance claim\"},\"decision_type\":\"task_pause_confirmation\",\"grounds\":\"Institutional policy RS-2026.4 enables supervised suturing; the displayed pause requested surgeon confirmation; handback remained available.\",\"learning_axis_rights\":{\"adoption_decision\":\"adopt\",\"contribution_consent\":\"not_applicable\",\"stewardship\":\"Local surgical governance may pin previous version; manufacturer may quarantine within change plan; shared incident visibility via hashed receipt.\",\"update_authority\":\"Manufacturer regulatory/clinical governance under PCCP\",\"version_pin\":\"v2.4.1\"},\"outcome\":\"continued_under_supervision\",\"recommendation\":\"Authorize continuation under direct console supervision after displayed-state confirmation; hand back if tracking is unclear.\",\"rule_version\":\"RS-2026.4 / v2.4.1\",\"task_or_update_scope\":\"Suturing step, procedure OR-2026-014, supervised task autonomy v2.4.1\"},\"decision_type\":\"task_pause_confirmation\",\"evidence_refs\":[\"E1\",\"E2\",\"E3\"],\"evidence_refs_reason\":\"Continuation rests on the OR summary (E1), institutional enablement policy (E2) and the device label/change plan (E3); E4 was retrieved after the AI recommendation and excluded from its context.\",\"grounds\":\"Institutional policy RS-2026.4 enables supervised suturing; the displayed pause requested surgeon confirmation; handback remained available.\",\"learning_axis_rights\":{\"adoption_decision\":\"adopt\",\"contribution_consent\":\"not_applicable\",\"stewardship\":\"Local surgical governance may pin previous version; manufacturer may quarantine within change plan; shared incident visibility via hashed receipt.\",\"update_authority\":\"Manufacturer regulatory/clinical governance under PCCP\",\"version_pin\":\"v2.4.1\"},\"recommendation\":\"Authorize continuation under direct console supervision after displayed-state confirmation; hand back if tracking is unclear.\",\"rule_version\":\"RS-2026.4 / v2.4.1\",\"task_or_update_scope\":\"Suturing step, procedure OR-2026-014, supervised task autonomy v2.4.1\"},\"decided_at\":\"2026-11-20T14:36:00+00:00\",\"decision_owner_actor_id\":\"sur-0042\"},\"human_deliberation\":{\"alternatives\":[],\"caucus_manifest\":[],\"dissent\":[],\"follow_up\":[],\"negotiation\":[],\"participants\":[{\"actor_id\":\"sur-0042\",\"actor_type\":\"human\",\"joined_at\":\"2026-11-20T09:58:00+00:00\",\"name\":\"Example Surgeon sur-0042\",\"role\":\"surgeon\",\"role_in_session\":\"chair\"}],\"participants_hash\":\"5907ec5fe47125de83b8840f7db17f549cb0776b7a70e603a9b8bf2b5d577801\",\"proposals\":[],\"rationale\":\"Institutional policy RS-2026.4 enables supervised suturing; the displayed pause requested surgeon confirmation. Continuation authorized under direct console supervision; hand back if tracking is unclear.\",\"transcript_artifact_id\":\"transcript-000000000000\",\"transcript_hash\":\"dab87cd0b7201ff4a735d042d00d2f07168dbf6331c1cc9c358d3230f7292b0f\"},\"knowledge_state\":{\"captured_at\":\"2026-11-20T10:05:00+00:00\",\"declared_universe\":{\"available_count\":4,\"case_entries_available\":3,\"case_entries_excluded\":1,\"knowledge_adequacy_basis\":\"retrieved_count / available_count\",\"regulatory_sources_count\":4,\"retrieved_count\":3,\"sources\":[{\"id\":\"FDA-RASD-DRAFT-2026\",\"kind\":\"guideline\",\"title\":\"FDA Robotically-Assisted Surgical Devices \u2014 Premarket Submissions (draft)\",\"version\":\"draft-2026-09-25\"},{\"id\":\"FDA-PCCP-2025\",\"kind\":\"guideline\",\"title\":\"FDA Predetermined Change Control Plan for AI-Enabled Device Software Functions\",\"version\":\"current-2025-08-18\"},{\"id\":\"ISO-10218-2\",\"kind\":\"standard\",\"title\":\"ISO 10218-2 Robotics \u2014 Safety requirements for industrial robots\",\"version\":\"current\"},{\"id\":\"ISO-TS-15066\",\"kind\":\"standard\",\"title\":\"ISO/TS 15066 Collaborative robots\",\"version\":\"current\"}]},\"entries\":[{\"authority\":\"grounding\",\"availability\":\"available\",\"content_hash\":\"bf55f482bc1fde27e205ea4c9db0d5fc6b0f6690569e443aeca862fe7d99b8ea\",\"id\":\"E1\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sur-0042\",\"authority\":\"grounding\",\"case_id\":\"case-000000000000\",\"document_id\":\"5621dfa4-0357-602d-7cd1-66bec484d79d\",\"filename\":\"or-case-summary.txt\",\"id\":\"doc-5621dfa4-0357-602d-7cd1-66bec484d79d\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"binding\",\"availability\":\"available\",\"content_hash\":\"58e78a5ad514c51fd113d08fe0f85d1ded2467d85cdc3aa631c44639e25b78cc\",\"id\":\"E2\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sur-0042\",\"authority\":\"binding\",\"case_id\":\"case-000000000000\",\"document_id\":\"7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8\",\"filename\":\"institutional-enablement-policy.txt\",\"id\":\"doc-7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"binding\",\"availability\":\"available\",\"content_hash\":\"1d3ddb456e42d55b6e52cef42ee8a7d0daca5b3c5b788544e132db48abd9dfdb\",\"id\":\"E3\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sur-0042\",\"authority\":\"binding\",\"case_id\":\"case-000000000000\",\"document_id\":\"834342d9-6332-1a33-7207-6401e284ac25\",\"filename\":\"device-label-and-change-plan.txt\",\"id\":\"doc-834342d9-6332-1a33-7207-6401e284ac25\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"grounding\",\"availability\":\"retrieved_but_excluded\",\"content_hash\":\"d907a8560d531367eab5250bd60c474dd38c6dd188f25719e184ab2020a285c7\",\"id\":\"E4\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sur-0042\",\"authority\":\"grounding\",\"case_id\":\"case-000000000000\",\"document_id\":\"078148ed-a1a0-2bcd-6ca6-1348a3706138\",\"exclusion_reason\":\"Retrieved after the AI recommendation; contained a prior safety review on v2.3 tissue handling. Not placed in the AI's context.\",\"filename\":\"prior-safety-review.txt\",\"id\":\"doc-078148ed-a1a0-2bcd-6ca6-1348a3706138\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"}],\"snapshot_hash\":\"49129282b7a84c2f3821878c99269098024fd3f227e66769dfadad3a3615066a\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"decision_key\":null,\"decision_type\":null,\"domain\":\"surgical_robotics\",\"floor_source\":\"primary\",\"id\":\"surgical-autonomy-authority\",\"name\":\"surgical-autonomy-authority\",\"note\":\"Surgical task pause fixture\",\"pack\":\"surgical-autonomy-authority\",\"pack_hash\":\"be881a15214b9a28c399e6548168f62e90a5296c1f593b9a2b6cd03f6eb43563\",\"pack_legal_bases\":{\"surgical-autonomy-authority\":\"Surgical governance authority and patient consent\"},\"packs\":[\"surgical-autonomy-authority\"],\"purpose\":\"treatment\",\"subject_type\":\"subject\",\"version\":\"0.1.0\"},\"pre_ai_assessment\":{\"assessed_at\":\"2026-11-20T09:58:00+00:00\",\"plan_structured\":{\"checks\":[\"displayed terms\",\"enablement scope\",\"handback availability\"],\"initial_view\":\"resume_only_if_displayed_state_confirmed\"},\"plan_text\":\"If the system pauses on a confidence drop, confirm the displayed tissue-tracking state and institutional enablement scope before resuming; hand back if unclear.\",\"recorded_by_actor_id\":\"sur-0042\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-11-20T09:58:00+00:00\",\"committed_by_actor_id\":\"sur-0042\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"66137438cac770ff535461df6abbdb14d0aa86c5800284bbffeee2600e7cee7a\",\"plan_structured\":{\"checks\":[\"displayed terms\",\"enablement scope\",\"handback availability\"],\"initial_view\":\"resume_only_if_displayed_state_confirmed\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"66137438cac770ff535461df6abbdb14d0aa86c5800284bbffeee2600e7cee7a\",\"schema_version\":\"pre_ai_commitment.v1\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"sur-0042\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543\",\"key_id\":\"00000000-0000-0000-0000-00000000232a\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"classical\",\"policy_require_anchor\":false,\"policy_require_both\":false,\"policy_suites\":[\"ed25519\"],\"policy_updated_at\":null,\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"verifier_requirements\":{\"ai_policies_required\":true,\"attribution_required\":true,\"correspondence_send_controls_required\":false,\"decision_links_required\":false,\"mandate_required\":true,\"pre_ai_plan_required\":true,\"recipient_policy_required\":false,\"required_information_completeness_introduced_version\":null,\"required_information_completeness_required\":false,\"transcript_required\":false},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":\"2026-11-20T14:37:00+00:00\",\"version\":1}}",
+    "payload_canonicalization": "sorted-keys-compact-rfc8785-subset"
+  },
+  "schema_version": "cdr.v1",
+  "system_receipt": {
+    "algorithm": "Ed25519",
+    "body": {
+      "action": {
+        "input_hash": "6556568fe9282ee1b61b77c021efdd0417ea770ef1b616c583af41df3b3c0495",
+        "type": "governance_deliberation"
+      },
+      "context": {
+        "actor_id_hash": "9733dcc9230d6d3b861a1a3e651347dd991e708e9fa73a39d92e4dbc074d6427",
+        "actor_type": "deliberation_chair",
+        "policy_id": "surgical-autonomy-authority",
+        "timestamp": "2026-11-20T14:37:00+00:00"
+      },
+      "decision": {
+        "confidence": 1.0,
+        "verdict": "attested"
+      },
+      "evidence": {
+        "aibom_hash": "b10c8e8887f5b60fbee97defab84906ebc85429d856e184474a8fa6f5de23fd5",
+        "artifact_hash": "6556568fe9282ee1b61b77c021efdd0417ea770ef1b616c583af41df3b3c0495",
+        "artifact_id": "artifact-000000000000",
+        "consent_projection": {
+          "authorized_floors": {
+            "surgical-autonomy-authority": "Surgical governance authority and patient consent"
+          },
+          "authorized_purposes": [
+            "treatment"
+          ],
+          "decision_purpose": "treatment",
+          "legal_basis": "Surgical governance authority and patient consent",
+          "policy_rule": "surgical-autonomy-authority",
+          "ref_kind": "pack_basis",
+          "schema_version": "consent_projection.v1",
+          "scope": "task_pause_confirmation",
+          "status_at_decision": "active"
+        }
+      },
+      "extensions": {
+        "actor_id": "sur-0042",
+        "artifact_id": "artifact-000000000000",
+        "audio_manifest_hash": null,
+        "case_id": "case-000000000000",
+        "environment_id": "env-surgical-kit-001",
+        "key_id": "00000000-0000-0000-0000-00000000232a",
+        "metadata": {
+          "completeness_attestation_hash": "fa4edbbdc8bd16bb0046683c40b79cabf6c907314e33ca8b1be9f539d0146232",
+          "dqi_snapshot_hash": "498a25143d049a8786cbbe146aff2560488b55e5de4b28aa1244f491b99a257d",
+          "mandate_hash": "b4690f425f4475724e1922198147b4939b1ffe3a8f44429ec30f7ba91d33a0c7",
+          "mandate_id": "mandate-0000000000000000",
+          "signed_by_chair": true
+        },
+        "policy_id": "surgical-autonomy-authority",
+        "session_id": "surgical-or-014",
+        "subject_id": "OR-2026-014",
+        "trace_id": "00000000-0000-0000-0000-000000000005",
+        "transcript_hash": "dab87cd0b7201ff4a735d042d00d2f07168dbf6331c1cc9c358d3230f7292b0f"
+      },
+      "proof": {
+        "algorithm": "Ed25519",
+        "canonical_hash": "2ca34ec43ce60615c767e287141abf280e65b85c8390fd894abd74839bd87fbe",
+        "merkle_root": "c8448f9d93f849c04720cb5cf44c73d6345eb7b5a85eb2344f47545465230a14",
+        "signature": "ed25519:+kZBwnyRynDbomoLJpSSzLKyEBIjtq9drGQz1HeHhwx/V2zLOouQzD2VgDAfmgAXNUh4rD5nsugrO9J34ZRhAw==",
+        "signer_public_key": "xTTZYw6+h/TsbyYhGqj6qCIP4blb/T/w9Rua3WvmeUU="
+      },
+      "receipt_id": "rcpt-30a7637f0c0e792b",
+      "system_state": {
+        "agent_version": "2026.1",
+        "aibom_id": "aibom-b10c8e88",
+        "model_hash": "b10c8e8887f5b60f",
+        "model_name": "personavault-sovereign"
+      },
+      "version": "1.0"
+    },
+    "body_canonical": "{\"action\":{\"input_hash\":\"6556568fe9282ee1b61b77c021efdd0417ea770ef1b616c583af41df3b3c0495\",\"type\":\"governance_deliberation\"},\"context\":{\"actor_id_hash\":\"9733dcc9230d6d3b861a1a3e651347dd991e708e9fa73a39d92e4dbc074d6427\",\"actor_type\":\"deliberation_chair\",\"policy_id\":\"surgical-autonomy-authority\",\"timestamp\":\"2026-11-20T14:37:00+00:00\"},\"decision\":{\"confidence\":1.0,\"verdict\":\"attested\"},\"evidence\":{\"aibom_hash\":\"b10c8e8887f5b60fbee97defab84906ebc85429d856e184474a8fa6f5de23fd5\",\"artifact_hash\":\"6556568fe9282ee1b61b77c021efdd0417ea770ef1b616c583af41df3b3c0495\",\"artifact_id\":\"artifact-000000000000\",\"consent_projection\":{\"authorized_floors\":{\"surgical-autonomy-authority\":\"Surgical governance authority and patient consent\"},\"authorized_purposes\":[\"treatment\"],\"decision_purpose\":\"treatment\",\"legal_basis\":\"Surgical governance authority and patient consent\",\"policy_rule\":\"surgical-autonomy-authority\",\"ref_kind\":\"pack_basis\",\"schema_version\":\"consent_projection.v1\",\"scope\":\"task_pause_confirmation\",\"status_at_decision\":\"active\"}},\"extensions\":{\"actor_id\":\"sur-0042\",\"artifact_id\":\"artifact-000000000000\",\"audio_manifest_hash\":null,\"case_id\":\"case-000000000000\",\"environment_id\":\"env-surgical-kit-001\",\"key_id\":\"00000000-0000-0000-0000-00000000232a\",\"metadata\":{\"completeness_attestation_hash\":\"fa4edbbdc8bd16bb0046683c40b79cabf6c907314e33ca8b1be9f539d0146232\",\"dqi_snapshot_hash\":\"498a25143d049a8786cbbe146aff2560488b55e5de4b28aa1244f491b99a257d\",\"mandate_hash\":\"b4690f425f4475724e1922198147b4939b1ffe3a8f44429ec30f7ba91d33a0c7\",\"mandate_id\":\"mandate-0000000000000000\",\"signed_by_chair\":true},\"policy_id\":\"surgical-autonomy-authority\",\"session_id\":\"surgical-or-014\",\"subject_id\":\"OR-2026-014\",\"trace_id\":\"00000000-0000-0000-0000-000000000005\",\"transcript_hash\":\"dab87cd0b7201ff4a735d042d00d2f07168dbf6331c1cc9c358d3230f7292b0f\"},\"receipt_id\":\"rcpt-30a7637f0c0e792b\",\"system_state\":{\"agent_version\":\"2026.1\",\"aibom_id\":\"aibom-b10c8e88\",\"model_hash\":\"b10c8e8887f5b60f\",\"model_name\":\"personavault-sovereign\"},\"version\":\"1.0\"}",
+    "signature": "ed25519:+kZBwnyRynDbomoLJpSSzLKyEBIjtq9drGQz1HeHhwx/V2zLOouQzD2VgDAfmgAXNUh4rD5nsugrO9J34ZRhAw==",
+    "signer_public_key": "xTTZYw6+h/TsbyYhGqj6qCIP4blb/T/w9Rua3WvmeUU="
+  },
+  "transcript": {
+    "artifact_id": "transcript-000000000000",
+    "content_hash": "dab87cd0b7201ff4a735d042d00d2f07168dbf6331c1cc9c358d3230f7292b0f",
+    "payload": {
+      "environment_id": "env-surgical-kit-001",
+      "produced_at": "2026-11-20T14:37:00+00:00",
+      "produced_by": "sur-0042",
+      "schema_version": "transcript.v1",
+      "segments": [
+        {
+          "actor_id": "sur-0042",
+          "content": "Initial view: if the system pauses on a confidence drop, confirm displayed tissue-tracking state and enablement scope before resuming.",
+          "role": "chair",
+          "seq": 1,
+          "timestamp": "2026-11-20T09:58:00+00:00"
+        },
+        {
+          "actor_id": "sur-0042",
+          "content": "Displayed pause terms reviewed; policy RS-2026.4 enables supervised suturing. Authorize continuation under direct console supervision; hand back if unclear.",
+          "role": "chair",
+          "seq": 2,
+          "timestamp": "2026-11-20T14:36:00+00:00"
+        }
+      ],
+      "session_id": "surgical-or-014",
+      "source": "upload"
+    }
+  },
+  "verification": {
+    "instructions": "Run tools/verify_cdr.py on this file, or open verify_cdr_standalone.html in any browser with no network access. Exit 0 means valid.",
+    "verifier_version": "cdr.v1"
+  },
+  "version_chain": {
+    "amendment_reason": null,
+    "prior_cdo_hash": null,
+    "signed_at": "2026-11-20T14:37:00+00:00",
+    "version": 1
+  }
+}
