@@ -69,7 +69,7 @@ This repository follows the same documentation taxonomy as `verilinkos-docs`. Th
 │   ├── receipt-valid.json
 │   ├── receipt-tampered.json
 │   └── verify_cdr_standalone.html
-├── challenge-kit-surgical-autonomy/ synthetic surgical-autonomy authority evidence
+├── challenge-kit-surgical-autonomy-v2/ frozen regenerated surgical-autonomy evidence
 │   ├── README.md                 scope, limits, verification commands
 │   ├── sa-01-valid-task-authorization.json
 │   ├── sa-02-tampered-rationale.json
@@ -78,7 +78,34 @@ This repository follows the same documentation taxonomy as `verilinkos-docs`. Th
 │   ├── keys/                     TEST ONLY public keys
 │   ├── UNSIGNED_SURFACE.md
 │   └── CHECKSUMS.sha256
-├── challenge-kit-insurance/      synthetic insurance underwriting evidence
+├── challenge-kit-surgical-autonomy/ frozen original v1 (superseded by -v2)
+│   ├── README.md                 scope, limits, verification commands
+│   ├── sa-01-valid-task-authorization.json
+│   ├── sa-02-tampered-rationale.json
+│   ├── verify_cdr_standalone.html
+│   ├── expected/expected-results.json
+│   ├── keys/                     TEST ONLY public keys
+│   ├── UNSIGNED_SURFACE.md
+│   └── CHECKSUMS.sha256
+├── challenge-kit-learning-authority/ synthetic learning-axis update/adoption/rollback evidence
+│   ├── README.md                 scope, limits, verification commands
+│   ├── lu-01-valid-update-pinning.json
+│   ├── lu-02-tampered-rationale.json
+│   ├── verify_cdr_standalone.html
+│   ├── expected/expected-results.json
+│   ├── keys/                     TEST ONLY public keys
+│   ├── UNSIGNED_SURFACE.md
+│   └── CHECKSUMS.sha256
+├── challenge-kit-insurance-v2/   frozen regenerated generic insurance evidence
+│   ├── README.md                 scope, limits, verification commands
+│   ├── underwriting-01-valid-override.json
+│   ├── underwriting-02-tampered-rationale.json
+│   ├── verify_cdr_standalone.html
+│   ├── expected/expected-results.json
+│   ├── keys/                     TEST ONLY public keys
+│   ├── UNSIGNED_SURFACE.md
+│   └── CHECKSUMS.sha256
+├── challenge-kit-insurance/      frozen original v1 (superseded by -v2)
 │   ├── README.md                 scope, limits, verification commands
 │   ├── underwriting-01-valid-override.json
 │   ├── underwriting-02-tampered-rationale.json
@@ -166,7 +193,8 @@ Reserved and not created: `standards/`, `technical/`, `investor/`, `blog-posts/`
 | `docs/CLAIM_MATRIX.md` | `references/claim-matrix.md` |
 | `docs/HORIZONTAL_CLAIM.md` | `references/claim-boundaries.md` |
 | `challenge-kit/` (implementation repo) | `challenge-kit/` (canonical public kit) |
-| `challenge-kit-surgical-autonomy/` (implementation repo) | `challenge-kit-surgical-autonomy/` (synthetic candidate kit; not a released pack claim) |
-| `challenge-kit-insurance-public/` (implementation repo) | `challenge-kit-insurance/` (generic synthetic insurance kit; not a real insurer record) |
+| `challenge-kit-surgical-autonomy/` (implementation repo) | `challenge-kit-surgical-autonomy-v2/` (regenerated synthetic kit; v1 frozen in public) |
+| `challenge-kit-insurance-public/` (implementation repo) | `challenge-kit-insurance-v2/` (regenerated generic synthetic kit; v1 frozen in public) |
+| `challenge-kit-learning-authority/` (implementation repo) | `challenge-kit-learning-authority/` (synthetic learning-axis fixture) |
 
 Not published: `docs/papers/defensible-autonomy/READINESS_ASSESSMENT.md` (internal working document), ADRs, and other private engineering notes.

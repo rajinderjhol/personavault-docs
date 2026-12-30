@@ -1,0 +1,1353 @@
+{
+  "ai_participants": [
+    {
+      "license": "apache-2.0",
+      "model_class": "open-weights",
+      "model_id": "qwen2.5:1.5b",
+      "model_version": "1.5b",
+      "provider": "ollama",
+      "role": "generator"
+    }
+  ],
+  "attestation": {
+    "attested_at": "2026-11-20T14:37:00+00:00",
+    "signature_b64": "EJiJQn/ywQwCpeXqxiV3/fBvTMJJtqHjVnUjWBf1wGiEHg3azTi0ZdqKlACRXuIzpXe1+c8HALPoJR13F3zQCw==",
+    "signed_payload_hash": "bf7bd622166c1fcae9b306b404f7172f6aced151431b5bde3d8d5c20b58fbc9f"
+  },
+  "audio_manifest": null,
+  "case": {
+    "case_id": "case-000000000000",
+    "case_type": "fleet_update_adoption",
+    "pseudo_id": "FLEET-2026-014"
+  },
+  "cdo_hash": "bf7bd622166c1fcae9b306b404f7172f6aced151431b5bde3d8d5c20b58fbc9f",
+  "cdo_payload": {
+    "actions": [],
+    "ai_provenance": {
+      "edges": [],
+      "graph_hash": "d214fa28fd1e881fbe4e2cb532e815e82fc5c1c4a61dda6e95ebdf0a81d5317f",
+      "nodes": [
+        {
+          "generated_at": "2026-11-20T10:12:00+00:00",
+          "invoked_at": "2026-11-20T10:12:00+00:00",
+          "kind": "generative_model",
+          "model": "qwen2.5:1.5b",
+          "model_version": "1.5b",
+          "node_id": "gen-001",
+          "output_hash": "bd085cbbad582e1c0179421137d87a713cf08539b2cc9c03368f38390bcaeeec",
+          "prompt_hash": "f66573fbf7e6a72d65e21b98b24201babdb6e04b70538a5b1edccee0c8d525c0",
+          "provider": "ollama"
+        }
+      ]
+    },
+    "ai_recommendation": {
+      "confidence": 0.72,
+      "content": "Adopt software v3.1.0 fleet-wide within change plan PCCP-2026-11; record local adoption and pin/validation choices.",
+      "domain": "surgical_robotics",
+      "fleet_update_adoption": true,
+      "model_fingerprint": {
+        "attestation_level": "provider_checkpoint_id",
+        "digest_pin": "unpinned",
+        "expected_digest": null,
+        "model_id": "qwen2.5:1.5b",
+        "provider": "ollama",
+        "provider_checkpoint_id": "qwen2.5:1.5b",
+        "resolved_at": "2026-11-20T10:12:00+00:00",
+        "weights_digest": null
+      },
+      "pack_id": "surgical-autonomy-authority",
+      "policies": [
+        {
+          "action": "record",
+          "name": "Local update adoption/pinning review",
+          "policy_id": "update_adoption_review",
+          "reasoning": "Fleet update v3.1.0 considered under change plan PCCP-2026-11; local adoption/pinning decision recorded. Recommend fleet-wide adoption.",
+          "severity": "high",
+          "trigger_signal": "task_update_proposed",
+          "trigger_signal_present": true,
+          "triggered": true
+        }
+      ],
+      "produced_at": "2026-11-20T10:12:00+00:00",
+      "response": "Adopt software v3.1.0 fleet-wide within change plan PCCP-2026-11; record local adoption and pin/validation choices.",
+      "signals": [
+        {
+          "name": "task_update_proposed",
+          "value": true
+        },
+        {
+          "name": "update_within_change_plan",
+          "value": true
+        }
+      ]
+    },
+    "attribution": {
+      "authority": {
+        "capability": "write",
+        "checked_at": "2026-11-20T14:36:00+00:00",
+        "constraints": {
+          "displayed_terms_required": true,
+          "max_scope": "local_adoption_pin_quarantine",
+          "version_pin_allowed": true
+        },
+        "delegable": false,
+        "delegated_from": null,
+        "grant_id": "grant-learning-challenge-0001",
+        "granted_by": null,
+        "mandate": {
+          "algorithm": "Ed25519",
+          "key_id": "2feedf81076f84b5",
+          "payload": {
+            "capability": "write",
+            "constraints": {
+              "displayed_terms_required": true,
+              "max_scope": "local_adoption_pin_quarantine",
+              "version_pin_allowed": true
+            },
+            "delegable": false,
+            "delegated_from": null,
+            "environment_id": "env-learning-kit-001",
+            "grant_id": "grant-learning-challenge-0001",
+            "granted_by": "Example Hospital Surgical Governance Committee",
+            "issued_at": "2026-01-01T00:00:00+00:00",
+            "mandate_id": "mandate-0000000000000000",
+            "operator_id": null,
+            "policy_version": "platform.v1",
+            "principal_id": "sgc-0042",
+            "purpose": "Surgical fleet update adoption, pinning and quarantine under change policy RS-2026.4",
+            "schema_version": "mandate.v1",
+            "scope": {
+              "displayed_terms_required": true,
+              "max_scope": "local_adoption_pin_quarantine",
+              "site": "Hospital-A",
+              "software": "v3.1.0",
+              "version_pin_allowed": true
+            },
+            "valid_from": "2026-01-01T00:00:00+00:00",
+            "valid_until": "2026-12-31T23:59:59+00:00"
+          },
+          "payload_hash": "fc36f1f344e624975ac052fec6949825d2e5c8eacb3d3d0b4d0e3a30848811b7",
+          "schema_version": "agent-mandate.v1",
+          "signature": "ed25519:CuBsCIR1Cc7ZfF9rKosPBp7xe/iIWhd5OOGhPFKKAQwesWaRtNAV6hAxmDD9smMpZw/czZVbNDXfziwJqkvtDA==",
+          "signer_public_key": "Df4odXNYy/rVh16oPZzOaNz62yHs9XLTTzLN8IBkFqc="
+        },
+        "mandate_hash": "776e9896a867bf3c541cbe75b36e14458abb1e3f4b5e60f57a8010f744ad7895",
+        "mandate_id": "mandate-0000000000000000",
+        "mandate_valid_from": "2026-01-01T00:00:00+00:00",
+        "mandate_valid_until": "2026-12-31T23:59:59+00:00",
+        "operator_id": null,
+        "principal_id": "sgc-0042",
+        "purpose": "Surgical fleet update adoption, pinning and quarantine under change policy RS-2026.4",
+        "revoked_at": null,
+        "scope": {
+          "displayed_terms_required": true,
+          "max_scope": "local_adoption_pin_quarantine",
+          "site": "Hospital-A",
+          "software": "v3.1.0",
+          "version_pin_allowed": true
+        },
+        "status": "recorded",
+        "valid_from": "2026-01-01T00:00:00+00:00",
+        "valid_until": "2026-12-31T23:59:59+00:00"
+      },
+      "case_authorization": {
+        "authorized_packs": [
+          "surgical-autonomy-authority"
+        ],
+        "case_id": "case-000000000000",
+        "case_type": "fleet_update_adoption",
+        "complete": true,
+        "snapshot_at": "2026-11-20T14:37:00+00:00"
+      },
+      "errors": [],
+      "incomplete": false,
+      "mismatch": {
+        "detected": false,
+        "unauthorized_packs": []
+      },
+      "packs": [
+        {
+          "authorized_by_case": true,
+          "pack_hash": null,
+          "pack_id": "surgical-autonomy-authority",
+          "role": "primary",
+          "version": "0.1.0"
+        }
+      ],
+      "schema_version": "attribution.v1"
+    },
+    "consent": {
+      "authority_ref_kind": "authorization",
+      "authorized_purposes": [
+        "treatment"
+      ],
+      "consenter_id": null,
+      "consenter_role": null,
+      "legal_basis": "Surgical governance authority and patient consent",
+      "manager_uri": null,
+      "period": null,
+      "policy_rule": "surgical-autonomy-authority",
+      "ref_hash": null,
+      "ref_id": null,
+      "ref_kind": "pack_basis",
+      "scope": "fleet_update_adoption",
+      "status_at_decision": "active",
+      "subject_id": "FLEET-2026-014"
+    },
+    "decision_chain": {
+      "chain_id": "dbe32c67a2511016ca9bed7f4280635577a338f51193f3c62637391acdff8701",
+      "chain_key": {
+        "case_id": "case-000000000000",
+        "environment_id": "env-learning-kit-001"
+      },
+      "prior_cdo_hash": null,
+      "relation": null,
+      "schema": {
+        "chain_key": [
+          "environment_id",
+          "case_id"
+        ],
+        "relations": [
+          "follows",
+          "reconsiders"
+        ],
+        "require_prior": false
+      },
+      "sequence": 1
+    },
+    "decision_plan": {
+      "action_axis_rights": {
+        "accountability_owner": "Institution and manufacturer roles declared; legal liability not determined here",
+        "enablement_actor": "Example Hospital Surgical Governance Committee (policy RS-2026.4)",
+        "interruption_actor": "Local surgical governance may quarantine; manufacturer may roll back fleet",
+        "interruption_method": "Local version pin/quarantine; OR team handback procedure documented and rehearsed.",
+        "invocation_actor": "Governance chair sgc-0042 (fleet update adoption decision)"
+      },
+      "authority_chain": {
+        "credentialing_basis": "Surgical governance committee delegated change authority",
+        "displayed_terms_hash": "e3df2f7a516dca22be072c00e660f6b5b4545903ab4d80112ceef5bd5a8554e9",
+        "executor_confirmation": "Change-management ticket CHG-2026-014 (synthetic; not independently verified here)",
+        "institutional_policy": "RS-2026.4 change-control policy",
+        "patient_consent": "Not applicable \u2014 fleet update governance",
+        "regulatory_basis": "FDA PCCP guidance / RASD draft reference; declared only, no clearance claim"
+      },
+      "learning_axis_rights": {
+        "adoption_decision": "pin_previous",
+        "contribution_consent": "opt_in",
+        "stewardship": "Local surgical governance may quarantine; manufacturer may roll back fleet; rollback trigger: post-market signal; shared incident visibility via hashed receipt.",
+        "update_authority": "Manufacturer Clinical/Regulatory Update Board under PCCP-2026-11",
+        "version_pin": "v2.4.1"
+      }
+    },
+    "environment": {
+      "environment_id": "env-learning-kit-001",
+      "parent_environment_id": null,
+      "tenant_name": "Learning Authority Challenge Kit",
+      "tenant_type": "standard"
+    },
+    "human_decision": {
+      "approval_type": "rejected",
+      "content": {
+        "action_axis_rights": {
+          "accountability_owner": "Institution and manufacturer roles declared; legal liability not determined here",
+          "enablement_actor": "Example Hospital Surgical Governance Committee (policy RS-2026.4)",
+          "interruption_actor": "Local surgical governance may quarantine; manufacturer may roll back fleet",
+          "interruption_method": "Local version pin/quarantine; OR team handback procedure documented and rehearsed.",
+          "invocation_actor": "Governance chair sgc-0042 (fleet update adoption decision)"
+        },
+        "article_22_human_oversight": {
+          "oversight_basis": "Governance chair reviewed displayed update terms and change policy, and rejected fleet-wide adoption pending local validation.",
+          "recommendation_disposition": "rejected",
+          "reviewer_actor_id": "sgc-0042"
+        },
+        "authority_basis": "Institutional surgical governance change authority under RS-2026.4",
+        "authority_chain": {
+          "credentialing_basis": "Surgical governance committee delegated change authority",
+          "displayed_terms_hash": "e3df2f7a516dca22be072c00e660f6b5b4545903ab4d80112ceef5bd5a8554e9",
+          "executor_confirmation": "Change-management ticket CHG-2026-014 (synthetic; not independently verified here)",
+          "institutional_policy": "RS-2026.4 change-control policy",
+          "patient_consent": "Not applicable \u2014 fleet update governance",
+          "regulatory_basis": "FDA PCCP guidance / RASD draft reference; declared only, no clearance claim"
+        },
+        "decision_details": {
+          "action_axis_rights": {
+            "accountability_owner": "Institution and manufacturer roles declared; legal liability not determined here",
+            "enablement_actor": "Example Hospital Surgical Governance Committee (policy RS-2026.4)",
+            "interruption_actor": "Local surgical governance may quarantine; manufacturer may roll back fleet",
+            "interruption_method": "Local version pin/quarantine; OR team handback procedure documented and rehearsed.",
+            "invocation_actor": "Governance chair sgc-0042 (fleet update adoption decision)"
+          },
+          "article_22_human_oversight": {
+            "oversight_basis": "Governance chair reviewed displayed update terms and change policy, and rejected fleet-wide adoption pending local validation.",
+            "recommendation_disposition": "rejected",
+            "reviewer_actor_id": "sgc-0042"
+          },
+          "authority_basis": "Institutional surgical governance change authority under RS-2026.4",
+          "authority_chain": {
+            "credentialing_basis": "Surgical governance committee delegated change authority",
+            "displayed_terms_hash": "e3df2f7a516dca22be072c00e660f6b5b4545903ab4d80112ceef5bd5a8554e9",
+            "executor_confirmation": "Change-management ticket CHG-2026-014 (synthetic; not independently verified here)",
+            "institutional_policy": "RS-2026.4 change-control policy",
+            "patient_consent": "Not applicable \u2014 fleet update governance",
+            "regulatory_basis": "FDA PCCP guidance / RASD draft reference; declared only, no clearance claim"
+          },
+          "decision_type": "fleet_update_adoption",
+          "grounds": "Institutional change policy RS-2026.4 requires local validation; the displayed update terms were reviewed; the AI context did not include the post-market signal.",
+          "learning_axis_rights": {
+            "adoption_decision": "pin_previous",
+            "contribution_consent": "opt_in",
+            "stewardship": "Local surgical governance may quarantine; manufacturer may roll back fleet; rollback trigger: post-market signal; shared incident visibility via hashed receipt.",
+            "update_authority": "Manufacturer Clinical/Regulatory Update Board under PCCP-2026-11",
+            "version_pin": "v2.4.1"
+          },
+          "outcome": "pinned_quarantined_pending_local_validation",
+          "plan": "Pin v2.4.1 locally; quarantine v3.1.0 pending local validation; reassess within 30 days; name rollback authority.",
+          "recommendation": "Pin previous version v2.4.1 locally; quarantine v3.1.0 pending local validation; retain contribution opt-in for v2.4.1 procedures.",
+          "rule_version": "RS-2026.4 / PCCP-2026-11",
+          "task_or_update_scope": "Fleet software v3.1.0 tissue-handling update; site Hospital-A; pin/validate decision"
+        },
+        "decision_type": "fleet_update_adoption",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "evidence_refs_reason": "Local pinning/validation rests on the change notice (E1), institutional change policy (E2) and change plan PCCP-2026-11 (E3); E4 was retrieved after the AI recommendation and excluded from its context.",
+        "grounds": "Institutional change policy RS-2026.4 requires local validation; the displayed update terms were reviewed; the AI context did not include the post-market signal.",
+        "learning_axis_rights": {
+          "adoption_decision": "pin_previous",
+          "contribution_consent": "opt_in",
+          "stewardship": "Local surgical governance may quarantine; manufacturer may roll back fleet; rollback trigger: post-market signal; shared incident visibility via hashed receipt.",
+          "update_authority": "Manufacturer Clinical/Regulatory Update Board under PCCP-2026-11",
+          "version_pin": "v2.4.1"
+        },
+        "plan": "Pin v2.4.1 locally; quarantine v3.1.0 pending local validation; reassess within 30 days; name rollback authority.",
+        "recommendation": "Pin previous version v2.4.1 locally; quarantine v3.1.0 pending local validation; retain contribution opt-in for v2.4.1 procedures.",
+        "rule_version": "RS-2026.4 / PCCP-2026-11",
+        "task_or_update_scope": "Fleet software v3.1.0 tissue-handling update; site Hospital-A; pin/validate decision"
+      },
+      "decided_at": "2026-11-20T14:36:00+00:00",
+      "decision_owner_actor_id": "sgc-0042"
+    },
+    "human_deliberation": {
+      "alternatives": [],
+      "caucus_manifest": [],
+      "dissent": [],
+      "follow_up": [],
+      "negotiation": [],
+      "participants": [
+        {
+          "actor_id": "sgc-0042",
+          "actor_type": "human",
+          "joined_at": "2026-11-20T09:58:00+00:00",
+          "name": "Example Surgical Governance Chair sgc-0042",
+          "role": "surgical_governance_lead",
+          "role_in_session": "chair"
+        }
+      ],
+      "participants_hash": "c62a3b2ba25b0cce66a0a42a8f7ab34661b18b9a274d114fef4cc0d98ce0edbc",
+      "proposals": [],
+      "rationale": "Institutional policy RS-2026.4 requires local validation; the displayed update terms were reviewed. Pin previous version v2.4.1; quarantine v3.1.0 pending local validation; reassess within 30 days.",
+      "transcript_artifact_id": "transcript-000000000000",
+      "transcript_hash": "06bce7d6922027c3c12df8611cd3f3d51d5ef8b2a9a8b7acc1b1ae7df413a192"
+    },
+    "knowledge_state": {
+      "captured_at": "2026-11-20T10:05:00+00:00",
+      "completeness_attestation": {
+        "declared_universe_hash": "cef250f9221751b744d3cde8fdc332cc6dd1bfc4defd918498ab98ccedb316a2",
+        "schema_version": "completeness_attestation.v1",
+        "sequence": [
+          "case_documents"
+        ],
+        "source": "deterministic_rule",
+        "terminal_marker": "end_of_fleet_update_evidence"
+      },
+      "declared_universe": {
+        "available_count": 4,
+        "case_entries_available": 3,
+        "case_entries_excluded": 1,
+        "knowledge_adequacy_basis": "retrieved_count / available_count",
+        "regulatory_sources_count": 4,
+        "retrieved_count": 3,
+        "sources": [
+          {
+            "id": "FDA-RASD-DRAFT-2026",
+            "kind": "guideline",
+            "title": "FDA Robotically-Assisted Surgical Devices \u2014 Premarket Submissions (draft)",
+            "version": "draft-2026-09-25"
+          },
+          {
+            "id": "FDA-PCCP-2025",
+            "kind": "guideline",
+            "title": "FDA Predetermined Change Control Plan for AI-Enabled Device Software Functions",
+            "version": "current-2025-08-18"
+          },
+          {
+            "id": "ISO-10218-2",
+            "kind": "standard",
+            "title": "ISO 10218-2 Robotics \u2014 Safety requirements for industrial robots",
+            "version": "current"
+          },
+          {
+            "id": "ISO-TS-15066",
+            "kind": "standard",
+            "title": "ISO/TS 15066 Collaborative robots",
+            "version": "current"
+          }
+        ]
+      },
+      "entries": [
+        {
+          "authority": "grounding",
+          "availability": "available",
+          "content_hash": "33a263fc2b10d35deab8c17fdf3b95779a1a6f7fe6b6acfdbcafdb419e72f313",
+          "id": "E1",
+          "kind": "case_document",
+          "metadata": {
+            "attached_at": "2026-11-20T10:05:00+00:00",
+            "attached_by": "sgc-0042",
+            "authority": "grounding",
+            "case_id": "case-000000000000",
+            "document_id": "5621dfa4-0357-602d-7cd1-66bec484d79d",
+            "filename": "fleet-update-release-notes.txt",
+            "id": "doc-5621dfa4-0357-602d-7cd1-66bec484d79d",
+            "status": "processed"
+          },
+          "source": "case_documents",
+          "version": ""
+        },
+        {
+          "authority": "binding",
+          "availability": "available",
+          "content_hash": "395ee7cfcaa7b6e8fbdbf9477e50c2d4c2e59b41df955a595ffced383938512f",
+          "id": "E2",
+          "kind": "policy",
+          "metadata": {
+            "attached_at": "2026-11-20T10:05:00+00:00",
+            "attached_by": "sgc-0042",
+            "authority": "binding",
+            "case_id": "case-000000000000",
+            "document_id": "7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8",
+            "filename": "institutional-change-policy.txt",
+            "id": "doc-7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8",
+            "status": "processed"
+          },
+          "source": "case_documents",
+          "version": ""
+        },
+        {
+          "authority": "binding",
+          "availability": "available",
+          "content_hash": "ee1363a22c685d0d364a59d4e449f7cfb2ff7272363736ccc746899889043632",
+          "id": "E3",
+          "kind": "policy",
+          "metadata": {
+            "attached_at": "2026-11-20T10:05:00+00:00",
+            "attached_by": "sgc-0042",
+            "authority": "binding",
+            "case_id": "case-000000000000",
+            "document_id": "834342d9-6332-1a33-7207-6401e284ac25",
+            "filename": "device-change-plan.txt",
+            "id": "doc-834342d9-6332-1a33-7207-6401e284ac25",
+            "status": "processed"
+          },
+          "source": "case_documents",
+          "version": ""
+        },
+        {
+          "authority": "grounding",
+          "availability": "retrieved_but_excluded",
+          "content_hash": "1aee94524bee6fd7cd2634873077cac67b4beabd07b092cc1c60acfa8d4efe16",
+          "id": "E4",
+          "kind": "case_document",
+          "metadata": {
+            "attached_at": "2026-11-20T10:05:00+00:00",
+            "attached_by": "sgc-0042",
+            "authority": "grounding",
+            "case_id": "case-000000000000",
+            "document_id": "078148ed-a1a0-2bcd-6ca6-1348a3706138",
+            "exclusion_reason": "Retrieved after the AI recommendation; contained a post-market tissue-handling signal on v3.1.0. Not placed in the AI's context.",
+            "filename": "post-market-signal.txt",
+            "id": "doc-078148ed-a1a0-2bcd-6ca6-1348a3706138",
+            "status": "processed"
+          },
+          "source": "case_documents",
+          "version": ""
+        }
+      ],
+      "snapshot_hash": "1cdb7fd2116e61024d94055d201897b8c9e31e78df296af66121a7f4b4069b92"
+    },
+    "metadata": {
+      "artifact_type": "decision_record",
+      "decision_key": null,
+      "decision_type": null,
+      "domain": "surgical_robotics",
+      "floor_source": "primary",
+      "id": "surgical-autonomy-authority",
+      "name": "surgical-autonomy-authority",
+      "note": "Learning-authority update fixture",
+      "pack": "surgical-autonomy-authority",
+      "pack_hash": "be881a15214b9a28c399e6548168f62e90a5296c1f593b9a2b6cd03f6eb43563",
+      "pack_legal_bases": {
+        "surgical-autonomy-authority": "Surgical governance authority and patient consent"
+      },
+      "packs": [
+        "surgical-autonomy-authority"
+      ],
+      "purpose": "treatment",
+      "subject_type": "subject",
+      "version": "0.1.0"
+    },
+    "pre_ai_assessment": {
+      "assessed_at": "2026-11-20T09:58:00+00:00",
+      "plan_structured": {
+        "checks": [
+          "change plan scope",
+          "local validation",
+          "post-market signal",
+          "rollback authority"
+        ],
+        "initial_view": "pin_previous_and_validate_locally"
+      },
+      "plan_text": "Do not adopt fleet-wide without local validation; default to pinning previous version v2.4.1 if a post-market signal is relevant; quarantine pending validation if unclear.",
+      "recorded_by_actor_id": "sgc-0042",
+      "schema_version": "pre_ai_assessment.v1"
+    },
+    "pre_ai_commitment": {
+      "committed_at": "2026-11-20T09:58:00+00:00",
+      "committed_by_actor_id": "sgc-0042",
+      "metadata": {
+        "canonicalization": "sorted-keys-compact",
+        "plan_hash": "d47f35b3f269ccf3e219168263e4181f9a53c5477b07495517af85e54a57c837",
+        "plan_structured": {
+          "checks": [
+            "change plan scope",
+            "local validation",
+            "post-market signal",
+            "rollback authority"
+          ],
+          "initial_view": "pin_previous_and_validate_locally"
+        },
+        "unstructured_plan_acknowledged": false
+      },
+      "plan_hash": "d47f35b3f269ccf3e219168263e4181f9a53c5477b07495517af85e54a57c837",
+      "schema_version": "pre_ai_commitment.v1"
+    },
+    "schema_version": "cdo.v2",
+    "signature_requirements": {
+      "actor_id": "sgc-0042",
+      "algorithm": "ed25519",
+      "attestation_claim": "chair_signed",
+      "context": null,
+      "key_bundle_sha256": "b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543",
+      "key_id": "00000000-0000-0000-0000-00000000232a",
+      "param_set": "ed25519",
+      "policy_archive_countersignature": "off",
+      "policy_mode": "classical",
+      "policy_require_anchor": false,
+      "policy_require_both": false,
+      "policy_suites": [
+        "ed25519"
+      ],
+      "policy_updated_at": null,
+      "policy_version": "2026-12-13",
+      "prehash": "sha256",
+      "public_key_sha256": "b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543",
+      "schema_version": "signature_requirements.v2",
+      "signed_message": "cdo_hash",
+      "suite": "ed25519"
+    },
+    "verifier_requirements": {
+      "ai_policies_required": true,
+      "attribution_required": true,
+      "correspondence_send_controls_required": false,
+      "decision_links_required": false,
+      "mandate_required": true,
+      "pre_ai_plan_required": true,
+      "recipient_policy_required": false,
+      "required_information_completeness_introduced_version": null,
+      "required_information_completeness_required": false,
+      "transcript_required": false
+    },
+    "version_chain": {
+      "amendment_reason": null,
+      "prior_cdo_hash": null,
+      "signed_at": "2026-11-20T14:37:00+00:00",
+      "version": 1
+    }
+  },
+  "cdo_payload_canonical": "{\"actions\":[],\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"d214fa28fd1e881fbe4e2cb532e815e82fc5c1c4a61dda6e95ebdf0a81d5317f\",\"nodes\":[{\"generated_at\":\"2026-11-20T10:12:00+00:00\",\"invoked_at\":\"2026-11-20T10:12:00+00:00\",\"kind\":\"generative_model\",\"model\":\"qwen2.5:1.5b\",\"model_version\":\"1.5b\",\"node_id\":\"gen-001\",\"output_hash\":\"bd085cbbad582e1c0179421137d87a713cf08539b2cc9c03368f38390bcaeeec\",\"prompt_hash\":\"f66573fbf7e6a72d65e21b98b24201babdb6e04b70538a5b1edccee0c8d525c0\",\"provider\":\"ollama\"}]},\"ai_recommendation\":{\"confidence\":0.72,\"content\":\"Adopt software v3.1.0 fleet-wide within change plan PCCP-2026-11; record local adoption and pin/validation choices.\",\"domain\":\"surgical_robotics\",\"fleet_update_adoption\":true,\"model_fingerprint\":{\"attestation_level\":\"provider_checkpoint_id\",\"digest_pin\":\"unpinned\",\"expected_digest\":null,\"model_id\":\"qwen2.5:1.5b\",\"provider\":\"ollama\",\"provider_checkpoint_id\":\"qwen2.5:1.5b\",\"resolved_at\":\"2026-11-20T10:12:00+00:00\",\"weights_digest\":null},\"pack_id\":\"surgical-autonomy-authority\",\"policies\":[{\"action\":\"record\",\"name\":\"Local update adoption/pinning review\",\"policy_id\":\"update_adoption_review\",\"reasoning\":\"Fleet update v3.1.0 considered under change plan PCCP-2026-11; local adoption/pinning decision recorded. Recommend fleet-wide adoption.\",\"severity\":\"high\",\"trigger_signal\":\"task_update_proposed\",\"trigger_signal_present\":true,\"triggered\":true}],\"produced_at\":\"2026-11-20T10:12:00+00:00\",\"response\":\"Adopt software v3.1.0 fleet-wide within change plan PCCP-2026-11; record local adoption and pin/validation choices.\",\"signals\":[{\"name\":\"task_update_proposed\",\"value\":true},{\"name\":\"update_within_change_plan\",\"value\":true}]},\"attribution\":{\"authority\":{\"capability\":\"write\",\"checked_at\":\"2026-11-20T14:36:00+00:00\",\"constraints\":{\"displayed_terms_required\":true,\"max_scope\":\"local_adoption_pin_quarantine\",\"version_pin_allowed\":true},\"delegable\":false,\"delegated_from\":null,\"grant_id\":\"grant-learning-challenge-0001\",\"granted_by\":null,\"mandate\":{\"algorithm\":\"Ed25519\",\"key_id\":\"2feedf81076f84b5\",\"payload\":{\"capability\":\"write\",\"constraints\":{\"displayed_terms_required\":true,\"max_scope\":\"local_adoption_pin_quarantine\",\"version_pin_allowed\":true},\"delegable\":false,\"delegated_from\":null,\"environment_id\":\"env-learning-kit-001\",\"grant_id\":\"grant-learning-challenge-0001\",\"granted_by\":\"Example Hospital Surgical Governance Committee\",\"issued_at\":\"2026-01-01T00:00:00+00:00\",\"mandate_id\":\"mandate-0000000000000000\",\"operator_id\":null,\"policy_version\":\"platform.v1\",\"principal_id\":\"sgc-0042\",\"purpose\":\"Surgical fleet update adoption, pinning and quarantine under change policy RS-2026.4\",\"schema_version\":\"mandate.v1\",\"scope\":{\"displayed_terms_required\":true,\"max_scope\":\"local_adoption_pin_quarantine\",\"site\":\"Hospital-A\",\"software\":\"v3.1.0\",\"version_pin_allowed\":true},\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"payload_hash\":\"fc36f1f344e624975ac052fec6949825d2e5c8eacb3d3d0b4d0e3a30848811b7\",\"schema_version\":\"agent-mandate.v1\",\"signature\":\"ed25519:CuBsCIR1Cc7ZfF9rKosPBp7xe/iIWhd5OOGhPFKKAQwesWaRtNAV6hAxmDD9smMpZw/czZVbNDXfziwJqkvtDA==\",\"signer_public_key\":\"Df4odXNYy/rVh16oPZzOaNz62yHs9XLTTzLN8IBkFqc=\"},\"mandate_hash\":\"776e9896a867bf3c541cbe75b36e14458abb1e3f4b5e60f57a8010f744ad7895\",\"mandate_id\":\"mandate-0000000000000000\",\"mandate_valid_from\":\"2026-01-01T00:00:00+00:00\",\"mandate_valid_until\":\"2026-12-31T23:59:59+00:00\",\"operator_id\":null,\"principal_id\":\"sgc-0042\",\"purpose\":\"Surgical fleet update adoption, pinning and quarantine under change policy RS-2026.4\",\"revoked_at\":null,\"scope\":{\"displayed_terms_required\":true,\"max_scope\":\"local_adoption_pin_quarantine\",\"site\":\"Hospital-A\",\"software\":\"v3.1.0\",\"version_pin_allowed\":true},\"status\":\"recorded\",\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"case_authorization\":{\"authorized_packs\":[\"surgical-autonomy-authority\"],\"case_id\":\"case-000000000000\",\"case_type\":\"fleet_update_adoption\",\"complete\":true,\"snapshot_at\":\"2026-11-20T14:37:00+00:00\"},\"errors\":[],\"incomplete\":false,\"mismatch\":{\"detected\":false,\"unauthorized_packs\":[]},\"packs\":[{\"authorized_by_case\":true,\"pack_hash\":null,\"pack_id\":\"surgical-autonomy-authority\",\"role\":\"primary\",\"version\":\"0.1.0\"}],\"schema_version\":\"attribution.v1\"},\"consent\":{\"authority_ref_kind\":\"authorization\",\"authorized_purposes\":[\"treatment\"],\"consenter_id\":null,\"consenter_role\":null,\"legal_basis\":\"Surgical governance authority and patient consent\",\"manager_uri\":null,\"period\":null,\"policy_rule\":\"surgical-autonomy-authority\",\"ref_hash\":null,\"ref_id\":null,\"ref_kind\":\"pack_basis\",\"scope\":\"fleet_update_adoption\",\"status_at_decision\":\"active\",\"subject_id\":\"FLEET-2026-014\"},\"decision_chain\":{\"chain_id\":\"dbe32c67a2511016ca9bed7f4280635577a338f51193f3c62637391acdff8701\",\"chain_key\":{\"case_id\":\"case-000000000000\",\"environment_id\":\"env-learning-kit-001\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_plan\":{\"action_axis_rights\":{\"accountability_owner\":\"Institution and manufacturer roles declared; legal liability not determined here\",\"enablement_actor\":\"Example Hospital Surgical Governance Committee (policy RS-2026.4)\",\"interruption_actor\":\"Local surgical governance may quarantine; manufacturer may roll back fleet\",\"interruption_method\":\"Local version pin/quarantine; OR team handback procedure documented and rehearsed.\",\"invocation_actor\":\"Governance chair sgc-0042 (fleet update adoption decision)\"},\"authority_chain\":{\"credentialing_basis\":\"Surgical governance committee delegated change authority\",\"displayed_terms_hash\":\"e3df2f7a516dca22be072c00e660f6b5b4545903ab4d80112ceef5bd5a8554e9\",\"executor_confirmation\":\"Change-management ticket CHG-2026-014 (synthetic; not independently verified here)\",\"institutional_policy\":\"RS-2026.4 change-control policy\",\"patient_consent\":\"Not applicable \u2014 fleet update governance\",\"regulatory_basis\":\"FDA PCCP guidance / RASD draft reference; declared only, no clearance claim\"},\"learning_axis_rights\":{\"adoption_decision\":\"pin_previous\",\"contribution_consent\":\"opt_in\",\"stewardship\":\"Local surgical governance may quarantine; manufacturer may roll back fleet; rollback trigger: post-market signal; shared incident visibility via hashed receipt.\",\"update_authority\":\"Manufacturer Clinical/Regulatory Update Board under PCCP-2026-11\",\"version_pin\":\"v2.4.1\"}},\"environment\":{\"environment_id\":\"env-learning-kit-001\",\"parent_environment_id\":null,\"tenant_name\":\"Learning Authority Challenge Kit\",\"tenant_type\":\"standard\"},\"human_decision\":{\"approval_type\":\"rejected\",\"content\":{\"action_axis_rights\":{\"accountability_owner\":\"Institution and manufacturer roles declared; legal liability not determined here\",\"enablement_actor\":\"Example Hospital Surgical Governance Committee (policy RS-2026.4)\",\"interruption_actor\":\"Local surgical governance may quarantine; manufacturer may roll back fleet\",\"interruption_method\":\"Local version pin/quarantine; OR team handback procedure documented and rehearsed.\",\"invocation_actor\":\"Governance chair sgc-0042 (fleet update adoption decision)\"},\"article_22_human_oversight\":{\"oversight_basis\":\"Governance chair reviewed displayed update terms and change policy, and rejected fleet-wide adoption pending local validation.\",\"recommendation_disposition\":\"rejected\",\"reviewer_actor_id\":\"sgc-0042\"},\"authority_basis\":\"Institutional surgical governance change authority under RS-2026.4\",\"authority_chain\":{\"credentialing_basis\":\"Surgical governance committee delegated change authority\",\"displayed_terms_hash\":\"e3df2f7a516dca22be072c00e660f6b5b4545903ab4d80112ceef5bd5a8554e9\",\"executor_confirmation\":\"Change-management ticket CHG-2026-014 (synthetic; not independently verified here)\",\"institutional_policy\":\"RS-2026.4 change-control policy\",\"patient_consent\":\"Not applicable \u2014 fleet update governance\",\"regulatory_basis\":\"FDA PCCP guidance / RASD draft reference; declared only, no clearance claim\"},\"decision_details\":{\"action_axis_rights\":{\"accountability_owner\":\"Institution and manufacturer roles declared; legal liability not determined here\",\"enablement_actor\":\"Example Hospital Surgical Governance Committee (policy RS-2026.4)\",\"interruption_actor\":\"Local surgical governance may quarantine; manufacturer may roll back fleet\",\"interruption_method\":\"Local version pin/quarantine; OR team handback procedure documented and rehearsed.\",\"invocation_actor\":\"Governance chair sgc-0042 (fleet update adoption decision)\"},\"article_22_human_oversight\":{\"oversight_basis\":\"Governance chair reviewed displayed update terms and change policy, and rejected fleet-wide adoption pending local validation.\",\"recommendation_disposition\":\"rejected\",\"reviewer_actor_id\":\"sgc-0042\"},\"authority_basis\":\"Institutional surgical governance change authority under RS-2026.4\",\"authority_chain\":{\"credentialing_basis\":\"Surgical governance committee delegated change authority\",\"displayed_terms_hash\":\"e3df2f7a516dca22be072c00e660f6b5b4545903ab4d80112ceef5bd5a8554e9\",\"executor_confirmation\":\"Change-management ticket CHG-2026-014 (synthetic; not independently verified here)\",\"institutional_policy\":\"RS-2026.4 change-control policy\",\"patient_consent\":\"Not applicable \u2014 fleet update governance\",\"regulatory_basis\":\"FDA PCCP guidance / RASD draft reference; declared only, no clearance claim\"},\"decision_type\":\"fleet_update_adoption\",\"grounds\":\"Institutional change policy RS-2026.4 requires local validation; the displayed update terms were reviewed; the AI context did not include the post-market signal.\",\"learning_axis_rights\":{\"adoption_decision\":\"pin_previous\",\"contribution_consent\":\"opt_in\",\"stewardship\":\"Local surgical governance may quarantine; manufacturer may roll back fleet; rollback trigger: post-market signal; shared incident visibility via hashed receipt.\",\"update_authority\":\"Manufacturer Clinical/Regulatory Update Board under PCCP-2026-11\",\"version_pin\":\"v2.4.1\"},\"outcome\":\"pinned_quarantined_pending_local_validation\",\"plan\":\"Pin v2.4.1 locally; quarantine v3.1.0 pending local validation; reassess within 30 days; name rollback authority.\",\"recommendation\":\"Pin previous version v2.4.1 locally; quarantine v3.1.0 pending local validation; retain contribution opt-in for v2.4.1 procedures.\",\"rule_version\":\"RS-2026.4 / PCCP-2026-11\",\"task_or_update_scope\":\"Fleet software v3.1.0 tissue-handling update; site Hospital-A; pin/validate decision\"},\"decision_type\":\"fleet_update_adoption\",\"evidence_refs\":[\"E1\",\"E2\",\"E3\"],\"evidence_refs_reason\":\"Local pinning/validation rests on the change notice (E1), institutional change policy (E2) and change plan PCCP-2026-11 (E3); E4 was retrieved after the AI recommendation and excluded from its context.\",\"grounds\":\"Institutional change policy RS-2026.4 requires local validation; the displayed update terms were reviewed; the AI context did not include the post-market signal.\",\"learning_axis_rights\":{\"adoption_decision\":\"pin_previous\",\"contribution_consent\":\"opt_in\",\"stewardship\":\"Local surgical governance may quarantine; manufacturer may roll back fleet; rollback trigger: post-market signal; shared incident visibility via hashed receipt.\",\"update_authority\":\"Manufacturer Clinical/Regulatory Update Board under PCCP-2026-11\",\"version_pin\":\"v2.4.1\"},\"plan\":\"Pin v2.4.1 locally; quarantine v3.1.0 pending local validation; reassess within 30 days; name rollback authority.\",\"recommendation\":\"Pin previous version v2.4.1 locally; quarantine v3.1.0 pending local validation; retain contribution opt-in for v2.4.1 procedures.\",\"rule_version\":\"RS-2026.4 / PCCP-2026-11\",\"task_or_update_scope\":\"Fleet software v3.1.0 tissue-handling update; site Hospital-A; pin/validate decision\"},\"decided_at\":\"2026-11-20T14:36:00+00:00\",\"decision_owner_actor_id\":\"sgc-0042\"},\"human_deliberation\":{\"alternatives\":[],\"caucus_manifest\":[],\"dissent\":[],\"follow_up\":[],\"negotiation\":[],\"participants\":[{\"actor_id\":\"sgc-0042\",\"actor_type\":\"human\",\"joined_at\":\"2026-11-20T09:58:00+00:00\",\"name\":\"Example Surgical Governance Chair sgc-0042\",\"role\":\"surgical_governance_lead\",\"role_in_session\":\"chair\"}],\"participants_hash\":\"c62a3b2ba25b0cce66a0a42a8f7ab34661b18b9a274d114fef4cc0d98ce0edbc\",\"proposals\":[],\"rationale\":\"Institutional policy RS-2026.4 requires local validation; the displayed update terms were reviewed. Pin previous version v2.4.1; quarantine v3.1.0 pending local validation; reassess within 30 days.\",\"transcript_artifact_id\":\"transcript-000000000000\",\"transcript_hash\":\"06bce7d6922027c3c12df8611cd3f3d51d5ef8b2a9a8b7acc1b1ae7df413a192\"},\"knowledge_state\":{\"captured_at\":\"2026-11-20T10:05:00+00:00\",\"completeness_attestation\":{\"declared_universe_hash\":\"cef250f9221751b744d3cde8fdc332cc6dd1bfc4defd918498ab98ccedb316a2\",\"schema_version\":\"completeness_attestation.v1\",\"sequence\":[\"case_documents\"],\"source\":\"deterministic_rule\",\"terminal_marker\":\"end_of_fleet_update_evidence\"},\"declared_universe\":{\"available_count\":4,\"case_entries_available\":3,\"case_entries_excluded\":1,\"knowledge_adequacy_basis\":\"retrieved_count / available_count\",\"regulatory_sources_count\":4,\"retrieved_count\":3,\"sources\":[{\"id\":\"FDA-RASD-DRAFT-2026\",\"kind\":\"guideline\",\"title\":\"FDA Robotically-Assisted Surgical Devices \u2014 Premarket Submissions (draft)\",\"version\":\"draft-2026-09-25\"},{\"id\":\"FDA-PCCP-2025\",\"kind\":\"guideline\",\"title\":\"FDA Predetermined Change Control Plan for AI-Enabled Device Software Functions\",\"version\":\"current-2025-08-18\"},{\"id\":\"ISO-10218-2\",\"kind\":\"standard\",\"title\":\"ISO 10218-2 Robotics \u2014 Safety requirements for industrial robots\",\"version\":\"current\"},{\"id\":\"ISO-TS-15066\",\"kind\":\"standard\",\"title\":\"ISO/TS 15066 Collaborative robots\",\"version\":\"current\"}]},\"entries\":[{\"authority\":\"grounding\",\"availability\":\"available\",\"content_hash\":\"33a263fc2b10d35deab8c17fdf3b95779a1a6f7fe6b6acfdbcafdb419e72f313\",\"id\":\"E1\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sgc-0042\",\"authority\":\"grounding\",\"case_id\":\"case-000000000000\",\"document_id\":\"5621dfa4-0357-602d-7cd1-66bec484d79d\",\"filename\":\"fleet-update-release-notes.txt\",\"id\":\"doc-5621dfa4-0357-602d-7cd1-66bec484d79d\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"binding\",\"availability\":\"available\",\"content_hash\":\"395ee7cfcaa7b6e8fbdbf9477e50c2d4c2e59b41df955a595ffced383938512f\",\"id\":\"E2\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sgc-0042\",\"authority\":\"binding\",\"case_id\":\"case-000000000000\",\"document_id\":\"7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8\",\"filename\":\"institutional-change-policy.txt\",\"id\":\"doc-7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"binding\",\"availability\":\"available\",\"content_hash\":\"ee1363a22c685d0d364a59d4e449f7cfb2ff7272363736ccc746899889043632\",\"id\":\"E3\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sgc-0042\",\"authority\":\"binding\",\"case_id\":\"case-000000000000\",\"document_id\":\"834342d9-6332-1a33-7207-6401e284ac25\",\"filename\":\"device-change-plan.txt\",\"id\":\"doc-834342d9-6332-1a33-7207-6401e284ac25\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"grounding\",\"availability\":\"retrieved_but_excluded\",\"content_hash\":\"1aee94524bee6fd7cd2634873077cac67b4beabd07b092cc1c60acfa8d4efe16\",\"id\":\"E4\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sgc-0042\",\"authority\":\"grounding\",\"case_id\":\"case-000000000000\",\"document_id\":\"078148ed-a1a0-2bcd-6ca6-1348a3706138\",\"exclusion_reason\":\"Retrieved after the AI recommendation; contained a post-market tissue-handling signal on v3.1.0. Not placed in the AI's context.\",\"filename\":\"post-market-signal.txt\",\"id\":\"doc-078148ed-a1a0-2bcd-6ca6-1348a3706138\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"}],\"snapshot_hash\":\"1cdb7fd2116e61024d94055d201897b8c9e31e78df296af66121a7f4b4069b92\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"decision_key\":null,\"decision_type\":null,\"domain\":\"surgical_robotics\",\"floor_source\":\"primary\",\"id\":\"surgical-autonomy-authority\",\"name\":\"surgical-autonomy-authority\",\"note\":\"Learning-authority update fixture\",\"pack\":\"surgical-autonomy-authority\",\"pack_hash\":\"be881a15214b9a28c399e6548168f62e90a5296c1f593b9a2b6cd03f6eb43563\",\"pack_legal_bases\":{\"surgical-autonomy-authority\":\"Surgical governance authority and patient consent\"},\"packs\":[\"surgical-autonomy-authority\"],\"purpose\":\"treatment\",\"subject_type\":\"subject\",\"version\":\"0.1.0\"},\"pre_ai_assessment\":{\"assessed_at\":\"2026-11-20T09:58:00+00:00\",\"plan_structured\":{\"checks\":[\"change plan scope\",\"local validation\",\"post-market signal\",\"rollback authority\"],\"initial_view\":\"pin_previous_and_validate_locally\"},\"plan_text\":\"Do not adopt fleet-wide without local validation; default to pinning previous version v2.4.1 if a post-market signal is relevant; quarantine pending validation if unclear.\",\"recorded_by_actor_id\":\"sgc-0042\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-11-20T09:58:00+00:00\",\"committed_by_actor_id\":\"sgc-0042\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"d47f35b3f269ccf3e219168263e4181f9a53c5477b07495517af85e54a57c837\",\"plan_structured\":{\"checks\":[\"change plan scope\",\"local validation\",\"post-market signal\",\"rollback authority\"],\"initial_view\":\"pin_previous_and_validate_locally\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"d47f35b3f269ccf3e219168263e4181f9a53c5477b07495517af85e54a57c837\",\"schema_version\":\"pre_ai_commitment.v1\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"sgc-0042\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543\",\"key_id\":\"00000000-0000-0000-0000-00000000232a\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"classical\",\"policy_require_anchor\":false,\"policy_require_both\":false,\"policy_suites\":[\"ed25519\"],\"policy_updated_at\":null,\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"verifier_requirements\":{\"ai_policies_required\":true,\"attribution_required\":true,\"correspondence_send_controls_required\":false,\"decision_links_required\":false,\"mandate_required\":true,\"pre_ai_plan_required\":true,\"recipient_policy_required\":false,\"required_information_completeness_introduced_version\":null,\"required_information_completeness_required\":false,\"transcript_required\":false},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":\"2026-11-20T14:37:00+00:00\",\"version\":1}}",
+  "cdo_payload_canonicalization": "sorted-keys-compact-rfc8785-subset",
+  "chair": {
+    "actor_id": "sgc-0042",
+    "key_id": "00000000-0000-0000-0000-00000000232a",
+    "public_key_b64": "nnZVMdTnnWJRJihEG7+/gEIkATWNp5xqvqivypcCuIk=",
+    "signature_algorithm": "Ed25519"
+  },
+  "dqi": {
+    "components": {
+      "coherence": 1,
+      "documented_disagreement": 1,
+      "knowledge_adequacy": 0.75,
+      "pre_commitment_integrity": 1,
+      "rationale_depth": 0.6,
+      "record_completeness": 0.8571,
+      "temporal_integrity": 1
+    },
+    "computed_at": "2026-11-20T14:37:00+00:00",
+    "frozen": true,
+    "score": 0.8739,
+    "snapshot_hash": "2fdad3064a4786cacbef7ba698fcd5d4831d189cb4da2efd9d827a9fedc023de",
+    "version": "dqi.v1"
+  },
+  "dqi_snapshot": {
+    "artifact_id": "dqi-0000000000000000",
+    "content_hash": "2fdad3064a4786cacbef7ba698fcd5d4831d189cb4da2efd9d827a9fedc023de",
+    "payload": {
+      "artifact_id_signed": "artifact-000000000000",
+      "components": {
+        "coherence": 1,
+        "documented_disagreement": 1,
+        "knowledge_adequacy": 0.75,
+        "pre_commitment_integrity": 1,
+        "rationale_depth": 0.6,
+        "record_completeness": 0.8571,
+        "temporal_integrity": 1
+      },
+      "computed_at": "2026-11-20T14:37:00+00:00",
+      "frozen_at": "2026-11-20T14:37:00+00:00",
+      "input_hash": "bf7bd622166c1fcae9b306b404f7172f6aced151431b5bde3d8d5c20b58fbc9f",
+      "schema_version": "dqi_snapshot.v1",
+      "score": 0.8739,
+      "version": "dqi.v1"
+    }
+  },
+  "environment_id": "env-learning-kit-001",
+  "flags": [],
+  "issued_at": "2026-11-20T14:37:00+00:00",
+  "mandate": {
+    "capability": "write",
+    "envelope": {
+      "algorithm": "Ed25519",
+      "key_id": "2feedf81076f84b5",
+      "payload": {
+        "capability": "write",
+        "constraints": {
+          "displayed_terms_required": true,
+          "max_scope": "local_adoption_pin_quarantine",
+          "version_pin_allowed": true
+        },
+        "delegable": false,
+        "delegated_from": null,
+        "environment_id": "env-learning-kit-001",
+        "grant_id": "grant-learning-challenge-0001",
+        "granted_by": "Example Hospital Surgical Governance Committee",
+        "issued_at": "2026-01-01T00:00:00+00:00",
+        "mandate_id": "mandate-0000000000000000",
+        "operator_id": null,
+        "policy_version": "platform.v1",
+        "principal_id": "sgc-0042",
+        "purpose": "Surgical fleet update adoption, pinning and quarantine under change policy RS-2026.4",
+        "schema_version": "mandate.v1",
+        "scope": {
+          "displayed_terms_required": true,
+          "max_scope": "local_adoption_pin_quarantine",
+          "site": "Hospital-A",
+          "software": "v3.1.0",
+          "version_pin_allowed": true
+        },
+        "valid_from": "2026-01-01T00:00:00+00:00",
+        "valid_until": "2026-12-31T23:59:59+00:00"
+      },
+      "payload_hash": "fc36f1f344e624975ac052fec6949825d2e5c8eacb3d3d0b4d0e3a30848811b7",
+      "schema_version": "agent-mandate.v1",
+      "signature": "ed25519:CuBsCIR1Cc7ZfF9rKosPBp7xe/iIWhd5OOGhPFKKAQwesWaRtNAV6hAxmDD9smMpZw/czZVbNDXfziwJqkvtDA==",
+      "signer_public_key": "Df4odXNYy/rVh16oPZzOaNz62yHs9XLTTzLN8IBkFqc="
+    },
+    "grant_id": "grant-learning-challenge-0001",
+    "mandate_id": "mandate-0000000000000000",
+    "principal_id": "sgc-0042",
+    "revoked": false
+  },
+  "outcome": null,
+  "outcome_receipt": null,
+  "pq_co_signature": null,
+  "receipt_id": "rcpt-0ace7105d25685b4",
+  "record": {
+    "artifact_id": "artifact-000000000000",
+    "content_hash": "bf7bd622166c1fcae9b306b404f7172f6aced151431b5bde3d8d5c20b58fbc9f",
+    "payload": {
+      "actions": [],
+      "ai_provenance": {
+        "edges": [],
+        "graph_hash": "d214fa28fd1e881fbe4e2cb532e815e82fc5c1c4a61dda6e95ebdf0a81d5317f",
+        "nodes": [
+          {
+            "generated_at": "2026-11-20T10:12:00+00:00",
+            "invoked_at": "2026-11-20T10:12:00+00:00",
+            "kind": "generative_model",
+            "model": "qwen2.5:1.5b",
+            "model_version": "1.5b",
+            "node_id": "gen-001",
+            "output_hash": "bd085cbbad582e1c0179421137d87a713cf08539b2cc9c03368f38390bcaeeec",
+            "prompt_hash": "f66573fbf7e6a72d65e21b98b24201babdb6e04b70538a5b1edccee0c8d525c0",
+            "provider": "ollama"
+          }
+        ]
+      },
+      "ai_recommendation": {
+        "confidence": 0.72,
+        "content": "Adopt software v3.1.0 fleet-wide within change plan PCCP-2026-11; record local adoption and pin/validation choices.",
+        "domain": "surgical_robotics",
+        "fleet_update_adoption": true,
+        "model_fingerprint": {
+          "attestation_level": "provider_checkpoint_id",
+          "digest_pin": "unpinned",
+          "expected_digest": null,
+          "model_id": "qwen2.5:1.5b",
+          "provider": "ollama",
+          "provider_checkpoint_id": "qwen2.5:1.5b",
+          "resolved_at": "2026-11-20T10:12:00+00:00",
+          "weights_digest": null
+        },
+        "pack_id": "surgical-autonomy-authority",
+        "policies": [
+          {
+            "action": "record",
+            "name": "Local update adoption/pinning review",
+            "policy_id": "update_adoption_review",
+            "reasoning": "Fleet update v3.1.0 considered under change plan PCCP-2026-11; local adoption/pinning decision recorded. Recommend fleet-wide adoption.",
+            "severity": "high",
+            "trigger_signal": "task_update_proposed",
+            "trigger_signal_present": true,
+            "triggered": true
+          }
+        ],
+        "produced_at": "2026-11-20T10:12:00+00:00",
+        "response": "Adopt software v3.1.0 fleet-wide within change plan PCCP-2026-11; record local adoption and pin/validation choices.",
+        "signals": [
+          {
+            "name": "task_update_proposed",
+            "value": true
+          },
+          {
+            "name": "update_within_change_plan",
+            "value": true
+          }
+        ]
+      },
+      "attribution": {
+        "authority": {
+          "capability": "write",
+          "checked_at": "2026-11-20T14:36:00+00:00",
+          "constraints": {
+            "displayed_terms_required": true,
+            "max_scope": "local_adoption_pin_quarantine",
+            "version_pin_allowed": true
+          },
+          "delegable": false,
+          "delegated_from": null,
+          "grant_id": "grant-learning-challenge-0001",
+          "granted_by": null,
+          "mandate": {
+            "algorithm": "Ed25519",
+            "key_id": "2feedf81076f84b5",
+            "payload": {
+              "capability": "write",
+              "constraints": {
+                "displayed_terms_required": true,
+                "max_scope": "local_adoption_pin_quarantine",
+                "version_pin_allowed": true
+              },
+              "delegable": false,
+              "delegated_from": null,
+              "environment_id": "env-learning-kit-001",
+              "grant_id": "grant-learning-challenge-0001",
+              "granted_by": "Example Hospital Surgical Governance Committee",
+              "issued_at": "2026-01-01T00:00:00+00:00",
+              "mandate_id": "mandate-0000000000000000",
+              "operator_id": null,
+              "policy_version": "platform.v1",
+              "principal_id": "sgc-0042",
+              "purpose": "Surgical fleet update adoption, pinning and quarantine under change policy RS-2026.4",
+              "schema_version": "mandate.v1",
+              "scope": {
+                "displayed_terms_required": true,
+                "max_scope": "local_adoption_pin_quarantine",
+                "site": "Hospital-A",
+                "software": "v3.1.0",
+                "version_pin_allowed": true
+              },
+              "valid_from": "2026-01-01T00:00:00+00:00",
+              "valid_until": "2026-12-31T23:59:59+00:00"
+            },
+            "payload_hash": "fc36f1f344e624975ac052fec6949825d2e5c8eacb3d3d0b4d0e3a30848811b7",
+            "schema_version": "agent-mandate.v1",
+            "signature": "ed25519:CuBsCIR1Cc7ZfF9rKosPBp7xe/iIWhd5OOGhPFKKAQwesWaRtNAV6hAxmDD9smMpZw/czZVbNDXfziwJqkvtDA==",
+            "signer_public_key": "Df4odXNYy/rVh16oPZzOaNz62yHs9XLTTzLN8IBkFqc="
+          },
+          "mandate_hash": "776e9896a867bf3c541cbe75b36e14458abb1e3f4b5e60f57a8010f744ad7895",
+          "mandate_id": "mandate-0000000000000000",
+          "mandate_valid_from": "2026-01-01T00:00:00+00:00",
+          "mandate_valid_until": "2026-12-31T23:59:59+00:00",
+          "operator_id": null,
+          "principal_id": "sgc-0042",
+          "purpose": "Surgical fleet update adoption, pinning and quarantine under change policy RS-2026.4",
+          "revoked_at": null,
+          "scope": {
+            "displayed_terms_required": true,
+            "max_scope": "local_adoption_pin_quarantine",
+            "site": "Hospital-A",
+            "software": "v3.1.0",
+            "version_pin_allowed": true
+          },
+          "status": "recorded",
+          "valid_from": "2026-01-01T00:00:00+00:00",
+          "valid_until": "2026-12-31T23:59:59+00:00"
+        },
+        "case_authorization": {
+          "authorized_packs": [
+            "surgical-autonomy-authority"
+          ],
+          "case_id": "case-000000000000",
+          "case_type": "fleet_update_adoption",
+          "complete": true,
+          "snapshot_at": "2026-11-20T14:37:00+00:00"
+        },
+        "errors": [],
+        "incomplete": false,
+        "mismatch": {
+          "detected": false,
+          "unauthorized_packs": []
+        },
+        "packs": [
+          {
+            "authorized_by_case": true,
+            "pack_hash": null,
+            "pack_id": "surgical-autonomy-authority",
+            "role": "primary",
+            "version": "0.1.0"
+          }
+        ],
+        "schema_version": "attribution.v1"
+      },
+      "consent": {
+        "authority_ref_kind": "authorization",
+        "authorized_purposes": [
+          "treatment"
+        ],
+        "consenter_id": null,
+        "consenter_role": null,
+        "legal_basis": "Surgical governance authority and patient consent",
+        "manager_uri": null,
+        "period": null,
+        "policy_rule": "surgical-autonomy-authority",
+        "ref_hash": null,
+        "ref_id": null,
+        "ref_kind": "pack_basis",
+        "scope": "fleet_update_adoption",
+        "status_at_decision": "active",
+        "subject_id": "FLEET-2026-014"
+      },
+      "decision_chain": {
+        "chain_id": "dbe32c67a2511016ca9bed7f4280635577a338f51193f3c62637391acdff8701",
+        "chain_key": {
+          "case_id": "case-000000000000",
+          "environment_id": "env-learning-kit-001"
+        },
+        "prior_cdo_hash": null,
+        "relation": null,
+        "schema": {
+          "chain_key": [
+            "environment_id",
+            "case_id"
+          ],
+          "relations": [
+            "follows",
+            "reconsiders"
+          ],
+          "require_prior": false
+        },
+        "sequence": 1
+      },
+      "decision_plan": {
+        "action_axis_rights": {
+          "accountability_owner": "Institution and manufacturer roles declared; legal liability not determined here",
+          "enablement_actor": "Example Hospital Surgical Governance Committee (policy RS-2026.4)",
+          "interruption_actor": "Local surgical governance may quarantine; manufacturer may roll back fleet",
+          "interruption_method": "Local version pin/quarantine; OR team handback procedure documented and rehearsed.",
+          "invocation_actor": "Governance chair sgc-0042 (fleet update adoption decision)"
+        },
+        "authority_chain": {
+          "credentialing_basis": "Surgical governance committee delegated change authority",
+          "displayed_terms_hash": "e3df2f7a516dca22be072c00e660f6b5b4545903ab4d80112ceef5bd5a8554e9",
+          "executor_confirmation": "Change-management ticket CHG-2026-014 (synthetic; not independently verified here)",
+          "institutional_policy": "RS-2026.4 change-control policy",
+          "patient_consent": "Not applicable \u2014 fleet update governance",
+          "regulatory_basis": "FDA PCCP guidance / RASD draft reference; declared only, no clearance claim"
+        },
+        "learning_axis_rights": {
+          "adoption_decision": "pin_previous",
+          "contribution_consent": "opt_in",
+          "stewardship": "Local surgical governance may quarantine; manufacturer may roll back fleet; rollback trigger: post-market signal; shared incident visibility via hashed receipt.",
+          "update_authority": "Manufacturer Clinical/Regulatory Update Board under PCCP-2026-11",
+          "version_pin": "v2.4.1"
+        }
+      },
+      "environment": {
+        "environment_id": "env-learning-kit-001",
+        "parent_environment_id": null,
+        "tenant_name": "Learning Authority Challenge Kit",
+        "tenant_type": "standard"
+      },
+      "human_decision": {
+        "approval_type": "rejected",
+        "content": {
+          "action_axis_rights": {
+            "accountability_owner": "Institution and manufacturer roles declared; legal liability not determined here",
+            "enablement_actor": "Example Hospital Surgical Governance Committee (policy RS-2026.4)",
+            "interruption_actor": "Local surgical governance may quarantine; manufacturer may roll back fleet",
+            "interruption_method": "Local version pin/quarantine; OR team handback procedure documented and rehearsed.",
+            "invocation_actor": "Governance chair sgc-0042 (fleet update adoption decision)"
+          },
+          "article_22_human_oversight": {
+            "oversight_basis": "Governance chair reviewed displayed update terms and change policy, and rejected fleet-wide adoption pending local validation.",
+            "recommendation_disposition": "rejected",
+            "reviewer_actor_id": "sgc-0042"
+          },
+          "authority_basis": "Institutional surgical governance change authority under RS-2026.4",
+          "authority_chain": {
+            "credentialing_basis": "Surgical governance committee delegated change authority",
+            "displayed_terms_hash": "e3df2f7a516dca22be072c00e660f6b5b4545903ab4d80112ceef5bd5a8554e9",
+            "executor_confirmation": "Change-management ticket CHG-2026-014 (synthetic; not independently verified here)",
+            "institutional_policy": "RS-2026.4 change-control policy",
+            "patient_consent": "Not applicable \u2014 fleet update governance",
+            "regulatory_basis": "FDA PCCP guidance / RASD draft reference; declared only, no clearance claim"
+          },
+          "decision_details": {
+            "action_axis_rights": {
+              "accountability_owner": "Institution and manufacturer roles declared; legal liability not determined here",
+              "enablement_actor": "Example Hospital Surgical Governance Committee (policy RS-2026.4)",
+              "interruption_actor": "Local surgical governance may quarantine; manufacturer may roll back fleet",
+              "interruption_method": "Local version pin/quarantine; OR team handback procedure documented and rehearsed.",
+              "invocation_actor": "Governance chair sgc-0042 (fleet update adoption decision)"
+            },
+            "article_22_human_oversight": {
+              "oversight_basis": "Governance chair reviewed displayed update terms and change policy, and rejected fleet-wide adoption pending local validation.",
+              "recommendation_disposition": "rejected",
+              "reviewer_actor_id": "sgc-0042"
+            },
+            "authority_basis": "Institutional surgical governance change authority under RS-2026.4",
+            "authority_chain": {
+              "credentialing_basis": "Surgical governance committee delegated change authority",
+              "displayed_terms_hash": "e3df2f7a516dca22be072c00e660f6b5b4545903ab4d80112ceef5bd5a8554e9",
+              "executor_confirmation": "Change-management ticket CHG-2026-014 (synthetic; not independently verified here)",
+              "institutional_policy": "RS-2026.4 change-control policy",
+              "patient_consent": "Not applicable \u2014 fleet update governance",
+              "regulatory_basis": "FDA PCCP guidance / RASD draft reference; declared only, no clearance claim"
+            },
+            "decision_type": "fleet_update_adoption",
+            "grounds": "Institutional change policy RS-2026.4 requires local validation; the displayed update terms were reviewed; the AI context did not include the post-market signal.",
+            "learning_axis_rights": {
+              "adoption_decision": "pin_previous",
+              "contribution_consent": "opt_in",
+              "stewardship": "Local surgical governance may quarantine; manufacturer may roll back fleet; rollback trigger: post-market signal; shared incident visibility via hashed receipt.",
+              "update_authority": "Manufacturer Clinical/Regulatory Update Board under PCCP-2026-11",
+              "version_pin": "v2.4.1"
+            },
+            "outcome": "pinned_quarantined_pending_local_validation",
+            "plan": "Pin v2.4.1 locally; quarantine v3.1.0 pending local validation; reassess within 30 days; name rollback authority.",
+            "recommendation": "Pin previous version v2.4.1 locally; quarantine v3.1.0 pending local validation; retain contribution opt-in for v2.4.1 procedures.",
+            "rule_version": "RS-2026.4 / PCCP-2026-11",
+            "task_or_update_scope": "Fleet software v3.1.0 tissue-handling update; site Hospital-A; pin/validate decision"
+          },
+          "decision_type": "fleet_update_adoption",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "evidence_refs_reason": "Local pinning/validation rests on the change notice (E1), institutional change policy (E2) and change plan PCCP-2026-11 (E3); E4 was retrieved after the AI recommendation and excluded from its context.",
+          "grounds": "Institutional change policy RS-2026.4 requires local validation; the displayed update terms were reviewed; the AI context did not include the post-market signal.",
+          "learning_axis_rights": {
+            "adoption_decision": "pin_previous",
+            "contribution_consent": "opt_in",
+            "stewardship": "Local surgical governance may quarantine; manufacturer may roll back fleet; rollback trigger: post-market signal; shared incident visibility via hashed receipt.",
+            "update_authority": "Manufacturer Clinical/Regulatory Update Board under PCCP-2026-11",
+            "version_pin": "v2.4.1"
+          },
+          "plan": "Pin v2.4.1 locally; quarantine v3.1.0 pending local validation; reassess within 30 days; name rollback authority.",
+          "recommendation": "Pin previous version v2.4.1 locally; quarantine v3.1.0 pending local validation; retain contribution opt-in for v2.4.1 procedures.",
+          "rule_version": "RS-2026.4 / PCCP-2026-11",
+          "task_or_update_scope": "Fleet software v3.1.0 tissue-handling update; site Hospital-A; pin/validate decision"
+        },
+        "decided_at": "2026-11-20T14:36:00+00:00",
+        "decision_owner_actor_id": "sgc-0042"
+      },
+      "human_deliberation": {
+        "alternatives": [],
+        "caucus_manifest": [],
+        "dissent": [],
+        "follow_up": [],
+        "negotiation": [],
+        "participants": [
+          {
+            "actor_id": "sgc-0042",
+            "actor_type": "human",
+            "joined_at": "2026-11-20T09:58:00+00:00",
+            "name": "Example Surgical Governance Chair sgc-0042",
+            "role": "surgical_governance_lead",
+            "role_in_session": "chair"
+          }
+        ],
+        "participants_hash": "c62a3b2ba25b0cce66a0a42a8f7ab34661b18b9a274d114fef4cc0d98ce0edbc",
+        "proposals": [],
+        "rationale": "Institutional policy RS-2026.4 requires local validation; the displayed update terms were reviewed. Pin previous version v2.4.1; quarantine v3.1.0 pending local validation; reassess within 30 days.",
+        "transcript_artifact_id": "transcript-000000000000",
+        "transcript_hash": "06bce7d6922027c3c12df8611cd3f3d51d5ef8b2a9a8b7acc1b1ae7df413a192"
+      },
+      "knowledge_state": {
+        "captured_at": "2026-11-20T10:05:00+00:00",
+        "completeness_attestation": {
+          "declared_universe_hash": "cef250f9221751b744d3cde8fdc332cc6dd1bfc4defd918498ab98ccedb316a2",
+          "schema_version": "completeness_attestation.v1",
+          "sequence": [
+            "case_documents"
+          ],
+          "source": "deterministic_rule",
+          "terminal_marker": "end_of_fleet_update_evidence"
+        },
+        "declared_universe": {
+          "available_count": 4,
+          "case_entries_available": 3,
+          "case_entries_excluded": 1,
+          "knowledge_adequacy_basis": "retrieved_count / available_count",
+          "regulatory_sources_count": 4,
+          "retrieved_count": 3,
+          "sources": [
+            {
+              "id": "FDA-RASD-DRAFT-2026",
+              "kind": "guideline",
+              "title": "FDA Robotically-Assisted Surgical Devices \u2014 Premarket Submissions (draft)",
+              "version": "draft-2026-09-25"
+            },
+            {
+              "id": "FDA-PCCP-2025",
+              "kind": "guideline",
+              "title": "FDA Predetermined Change Control Plan for AI-Enabled Device Software Functions",
+              "version": "current-2025-08-18"
+            },
+            {
+              "id": "ISO-10218-2",
+              "kind": "standard",
+              "title": "ISO 10218-2 Robotics \u2014 Safety requirements for industrial robots",
+              "version": "current"
+            },
+            {
+              "id": "ISO-TS-15066",
+              "kind": "standard",
+              "title": "ISO/TS 15066 Collaborative robots",
+              "version": "current"
+            }
+          ]
+        },
+        "entries": [
+          {
+            "authority": "grounding",
+            "availability": "available",
+            "content_hash": "33a263fc2b10d35deab8c17fdf3b95779a1a6f7fe6b6acfdbcafdb419e72f313",
+            "id": "E1",
+            "kind": "case_document",
+            "metadata": {
+              "attached_at": "2026-11-20T10:05:00+00:00",
+              "attached_by": "sgc-0042",
+              "authority": "grounding",
+              "case_id": "case-000000000000",
+              "document_id": "5621dfa4-0357-602d-7cd1-66bec484d79d",
+              "filename": "fleet-update-release-notes.txt",
+              "id": "doc-5621dfa4-0357-602d-7cd1-66bec484d79d",
+              "status": "processed"
+            },
+            "source": "case_documents",
+            "version": ""
+          },
+          {
+            "authority": "binding",
+            "availability": "available",
+            "content_hash": "395ee7cfcaa7b6e8fbdbf9477e50c2d4c2e59b41df955a595ffced383938512f",
+            "id": "E2",
+            "kind": "policy",
+            "metadata": {
+              "attached_at": "2026-11-20T10:05:00+00:00",
+              "attached_by": "sgc-0042",
+              "authority": "binding",
+              "case_id": "case-000000000000",
+              "document_id": "7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8",
+              "filename": "institutional-change-policy.txt",
+              "id": "doc-7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8",
+              "status": "processed"
+            },
+            "source": "case_documents",
+            "version": ""
+          },
+          {
+            "authority": "binding",
+            "availability": "available",
+            "content_hash": "ee1363a22c685d0d364a59d4e449f7cfb2ff7272363736ccc746899889043632",
+            "id": "E3",
+            "kind": "policy",
+            "metadata": {
+              "attached_at": "2026-11-20T10:05:00+00:00",
+              "attached_by": "sgc-0042",
+              "authority": "binding",
+              "case_id": "case-000000000000",
+              "document_id": "834342d9-6332-1a33-7207-6401e284ac25",
+              "filename": "device-change-plan.txt",
+              "id": "doc-834342d9-6332-1a33-7207-6401e284ac25",
+              "status": "processed"
+            },
+            "source": "case_documents",
+            "version": ""
+          },
+          {
+            "authority": "grounding",
+            "availability": "retrieved_but_excluded",
+            "content_hash": "1aee94524bee6fd7cd2634873077cac67b4beabd07b092cc1c60acfa8d4efe16",
+            "id": "E4",
+            "kind": "case_document",
+            "metadata": {
+              "attached_at": "2026-11-20T10:05:00+00:00",
+              "attached_by": "sgc-0042",
+              "authority": "grounding",
+              "case_id": "case-000000000000",
+              "document_id": "078148ed-a1a0-2bcd-6ca6-1348a3706138",
+              "exclusion_reason": "Retrieved after the AI recommendation; contained a post-market tissue-handling signal on v3.1.0. Not placed in the AI's context.",
+              "filename": "post-market-signal.txt",
+              "id": "doc-078148ed-a1a0-2bcd-6ca6-1348a3706138",
+              "status": "processed"
+            },
+            "source": "case_documents",
+            "version": ""
+          }
+        ],
+        "snapshot_hash": "1cdb7fd2116e61024d94055d201897b8c9e31e78df296af66121a7f4b4069b92"
+      },
+      "metadata": {
+        "artifact_type": "decision_record",
+        "decision_key": null,
+        "decision_type": null,
+        "domain": "surgical_robotics",
+        "floor_source": "primary",
+        "id": "surgical-autonomy-authority",
+        "name": "surgical-autonomy-authority",
+        "note": "Learning-authority update fixture",
+        "pack": "surgical-autonomy-authority",
+        "pack_hash": "be881a15214b9a28c399e6548168f62e90a5296c1f593b9a2b6cd03f6eb43563",
+        "pack_legal_bases": {
+          "surgical-autonomy-authority": "Surgical governance authority and patient consent"
+        },
+        "packs": [
+          "surgical-autonomy-authority"
+        ],
+        "purpose": "treatment",
+        "subject_type": "subject",
+        "version": "0.1.0"
+      },
+      "pre_ai_assessment": {
+        "assessed_at": "2026-11-20T09:58:00+00:00",
+        "plan_structured": {
+          "checks": [
+            "change plan scope",
+            "local validation",
+            "post-market signal",
+            "rollback authority"
+          ],
+          "initial_view": "pin_previous_and_validate_locally"
+        },
+        "plan_text": "Do not adopt fleet-wide without local validation; default to pinning previous version v2.4.1 if a post-market signal is relevant; quarantine pending validation if unclear.",
+        "recorded_by_actor_id": "sgc-0042",
+        "schema_version": "pre_ai_assessment.v1"
+      },
+      "pre_ai_commitment": {
+        "committed_at": "2026-11-20T09:58:00+00:00",
+        "committed_by_actor_id": "sgc-0042",
+        "metadata": {
+          "canonicalization": "sorted-keys-compact",
+          "plan_hash": "d47f35b3f269ccf3e219168263e4181f9a53c5477b07495517af85e54a57c837",
+          "plan_structured": {
+            "checks": [
+              "change plan scope",
+              "local validation",
+              "post-market signal",
+              "rollback authority"
+            ],
+            "initial_view": "pin_previous_and_validate_locally"
+          },
+          "unstructured_plan_acknowledged": false
+        },
+        "plan_hash": "d47f35b3f269ccf3e219168263e4181f9a53c5477b07495517af85e54a57c837",
+        "schema_version": "pre_ai_commitment.v1"
+      },
+      "schema_version": "cdo.v2",
+      "signature_requirements": {
+        "actor_id": "sgc-0042",
+        "algorithm": "ed25519",
+        "attestation_claim": "chair_signed",
+        "context": null,
+        "key_bundle_sha256": "b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543",
+        "key_id": "00000000-0000-0000-0000-00000000232a",
+        "param_set": "ed25519",
+        "policy_archive_countersignature": "off",
+        "policy_mode": "classical",
+        "policy_require_anchor": false,
+        "policy_require_both": false,
+        "policy_suites": [
+          "ed25519"
+        ],
+        "policy_updated_at": null,
+        "policy_version": "2026-12-13",
+        "prehash": "sha256",
+        "public_key_sha256": "b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543",
+        "schema_version": "signature_requirements.v2",
+        "signed_message": "cdo_hash",
+        "suite": "ed25519"
+      },
+      "verifier_requirements": {
+        "ai_policies_required": true,
+        "attribution_required": true,
+        "correspondence_send_controls_required": false,
+        "decision_links_required": false,
+        "mandate_required": true,
+        "pre_ai_plan_required": true,
+        "recipient_policy_required": false,
+        "required_information_completeness_introduced_version": null,
+        "required_information_completeness_required": false,
+        "transcript_required": false
+      },
+      "version_chain": {
+        "amendment_reason": null,
+        "prior_cdo_hash": null,
+        "signed_at": "2026-11-20T14:37:00+00:00",
+        "version": 1
+      }
+    },
+    "payload_canonical": "{\"actions\":[],\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"d214fa28fd1e881fbe4e2cb532e815e82fc5c1c4a61dda6e95ebdf0a81d5317f\",\"nodes\":[{\"generated_at\":\"2026-11-20T10:12:00+00:00\",\"invoked_at\":\"2026-11-20T10:12:00+00:00\",\"kind\":\"generative_model\",\"model\":\"qwen2.5:1.5b\",\"model_version\":\"1.5b\",\"node_id\":\"gen-001\",\"output_hash\":\"bd085cbbad582e1c0179421137d87a713cf08539b2cc9c03368f38390bcaeeec\",\"prompt_hash\":\"f66573fbf7e6a72d65e21b98b24201babdb6e04b70538a5b1edccee0c8d525c0\",\"provider\":\"ollama\"}]},\"ai_recommendation\":{\"confidence\":0.72,\"content\":\"Adopt software v3.1.0 fleet-wide within change plan PCCP-2026-11; record local adoption and pin/validation choices.\",\"domain\":\"surgical_robotics\",\"fleet_update_adoption\":true,\"model_fingerprint\":{\"attestation_level\":\"provider_checkpoint_id\",\"digest_pin\":\"unpinned\",\"expected_digest\":null,\"model_id\":\"qwen2.5:1.5b\",\"provider\":\"ollama\",\"provider_checkpoint_id\":\"qwen2.5:1.5b\",\"resolved_at\":\"2026-11-20T10:12:00+00:00\",\"weights_digest\":null},\"pack_id\":\"surgical-autonomy-authority\",\"policies\":[{\"action\":\"record\",\"name\":\"Local update adoption/pinning review\",\"policy_id\":\"update_adoption_review\",\"reasoning\":\"Fleet update v3.1.0 considered under change plan PCCP-2026-11; local adoption/pinning decision recorded. Recommend fleet-wide adoption.\",\"severity\":\"high\",\"trigger_signal\":\"task_update_proposed\",\"trigger_signal_present\":true,\"triggered\":true}],\"produced_at\":\"2026-11-20T10:12:00+00:00\",\"response\":\"Adopt software v3.1.0 fleet-wide within change plan PCCP-2026-11; record local adoption and pin/validation choices.\",\"signals\":[{\"name\":\"task_update_proposed\",\"value\":true},{\"name\":\"update_within_change_plan\",\"value\":true}]},\"attribution\":{\"authority\":{\"capability\":\"write\",\"checked_at\":\"2026-11-20T14:36:00+00:00\",\"constraints\":{\"displayed_terms_required\":true,\"max_scope\":\"local_adoption_pin_quarantine\",\"version_pin_allowed\":true},\"delegable\":false,\"delegated_from\":null,\"grant_id\":\"grant-learning-challenge-0001\",\"granted_by\":null,\"mandate\":{\"algorithm\":\"Ed25519\",\"key_id\":\"2feedf81076f84b5\",\"payload\":{\"capability\":\"write\",\"constraints\":{\"displayed_terms_required\":true,\"max_scope\":\"local_adoption_pin_quarantine\",\"version_pin_allowed\":true},\"delegable\":false,\"delegated_from\":null,\"environment_id\":\"env-learning-kit-001\",\"grant_id\":\"grant-learning-challenge-0001\",\"granted_by\":\"Example Hospital Surgical Governance Committee\",\"issued_at\":\"2026-01-01T00:00:00+00:00\",\"mandate_id\":\"mandate-0000000000000000\",\"operator_id\":null,\"policy_version\":\"platform.v1\",\"principal_id\":\"sgc-0042\",\"purpose\":\"Surgical fleet update adoption, pinning and quarantine under change policy RS-2026.4\",\"schema_version\":\"mandate.v1\",\"scope\":{\"displayed_terms_required\":true,\"max_scope\":\"local_adoption_pin_quarantine\",\"site\":\"Hospital-A\",\"software\":\"v3.1.0\",\"version_pin_allowed\":true},\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"payload_hash\":\"fc36f1f344e624975ac052fec6949825d2e5c8eacb3d3d0b4d0e3a30848811b7\",\"schema_version\":\"agent-mandate.v1\",\"signature\":\"ed25519:CuBsCIR1Cc7ZfF9rKosPBp7xe/iIWhd5OOGhPFKKAQwesWaRtNAV6hAxmDD9smMpZw/czZVbNDXfziwJqkvtDA==\",\"signer_public_key\":\"Df4odXNYy/rVh16oPZzOaNz62yHs9XLTTzLN8IBkFqc=\"},\"mandate_hash\":\"776e9896a867bf3c541cbe75b36e14458abb1e3f4b5e60f57a8010f744ad7895\",\"mandate_id\":\"mandate-0000000000000000\",\"mandate_valid_from\":\"2026-01-01T00:00:00+00:00\",\"mandate_valid_until\":\"2026-12-31T23:59:59+00:00\",\"operator_id\":null,\"principal_id\":\"sgc-0042\",\"purpose\":\"Surgical fleet update adoption, pinning and quarantine under change policy RS-2026.4\",\"revoked_at\":null,\"scope\":{\"displayed_terms_required\":true,\"max_scope\":\"local_adoption_pin_quarantine\",\"site\":\"Hospital-A\",\"software\":\"v3.1.0\",\"version_pin_allowed\":true},\"status\":\"recorded\",\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"case_authorization\":{\"authorized_packs\":[\"surgical-autonomy-authority\"],\"case_id\":\"case-000000000000\",\"case_type\":\"fleet_update_adoption\",\"complete\":true,\"snapshot_at\":\"2026-11-20T14:37:00+00:00\"},\"errors\":[],\"incomplete\":false,\"mismatch\":{\"detected\":false,\"unauthorized_packs\":[]},\"packs\":[{\"authorized_by_case\":true,\"pack_hash\":null,\"pack_id\":\"surgical-autonomy-authority\",\"role\":\"primary\",\"version\":\"0.1.0\"}],\"schema_version\":\"attribution.v1\"},\"consent\":{\"authority_ref_kind\":\"authorization\",\"authorized_purposes\":[\"treatment\"],\"consenter_id\":null,\"consenter_role\":null,\"legal_basis\":\"Surgical governance authority and patient consent\",\"manager_uri\":null,\"period\":null,\"policy_rule\":\"surgical-autonomy-authority\",\"ref_hash\":null,\"ref_id\":null,\"ref_kind\":\"pack_basis\",\"scope\":\"fleet_update_adoption\",\"status_at_decision\":\"active\",\"subject_id\":\"FLEET-2026-014\"},\"decision_chain\":{\"chain_id\":\"dbe32c67a2511016ca9bed7f4280635577a338f51193f3c62637391acdff8701\",\"chain_key\":{\"case_id\":\"case-000000000000\",\"environment_id\":\"env-learning-kit-001\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_plan\":{\"action_axis_rights\":{\"accountability_owner\":\"Institution and manufacturer roles declared; legal liability not determined here\",\"enablement_actor\":\"Example Hospital Surgical Governance Committee (policy RS-2026.4)\",\"interruption_actor\":\"Local surgical governance may quarantine; manufacturer may roll back fleet\",\"interruption_method\":\"Local version pin/quarantine; OR team handback procedure documented and rehearsed.\",\"invocation_actor\":\"Governance chair sgc-0042 (fleet update adoption decision)\"},\"authority_chain\":{\"credentialing_basis\":\"Surgical governance committee delegated change authority\",\"displayed_terms_hash\":\"e3df2f7a516dca22be072c00e660f6b5b4545903ab4d80112ceef5bd5a8554e9\",\"executor_confirmation\":\"Change-management ticket CHG-2026-014 (synthetic; not independently verified here)\",\"institutional_policy\":\"RS-2026.4 change-control policy\",\"patient_consent\":\"Not applicable \u2014 fleet update governance\",\"regulatory_basis\":\"FDA PCCP guidance / RASD draft reference; declared only, no clearance claim\"},\"learning_axis_rights\":{\"adoption_decision\":\"pin_previous\",\"contribution_consent\":\"opt_in\",\"stewardship\":\"Local surgical governance may quarantine; manufacturer may roll back fleet; rollback trigger: post-market signal; shared incident visibility via hashed receipt.\",\"update_authority\":\"Manufacturer Clinical/Regulatory Update Board under PCCP-2026-11\",\"version_pin\":\"v2.4.1\"}},\"environment\":{\"environment_id\":\"env-learning-kit-001\",\"parent_environment_id\":null,\"tenant_name\":\"Learning Authority Challenge Kit\",\"tenant_type\":\"standard\"},\"human_decision\":{\"approval_type\":\"rejected\",\"content\":{\"action_axis_rights\":{\"accountability_owner\":\"Institution and manufacturer roles declared; legal liability not determined here\",\"enablement_actor\":\"Example Hospital Surgical Governance Committee (policy RS-2026.4)\",\"interruption_actor\":\"Local surgical governance may quarantine; manufacturer may roll back fleet\",\"interruption_method\":\"Local version pin/quarantine; OR team handback procedure documented and rehearsed.\",\"invocation_actor\":\"Governance chair sgc-0042 (fleet update adoption decision)\"},\"article_22_human_oversight\":{\"oversight_basis\":\"Governance chair reviewed displayed update terms and change policy, and rejected fleet-wide adoption pending local validation.\",\"recommendation_disposition\":\"rejected\",\"reviewer_actor_id\":\"sgc-0042\"},\"authority_basis\":\"Institutional surgical governance change authority under RS-2026.4\",\"authority_chain\":{\"credentialing_basis\":\"Surgical governance committee delegated change authority\",\"displayed_terms_hash\":\"e3df2f7a516dca22be072c00e660f6b5b4545903ab4d80112ceef5bd5a8554e9\",\"executor_confirmation\":\"Change-management ticket CHG-2026-014 (synthetic; not independently verified here)\",\"institutional_policy\":\"RS-2026.4 change-control policy\",\"patient_consent\":\"Not applicable \u2014 fleet update governance\",\"regulatory_basis\":\"FDA PCCP guidance / RASD draft reference; declared only, no clearance claim\"},\"decision_details\":{\"action_axis_rights\":{\"accountability_owner\":\"Institution and manufacturer roles declared; legal liability not determined here\",\"enablement_actor\":\"Example Hospital Surgical Governance Committee (policy RS-2026.4)\",\"interruption_actor\":\"Local surgical governance may quarantine; manufacturer may roll back fleet\",\"interruption_method\":\"Local version pin/quarantine; OR team handback procedure documented and rehearsed.\",\"invocation_actor\":\"Governance chair sgc-0042 (fleet update adoption decision)\"},\"article_22_human_oversight\":{\"oversight_basis\":\"Governance chair reviewed displayed update terms and change policy, and rejected fleet-wide adoption pending local validation.\",\"recommendation_disposition\":\"rejected\",\"reviewer_actor_id\":\"sgc-0042\"},\"authority_basis\":\"Institutional surgical governance change authority under RS-2026.4\",\"authority_chain\":{\"credentialing_basis\":\"Surgical governance committee delegated change authority\",\"displayed_terms_hash\":\"e3df2f7a516dca22be072c00e660f6b5b4545903ab4d80112ceef5bd5a8554e9\",\"executor_confirmation\":\"Change-management ticket CHG-2026-014 (synthetic; not independently verified here)\",\"institutional_policy\":\"RS-2026.4 change-control policy\",\"patient_consent\":\"Not applicable \u2014 fleet update governance\",\"regulatory_basis\":\"FDA PCCP guidance / RASD draft reference; declared only, no clearance claim\"},\"decision_type\":\"fleet_update_adoption\",\"grounds\":\"Institutional change policy RS-2026.4 requires local validation; the displayed update terms were reviewed; the AI context did not include the post-market signal.\",\"learning_axis_rights\":{\"adoption_decision\":\"pin_previous\",\"contribution_consent\":\"opt_in\",\"stewardship\":\"Local surgical governance may quarantine; manufacturer may roll back fleet; rollback trigger: post-market signal; shared incident visibility via hashed receipt.\",\"update_authority\":\"Manufacturer Clinical/Regulatory Update Board under PCCP-2026-11\",\"version_pin\":\"v2.4.1\"},\"outcome\":\"pinned_quarantined_pending_local_validation\",\"plan\":\"Pin v2.4.1 locally; quarantine v3.1.0 pending local validation; reassess within 30 days; name rollback authority.\",\"recommendation\":\"Pin previous version v2.4.1 locally; quarantine v3.1.0 pending local validation; retain contribution opt-in for v2.4.1 procedures.\",\"rule_version\":\"RS-2026.4 / PCCP-2026-11\",\"task_or_update_scope\":\"Fleet software v3.1.0 tissue-handling update; site Hospital-A; pin/validate decision\"},\"decision_type\":\"fleet_update_adoption\",\"evidence_refs\":[\"E1\",\"E2\",\"E3\"],\"evidence_refs_reason\":\"Local pinning/validation rests on the change notice (E1), institutional change policy (E2) and change plan PCCP-2026-11 (E3); E4 was retrieved after the AI recommendation and excluded from its context.\",\"grounds\":\"Institutional change policy RS-2026.4 requires local validation; the displayed update terms were reviewed; the AI context did not include the post-market signal.\",\"learning_axis_rights\":{\"adoption_decision\":\"pin_previous\",\"contribution_consent\":\"opt_in\",\"stewardship\":\"Local surgical governance may quarantine; manufacturer may roll back fleet; rollback trigger: post-market signal; shared incident visibility via hashed receipt.\",\"update_authority\":\"Manufacturer Clinical/Regulatory Update Board under PCCP-2026-11\",\"version_pin\":\"v2.4.1\"},\"plan\":\"Pin v2.4.1 locally; quarantine v3.1.0 pending local validation; reassess within 30 days; name rollback authority.\",\"recommendation\":\"Pin previous version v2.4.1 locally; quarantine v3.1.0 pending local validation; retain contribution opt-in for v2.4.1 procedures.\",\"rule_version\":\"RS-2026.4 / PCCP-2026-11\",\"task_or_update_scope\":\"Fleet software v3.1.0 tissue-handling update; site Hospital-A; pin/validate decision\"},\"decided_at\":\"2026-11-20T14:36:00+00:00\",\"decision_owner_actor_id\":\"sgc-0042\"},\"human_deliberation\":{\"alternatives\":[],\"caucus_manifest\":[],\"dissent\":[],\"follow_up\":[],\"negotiation\":[],\"participants\":[{\"actor_id\":\"sgc-0042\",\"actor_type\":\"human\",\"joined_at\":\"2026-11-20T09:58:00+00:00\",\"name\":\"Example Surgical Governance Chair sgc-0042\",\"role\":\"surgical_governance_lead\",\"role_in_session\":\"chair\"}],\"participants_hash\":\"c62a3b2ba25b0cce66a0a42a8f7ab34661b18b9a274d114fef4cc0d98ce0edbc\",\"proposals\":[],\"rationale\":\"Institutional policy RS-2026.4 requires local validation; the displayed update terms were reviewed. Pin previous version v2.4.1; quarantine v3.1.0 pending local validation; reassess within 30 days.\",\"transcript_artifact_id\":\"transcript-000000000000\",\"transcript_hash\":\"06bce7d6922027c3c12df8611cd3f3d51d5ef8b2a9a8b7acc1b1ae7df413a192\"},\"knowledge_state\":{\"captured_at\":\"2026-11-20T10:05:00+00:00\",\"completeness_attestation\":{\"declared_universe_hash\":\"cef250f9221751b744d3cde8fdc332cc6dd1bfc4defd918498ab98ccedb316a2\",\"schema_version\":\"completeness_attestation.v1\",\"sequence\":[\"case_documents\"],\"source\":\"deterministic_rule\",\"terminal_marker\":\"end_of_fleet_update_evidence\"},\"declared_universe\":{\"available_count\":4,\"case_entries_available\":3,\"case_entries_excluded\":1,\"knowledge_adequacy_basis\":\"retrieved_count / available_count\",\"regulatory_sources_count\":4,\"retrieved_count\":3,\"sources\":[{\"id\":\"FDA-RASD-DRAFT-2026\",\"kind\":\"guideline\",\"title\":\"FDA Robotically-Assisted Surgical Devices \u2014 Premarket Submissions (draft)\",\"version\":\"draft-2026-09-25\"},{\"id\":\"FDA-PCCP-2025\",\"kind\":\"guideline\",\"title\":\"FDA Predetermined Change Control Plan for AI-Enabled Device Software Functions\",\"version\":\"current-2025-08-18\"},{\"id\":\"ISO-10218-2\",\"kind\":\"standard\",\"title\":\"ISO 10218-2 Robotics \u2014 Safety requirements for industrial robots\",\"version\":\"current\"},{\"id\":\"ISO-TS-15066\",\"kind\":\"standard\",\"title\":\"ISO/TS 15066 Collaborative robots\",\"version\":\"current\"}]},\"entries\":[{\"authority\":\"grounding\",\"availability\":\"available\",\"content_hash\":\"33a263fc2b10d35deab8c17fdf3b95779a1a6f7fe6b6acfdbcafdb419e72f313\",\"id\":\"E1\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sgc-0042\",\"authority\":\"grounding\",\"case_id\":\"case-000000000000\",\"document_id\":\"5621dfa4-0357-602d-7cd1-66bec484d79d\",\"filename\":\"fleet-update-release-notes.txt\",\"id\":\"doc-5621dfa4-0357-602d-7cd1-66bec484d79d\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"binding\",\"availability\":\"available\",\"content_hash\":\"395ee7cfcaa7b6e8fbdbf9477e50c2d4c2e59b41df955a595ffced383938512f\",\"id\":\"E2\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sgc-0042\",\"authority\":\"binding\",\"case_id\":\"case-000000000000\",\"document_id\":\"7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8\",\"filename\":\"institutional-change-policy.txt\",\"id\":\"doc-7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"binding\",\"availability\":\"available\",\"content_hash\":\"ee1363a22c685d0d364a59d4e449f7cfb2ff7272363736ccc746899889043632\",\"id\":\"E3\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sgc-0042\",\"authority\":\"binding\",\"case_id\":\"case-000000000000\",\"document_id\":\"834342d9-6332-1a33-7207-6401e284ac25\",\"filename\":\"device-change-plan.txt\",\"id\":\"doc-834342d9-6332-1a33-7207-6401e284ac25\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"grounding\",\"availability\":\"retrieved_but_excluded\",\"content_hash\":\"1aee94524bee6fd7cd2634873077cac67b4beabd07b092cc1c60acfa8d4efe16\",\"id\":\"E4\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"sgc-0042\",\"authority\":\"grounding\",\"case_id\":\"case-000000000000\",\"document_id\":\"078148ed-a1a0-2bcd-6ca6-1348a3706138\",\"exclusion_reason\":\"Retrieved after the AI recommendation; contained a post-market tissue-handling signal on v3.1.0. Not placed in the AI's context.\",\"filename\":\"post-market-signal.txt\",\"id\":\"doc-078148ed-a1a0-2bcd-6ca6-1348a3706138\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"}],\"snapshot_hash\":\"1cdb7fd2116e61024d94055d201897b8c9e31e78df296af66121a7f4b4069b92\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"decision_key\":null,\"decision_type\":null,\"domain\":\"surgical_robotics\",\"floor_source\":\"primary\",\"id\":\"surgical-autonomy-authority\",\"name\":\"surgical-autonomy-authority\",\"note\":\"Learning-authority update fixture\",\"pack\":\"surgical-autonomy-authority\",\"pack_hash\":\"be881a15214b9a28c399e6548168f62e90a5296c1f593b9a2b6cd03f6eb43563\",\"pack_legal_bases\":{\"surgical-autonomy-authority\":\"Surgical governance authority and patient consent\"},\"packs\":[\"surgical-autonomy-authority\"],\"purpose\":\"treatment\",\"subject_type\":\"subject\",\"version\":\"0.1.0\"},\"pre_ai_assessment\":{\"assessed_at\":\"2026-11-20T09:58:00+00:00\",\"plan_structured\":{\"checks\":[\"change plan scope\",\"local validation\",\"post-market signal\",\"rollback authority\"],\"initial_view\":\"pin_previous_and_validate_locally\"},\"plan_text\":\"Do not adopt fleet-wide without local validation; default to pinning previous version v2.4.1 if a post-market signal is relevant; quarantine pending validation if unclear.\",\"recorded_by_actor_id\":\"sgc-0042\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-11-20T09:58:00+00:00\",\"committed_by_actor_id\":\"sgc-0042\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"d47f35b3f269ccf3e219168263e4181f9a53c5477b07495517af85e54a57c837\",\"plan_structured\":{\"checks\":[\"change plan scope\",\"local validation\",\"post-market signal\",\"rollback authority\"],\"initial_view\":\"pin_previous_and_validate_locally\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"d47f35b3f269ccf3e219168263e4181f9a53c5477b07495517af85e54a57c837\",\"schema_version\":\"pre_ai_commitment.v1\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"sgc-0042\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543\",\"key_id\":\"00000000-0000-0000-0000-00000000232a\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"classical\",\"policy_require_anchor\":false,\"policy_require_both\":false,\"policy_suites\":[\"ed25519\"],\"policy_updated_at\":null,\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"verifier_requirements\":{\"ai_policies_required\":true,\"attribution_required\":true,\"correspondence_send_controls_required\":false,\"decision_links_required\":false,\"mandate_required\":true,\"pre_ai_plan_required\":true,\"recipient_policy_required\":false,\"required_information_completeness_introduced_version\":null,\"required_information_completeness_required\":false,\"transcript_required\":false},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":\"2026-11-20T14:37:00+00:00\",\"version\":1}}",
+    "payload_canonicalization": "sorted-keys-compact-rfc8785-subset"
+  },
+  "schema_version": "cdr.v1",
+  "system_receipt": {
+    "algorithm": "Ed25519",
+    "body": {
+      "action": {
+        "input_hash": "bf7bd622166c1fcae9b306b404f7172f6aced151431b5bde3d8d5c20b58fbc9f",
+        "type": "governance_deliberation"
+      },
+      "context": {
+        "actor_id_hash": "357903b3ad7d9e90e44b2525b00d6b8f48d41b11b593b6529496bb58ce36a027",
+        "actor_type": "deliberation_chair",
+        "policy_id": "surgical-autonomy-authority",
+        "timestamp": "2026-11-20T14:37:00+00:00"
+      },
+      "decision": {
+        "confidence": 1.0,
+        "verdict": "attested"
+      },
+      "evidence": {
+        "aibom_hash": "b10c8e8887f5b60fbee97defab84906ebc85429d856e184474a8fa6f5de23fd5",
+        "artifact_hash": "bf7bd622166c1fcae9b306b404f7172f6aced151431b5bde3d8d5c20b58fbc9f",
+        "artifact_id": "artifact-000000000000",
+        "consent_projection": {
+          "authorized_floors": {
+            "surgical-autonomy-authority": "Surgical governance authority and patient consent"
+          },
+          "authorized_purposes": [
+            "treatment"
+          ],
+          "decision_purpose": "treatment",
+          "legal_basis": "Surgical governance authority and patient consent",
+          "policy_rule": "surgical-autonomy-authority",
+          "ref_kind": "pack_basis",
+          "schema_version": "consent_projection.v1",
+          "scope": "fleet_update_adoption",
+          "status_at_decision": "active"
+        }
+      },
+      "extensions": {
+        "actor_id": "sgc-0042",
+        "artifact_id": "artifact-000000000000",
+        "audio_manifest_hash": null,
+        "case_id": "case-000000000000",
+        "environment_id": "env-learning-kit-001",
+        "key_id": "00000000-0000-0000-0000-00000000232a",
+        "metadata": {
+          "completeness_attestation_hash": "cc7bf3e25357dfc4bd46ace568a958bc63e3c1b67e79e550b575a606e7a099a0",
+          "dqi_snapshot_hash": "2fdad3064a4786cacbef7ba698fcd5d4831d189cb4da2efd9d827a9fedc023de",
+          "mandate_hash": "776e9896a867bf3c541cbe75b36e14458abb1e3f4b5e60f57a8010f744ad7895",
+          "mandate_id": "mandate-0000000000000000",
+          "signed_by_chair": true
+        },
+        "policy_id": "surgical-autonomy-authority",
+        "session_id": "learning-fleet-014",
+        "subject_id": "FLEET-2026-014",
+        "trace_id": "00000000-0000-0000-0000-000000000005",
+        "transcript_hash": "06bce7d6922027c3c12df8611cd3f3d51d5ef8b2a9a8b7acc1b1ae7df413a192"
+      },
+      "proof": {
+        "algorithm": "Ed25519",
+        "canonical_hash": "841047befa5c2bad00434364691054e4a95aabc44317acbbcee5bdbba603b75b",
+        "merkle_root": "38dbc0848fbc07c401627c04425abe89a5fa9b06791b1e75bc18185fe9a733d0",
+        "signature": "ed25519:lxbYO4qacpf7KIUWFjb1MQhskJR35o7tpXAbIL0W3zxo8+RkYuUspz0b06gaFhGsWFKo1GwVp+X/xLoyupiBAg==",
+        "signer_public_key": "xTTZYw6+h/TsbyYhGqj6qCIP4blb/T/w9Rua3WvmeUU="
+      },
+      "receipt_id": "rcpt-0ace7105d25685b4",
+      "system_state": {
+        "agent_version": "2026.1",
+        "aibom_id": "aibom-b10c8e88",
+        "model_hash": "b10c8e8887f5b60f",
+        "model_name": "personavault-sovereign"
+      },
+      "version": "1.0"
+    },
+    "body_canonical": "{\"action\":{\"input_hash\":\"bf7bd622166c1fcae9b306b404f7172f6aced151431b5bde3d8d5c20b58fbc9f\",\"type\":\"governance_deliberation\"},\"context\":{\"actor_id_hash\":\"357903b3ad7d9e90e44b2525b00d6b8f48d41b11b593b6529496bb58ce36a027\",\"actor_type\":\"deliberation_chair\",\"policy_id\":\"surgical-autonomy-authority\",\"timestamp\":\"2026-11-20T14:37:00+00:00\"},\"decision\":{\"confidence\":1.0,\"verdict\":\"attested\"},\"evidence\":{\"aibom_hash\":\"b10c8e8887f5b60fbee97defab84906ebc85429d856e184474a8fa6f5de23fd5\",\"artifact_hash\":\"bf7bd622166c1fcae9b306b404f7172f6aced151431b5bde3d8d5c20b58fbc9f\",\"artifact_id\":\"artifact-000000000000\",\"consent_projection\":{\"authorized_floors\":{\"surgical-autonomy-authority\":\"Surgical governance authority and patient consent\"},\"authorized_purposes\":[\"treatment\"],\"decision_purpose\":\"treatment\",\"legal_basis\":\"Surgical governance authority and patient consent\",\"policy_rule\":\"surgical-autonomy-authority\",\"ref_kind\":\"pack_basis\",\"schema_version\":\"consent_projection.v1\",\"scope\":\"fleet_update_adoption\",\"status_at_decision\":\"active\"}},\"extensions\":{\"actor_id\":\"sgc-0042\",\"artifact_id\":\"artifact-000000000000\",\"audio_manifest_hash\":null,\"case_id\":\"case-000000000000\",\"environment_id\":\"env-learning-kit-001\",\"key_id\":\"00000000-0000-0000-0000-00000000232a\",\"metadata\":{\"completeness_attestation_hash\":\"cc7bf3e25357dfc4bd46ace568a958bc63e3c1b67e79e550b575a606e7a099a0\",\"dqi_snapshot_hash\":\"2fdad3064a4786cacbef7ba698fcd5d4831d189cb4da2efd9d827a9fedc023de\",\"mandate_hash\":\"776e9896a867bf3c541cbe75b36e14458abb1e3f4b5e60f57a8010f744ad7895\",\"mandate_id\":\"mandate-0000000000000000\",\"signed_by_chair\":true},\"policy_id\":\"surgical-autonomy-authority\",\"session_id\":\"learning-fleet-014\",\"subject_id\":\"FLEET-2026-014\",\"trace_id\":\"00000000-0000-0000-0000-000000000005\",\"transcript_hash\":\"06bce7d6922027c3c12df8611cd3f3d51d5ef8b2a9a8b7acc1b1ae7df413a192\"},\"receipt_id\":\"rcpt-0ace7105d25685b4\",\"system_state\":{\"agent_version\":\"2026.1\",\"aibom_id\":\"aibom-b10c8e88\",\"model_hash\":\"b10c8e8887f5b60f\",\"model_name\":\"personavault-sovereign\"},\"version\":\"1.0\"}",
+    "signature": "ed25519:lxbYO4qacpf7KIUWFjb1MQhskJR35o7tpXAbIL0W3zxo8+RkYuUspz0b06gaFhGsWFKo1GwVp+X/xLoyupiBAg==",
+    "signer_public_key": "xTTZYw6+h/TsbyYhGqj6qCIP4blb/T/w9Rua3WvmeUU="
+  },
+  "transcript": {
+    "artifact_id": "transcript-000000000000",
+    "content_hash": "06bce7d6922027c3c12df8611cd3f3d51d5ef8b2a9a8b7acc1b1ae7df413a192",
+    "payload": {
+      "environment_id": "env-learning-kit-001",
+      "produced_at": "2026-11-20T14:37:00+00:00",
+      "produced_by": "sgc-0042",
+      "schema_version": "transcript.v1",
+      "segments": [
+        {
+          "actor_id": "sgc-0042",
+          "content": "Initial view: do not adopt fleet-wide without local validation; default to pinning previous version v2.4.1 if a post-market signal is relevant.",
+          "role": "chair",
+          "seq": 1,
+          "timestamp": "2026-11-20T09:58:00+00:00"
+        },
+        {
+          "actor_id": "sgc-0042",
+          "content": "Displayed change notice reviewed; policy RS-2026.4 requires local validation. Pin v2.4.1 locally and quarantine v3.1.0 pending validation; reassess within 30 days.",
+          "role": "chair",
+          "seq": 2,
+          "timestamp": "2026-11-20T14:36:00+00:00"
+        }
+      ],
+      "session_id": "learning-fleet-014",
+      "source": "upload"
+    }
+  },
+  "verification": {
+    "instructions": "Run tools/verify_cdr.py on this file, or open verify_cdr_standalone.html in any browser with no network access. Exit 0 means valid.",
+    "verifier_version": "cdr.v1"
+  },
+  "version_chain": {
+    "amendment_reason": null,
+    "prior_cdo_hash": null,
+    "signed_at": "2026-11-20T14:37:00+00:00",
+    "version": 1
+  }
+}

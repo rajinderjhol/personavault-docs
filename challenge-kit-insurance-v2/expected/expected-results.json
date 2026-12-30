@@ -1,0 +1,63 @@
+{
+  "description": "Expected verifier outcomes for the generic public insurance challenge kit. Synthetic underwriting fixture only; not insurance advice, underwriting correctness, regulatory compliance or liability allocation.",
+  "kit": "challenge-kit-insurance",
+  "verifier": "public verifier/verify_cdr.py and verifier/verify_cdr_standalone.html",
+  "fixtures": {
+    "underwriting-01-valid-override": {
+      "story": "Synthetic specialty D&O referral. The underwriter commits a pre-AI view, sees the evidence, overrides the AI's bind recommendation and refers the risk. Signed inside the delegated authority window.",
+      "expected_verdict": "VALID",
+      "expected_failure_at": null,
+      "must_pass": ["Signed mandate"],
+      "must_not_skip": ["Signed mandate"]
+    },
+    "underwriting-02-tampered-rationale": {
+      "story": "Fixture 01 with a coherent after-the-fact rewrite: rationale and canonical string changed so the override reads as adopting the AI. Internally coherent but unsigned.",
+      "expected_verdict": "INVALID",
+      "expected_failure_at": "CDO hash",
+      "must_pass": []
+    }
+  },
+  "narrative": {
+    "fixture_01": {
+      "ai_recommendation_present": true,
+      "ai_recommendation_content_mentions": "standard terms",
+      "ai_recommendation_line": 3000000,
+      "ai_recommendation_signals_no_regulatory_inquiry": true,
+      "ai_participants_nonempty": true,
+      "ai_provenance_nodes_nonempty": true,
+      "knowledge_state_entries": 4,
+      "evidence_ids": ["E1", "E2", "E3", "E4"],
+      "e4_retrieved_but_excluded": true,
+      "e3_available": true,
+      "human_decision_approval_type": "rejected",
+      "temporal_ordering": [
+        "pre_ai_commitment.committed_at",
+        "knowledge_state.captured_at",
+        "ai_recommendation.produced_at",
+        "human_decision.decided_at",
+        "attestation.attested_at"
+      ],
+      "strictly_increasing": true,
+      "attribution_authority_valid_until_present": true,
+      "attribution_authority_scope_mirrors_mandate": true,
+      "decision_line_bound": null,
+      "decision_line_proposed": 3000000,
+      "coverage_line_bound": null,
+      "coverage_line_proposed": 3000000,
+      "insurance_block_schema": "insurance.v1",
+      "insurance_decision_type": "underwriting",
+      "mandate_issued_before_decision": true,
+      "mandate_granted_by": "Example Specialty Insurer Managing Agency",
+      "metadata_purpose": "payer",
+      "e4_exclusion_reason_present": true,
+      "decision_evidence_refs": ["E4"],
+      "decision_plan_coverage_details_present": true,
+      "verification_instructions_mention_offline_html": true,
+      "declared_universe_uk_relevant": true,
+      "transcript_segments_nonempty": true,
+      "ai_policy_trigger_consistent": true,
+      "version_chain_signed_at_present": true,
+      "declared_universe_separates_populations": true
+    }
+  }
+}

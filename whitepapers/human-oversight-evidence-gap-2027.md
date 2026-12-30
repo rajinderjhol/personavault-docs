@@ -13,7 +13,7 @@ it does not claim that using this record makes an insurer compliant, makes a
 decision correct or allocates liability.
 
 It accompanies a **synthetic** insurance challenge kit
-([`challenge-kit-insurance/`](../challenge-kit-insurance/README.md)) and
+([`challenge-kit-insurance-v2/`](../challenge-kit-insurance-v2/README.md)) and
 relates to PersonaVault's public evidence. No insurer, reinsurer, broker, MGA,
 regulator or standards body has endorsed this paper. The synthetic kit uses
 fictional entities and TEST ONLY keys and is not based on any institution's
@@ -203,7 +203,7 @@ regulatory call; whether the delegated authority was lawfully granted; whether
 the insurer's overall underwriting result was sound.
 
 The public synthetic proof for this workflow is
-[`challenge-kit-insurance/`](../challenge-kit-insurance/README.md): an AI
+[`challenge-kit-insurance-v2/`](../challenge-kit-insurance-v2/README.md): an AI
 recommends binding at standard terms, the underwriter overrides and refers
 citing an excluded notice, and a coherent tampered twin fails at `CDO hash`.
 
@@ -285,16 +285,16 @@ answer when a human-oversight claim is challenged.
 From the repository root:
 
 ```sh
-python verifier/verify_cdr.py challenge-kit-insurance/underwriting-01-valid-override.json
-# DECISION INTEGRITY: VALID; IDENTITY: UNPROVEN; 25 checks including
+python verifier/verify_cdr.py challenge-kit-insurance-v2/underwriting-01-valid-override.json
+# DECISION INTEGRITY: VALID; IDENTITY: UNPROVEN; 26 checks including
 # Signed mandate, Pre-AI commitment and Frozen DQI snapshot
 
-python verifier/verify_cdr.py challenge-kit-insurance/underwriting-02-tampered-rationale.json
+python verifier/verify_cdr.py challenge-kit-insurance-v2/underwriting-02-tampered-rationale.json
 # INVALID, fails at CDO hash
 ```
 
 Or disconnect from the network and open
-`challenge-kit-insurance/verify_cdr_standalone.html` in a browser; load the
+`challenge-kit-insurance-v2/verify_cdr_standalone.html` in a browser; load the
 valid fixture, then the tampered twin. The kit is synthetic; it uses TEST ONLY
 keys and fictional entities, and proves record integrity and declared
 provenance, not underwriting correctness or regulatory compliance.
@@ -333,7 +333,7 @@ statement. It becomes a control that can be shown.
 - [Beyond AI Audit Trails: The Three Foundations of Verifiable Decision
   Evidence](../academic/three-foundations/paper.md) — sequence, provenance and
   authority; §10.1 discusses the finance model-risk gap (SR 11-7 → SR 26-2).
-- [Insurance challenge kit](../challenge-kit-insurance/README.md) — synthetic
+- [Insurance challenge kit](../challenge-kit-insurance-v2/README.md) — synthetic
   underwriting override proof, valid and tampered twin, offline verifier.
 - Regulatory references are external context only: EU AI Act; DORA; Solvency
   II; FINMA Guidance 08/2024; NAIC Model Bulletin; US SR 26-2. Consult

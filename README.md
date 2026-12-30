@@ -51,6 +51,7 @@ This repository is the **public evidence layer** for PersonaVault: the papers, s
 - [Claim matrix — what we can say, and what proves it](references/claim-matrix.md)
 - [Mitigation register — PRIMER reporting view](references/mitigation-register.md)
 - [The horizontal claim — what the CDR proves and does not prove](references/claim-boundaries.md)
+- [Assurance and trust boundaries — evidence classes, claim results and trust dependencies](references/assurance-trust-boundaries.md)
 - [Continual RSI research note — prediction, context and re-qualification](references/continual-rsi-research-note.md)
 - [Attempted-change library — record format for learned rules](references/attempted-change-library.md)
 
@@ -69,9 +70,11 @@ The [`challenge-kit/`](challenge-kit/README.md) is a frozen signed receipt, its 
 
 The [`community-contribution-sample/`](community-contribution-sample/README.md) is a synthetic `community-contribution` v1.0 receipt, tampered twin and standalone offline browser verifier for a community Seed → Sunflower contribution assessment (22 Python checks). It is a demonstration fixture, not a real community record or payment claim.
 
-The [`challenge-kit-surgical-autonomy/`](challenge-kit-surgical-autonomy/README.md) is a synthetic surgical-autonomy authority-evidence fixture (task pause/confirmation, signed mandate, authority-chain and displayed-terms fields, valid + tampered twin, standalone offline browser verifier; 23 Python checks). It accompanies the [surgical autonomy whitepaper](whitepapers/surgical-autonomy-authority-evidence.md) and a candidate DIU pack; it is not a real clinical/OR record, regulatory clearance, safety certification or liability-allocation claim.
+The [`challenge-kit-surgical-autonomy-v2/`](challenge-kit-surgical-autonomy-v2/README.md) is a synthetic surgical-autonomy authority-evidence fixture (task pause/confirmation, signed mandate, authority-chain and displayed-terms fields, valid + tampered twin, standalone offline browser verifier; 24 Python checks). It accompanies the [surgical autonomy whitepaper](whitepapers/surgical-autonomy-authority-evidence.md) and a candidate DIU pack; it is not a real clinical/OR record, regulatory clearance, safety certification or liability-allocation claim.
 
-The [`challenge-kit-insurance/`](challenge-kit-insurance/README.md) is a synthetic insurance underwriting referral fixture (pre-AI commitment, delegated authority mandate, excluded regulatory notice, human override of an AI bind recommendation, valid + tampered twin, standalone offline browser verifier; 25 Python checks). It accompanies [The Human Oversight Evidence Gap](whitepapers/human-oversight-evidence-gap-2027.md); it is not a real insurer/reinsurer/policyholder record, underwriting advice, regulatory compliance evidence or liability-allocation claim.
+The [`challenge-kit-insurance-v2/`](challenge-kit-insurance-v2/README.md) is a synthetic insurance underwriting referral fixture (pre-AI commitment, delegated authority mandate, excluded regulatory notice, human override of an AI bind recommendation, valid + tampered twin, standalone offline browser verifier; 26 Python checks). It accompanies [The Human Oversight Evidence Gap](whitepapers/human-oversight-evidence-gap-2027.md); it is not a real insurer/reinsurer/policyholder record, underwriting advice, regulatory compliance evidence or liability-allocation claim.
+
+The [`challenge-kit-learning-authority/`](challenge-kit-learning-authority/README.md) is a synthetic learning-authority fixture for a surgical fleet update (contribution opt-in, adoption/version pinning, update authority, stewardship/rollback; pre-AI commitment, signed mandate, excluded post-market signal, valid + tampered twin, standalone offline browser verifier; 24 Python checks). It closes the public demonstration gap for the learning axis; it is not a real fleet, device, hospital or regulatory record or enforcement claim.
 
 ## What this repository is not
 
@@ -81,7 +84,7 @@ It does not claim that a conforming record documents a good decision. Cryptograp
 
 ## Repository structure
 
-See [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md) for the full taxonomy and naming rules: `academic/` for papers, `enterprise/` for evaluator and buyer guides, `diu-packs/` for Domain Intelligence Unit papers, `whitepapers/` for long-form arguments, `protocols/` for versioned specifications, `references/` for claim-boundary documents, `benchmark/` for the ten-record suite, `verifier/` for the current offline verifier, `challenge-kit/`, `challenge-kit-v2/`, `challenge-kit-v3/`, `challenge-kit-surgical-autonomy/` and `challenge-kit-insurance/` for the adversarial/synthetic challenge kits, and `community-contribution-sample/` for the synthetic community-contribution receipt sample.
+See [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md) for the full taxonomy and naming rules: `academic/` for papers, `enterprise/` for evaluator and buyer guides, `diu-packs/` for Domain Intelligence Unit papers, `whitepapers/` for long-form arguments, `protocols/` for versioned specifications, `references/` for claim-boundary documents, `benchmark/` for the ten-record suite, `verifier/` for the current offline verifier, `challenge-kit/`, `challenge-kit-v2/`, `challenge-kit-v3/`, `challenge-kit-surgical-autonomy-v2/`, `challenge-kit-insurance-v2/` and `challenge-kit-learning-authority/` for the current synthetic kits (the original `challenge-kit-surgical-autonomy/` and `challenge-kit-insurance/` v1 snapshots remain frozen), and `community-contribution-sample/` for the synthetic community-contribution receipt sample.
 
 ## Cite
 

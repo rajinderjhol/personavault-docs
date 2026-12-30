@@ -67,10 +67,10 @@ Last reviewed: 2026-12-24 (surgical-autonomy and insurance synthetic kits/whitep
   signed curator mandate), a tampered twin and a standalone offline browser
   verifier; not a real community record, not a payment claim and not a
   per-contribution credit.
-- **Surgical-autonomy synthetic kit:** `challenge-kit-surgical-autonomy/` is a
+- **Surgical-autonomy synthetic kit:** `challenge-kit-surgical-autonomy-v2/` is a
   synthetic task-pause/confirmation authority-evidence fixture for a candidate
   `surgical-autonomy-authority` pack (v0.1.0, contract_version 2), with a
-  valid receipt (23 Python checks, including signed mandate, pre-AI
+  valid receipt (24 Python checks, including signed mandate, pre-AI
   commitment, authority-chain/action-axis/learning-axis fields and displayed
   terms reference), a coherent tampered twin failing at `CDO hash`, and a
   standalone offline browser verifier. It accompanies
@@ -80,8 +80,8 @@ Last reviewed: 2026-12-24 (surgical-autonomy and insurance synthetic kits/whitep
   allocation; no robot/fleet integration or validated market demand.** The
   candidate pack's declarations and conformance vectors prove declared policy
   mechanics on synthetic inputs only.
-- **Insurance synthetic kit:** `challenge-kit-insurance/` is a synthetic
-  specialty-insurance underwriting referral fixture (25 Python checks,
+- **Insurance synthetic kit:** `challenge-kit-insurance-v2/` is a synthetic
+  specialty-insurance underwriting referral fixture (26 Python checks,
   including signed mandate, pre-AI commitment, frozen DQI snapshot and legal
   floor; a coherent tampered twin failing at `CDO hash`; standalone offline
   browser verifier). It accompanies
@@ -89,6 +89,22 @@ Last reviewed: 2026-12-24 (surgical-autonomy and insurance synthetic kits/whitep
   reinsurer, broker, policyholder or regulator record; not underwriting or
   insurance advice, regulatory compliance evidence, legal finding or liability
   allocation; all entities and keys are fictional TEST ONLY.**
+- **Learning-authority synthetic kit:** `challenge-kit-learning-authority/` is a
+  synthetic surgical fleet-update fixture (24 Python checks, including signed
+  mandate, pre-AI commitment, completeness attestation and legal floor; a
+  coherent tampered twin failing at `CDO hash`; standalone offline browser
+  verifier). It demonstrates declared learning-axis fields — contribution
+  opt-in, adoption/version pinning, update authority and stewardship/rollback —
+  in a signed CDO. **Not a real fleet/device/hospital record, not enforcement of
+  any update/pin/rollback, not regulatory compliance or liability allocation;
+  all entities and keys are fictional TEST ONLY.**
+  The earlier v1 `challenge-kit-surgical-autonomy/` and `challenge-kit-insurance/`
+  snapshots remain frozen as published; v2 adds the human-decision plan and
+  completeness attestation required by `receipt_status.v1` quality gates.
+- **Assurance and trust boundaries:** `references/assurance-trust-boundaries.md`
+  states evidence classes, claim results, evaluated trust dependencies,
+  `NOT_ASSESSED` human-capability claims and the conditional/deferred
+  assessment layer.
 - **Disclosure profiles:** a signed receipt can be projected into an
   evidentiary or minimal view that keeps hashes, signature and structured
   dispositions but withholds transcripts, narrative and source documents.

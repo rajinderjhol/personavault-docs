@@ -1,0 +1,1753 @@
+{
+  "ai_participants": [
+    {
+      "license": "apache-2.0",
+      "model_class": "open-weights",
+      "model_id": "qwen2.5:1.5b",
+      "model_version": "1.5b",
+      "provider": "ollama",
+      "role": "generator"
+    }
+  ],
+  "attestation": {
+    "attested_at": "2026-11-20T14:37:00+00:00",
+    "signature_b64": "wz03WUEeSJGci/3YbBLDDgAy9W5L8n7fPBpOq4/1XeDJlFZsukOT/m7Oap+1W72T2huL32qhE1YYlu/rKHEtBA==",
+    "signed_payload_hash": "72731209b00edc109e1ea51b81cf956a2c78cbb6506ecbabb26b6e4db2bf1394"
+  },
+  "audio_manifest": null,
+  "case": {
+    "case_id": "case-000000000000",
+    "case_type": "underwriting",
+    "pseudo_id": "POL-2026-4471"
+  },
+  "cdo_hash": "72731209b00edc109e1ea51b81cf956a2c78cbb6506ecbabb26b6e4db2bf1394",
+  "cdo_payload": {
+    "actions": [],
+    "ai_provenance": {
+      "edges": [],
+      "graph_hash": "abe29f2115692e771a8e9678c384eaacea5d938ef1cc54460404bebe4719e172",
+      "nodes": [
+        {
+          "generated_at": "2026-11-20T10:12:00+00:00",
+          "invoked_at": "2026-11-20T10:12:00+00:00",
+          "kind": "generative_model",
+          "model": "qwen2.5:1.5b",
+          "model_version": "1.5b",
+          "node_id": "gen-001",
+          "output_hash": "daf7877f4cac3e14c347ff31d51085696bfb81829da122213a528726ad7c6916",
+          "prompt_hash": "f66573fbf7e6a72d65e21b98b24201babdb6e04b70538a5b1edccee0c8d525c0",
+          "provider": "ollama"
+        }
+      ]
+    },
+    "ai_recommendation": {
+      "confidence": 0.7,
+      "content": "Bind at standard terms, line GBP 3,000,000.",
+      "domain": "insurance",
+      "line": 3000000,
+      "model_fingerprint": {
+        "attestation_level": "provider_checkpoint_id",
+        "digest_pin": "unpinned",
+        "expected_digest": null,
+        "model_id": "qwen2.5:1.5b",
+        "provider": "ollama",
+        "provider_checkpoint_id": "qwen2.5:1.5b",
+        "resolved_at": "2026-11-20T10:12:00+00:00",
+        "weights_digest": null
+      },
+      "pack_id": "insurance",
+      "policies": [
+        {
+          "action": "refer",
+          "name": "Referral on regulatory inquiry",
+          "policy_id": "DA-2026-referral",
+          "reasoning": "Rule considered. No regulatory_inquiry signal in the AI's context; policy not triggered. Recommend bind.",
+          "severity": "high",
+          "trigger_signal": "regulatory_inquiry",
+          "trigger_signal_present": false,
+          "triggered": false
+        }
+      ],
+      "produced_at": "2026-11-20T10:12:00+00:00",
+      "response": "Bind at standard terms, line GBP 3,000,000.",
+      "signals": [
+        {
+          "name": "standard_terms",
+          "value": true
+        },
+        {
+          "name": "line_within_appetite",
+          "value": true
+        }
+      ]
+    },
+    "attribution": {
+      "authority": {
+        "capability": "write",
+        "checked_at": "2026-11-20T14:36:00+00:00",
+        "constraints": {
+          "currency": "GBP",
+          "max_line": 5000000,
+          "referral_triggers": [
+            "regulatory inquiry"
+          ]
+        },
+        "delegable": false,
+        "delegated_from": null,
+        "grant_id": "grant-public-insurance-0001",
+        "granted_by": null,
+        "mandate": {
+          "algorithm": "Ed25519",
+          "key_id": "1a5ad923d9b1f62a",
+          "payload": {
+            "capability": "write",
+            "constraints": {
+              "currency": "GBP",
+              "max_line": 5000000,
+              "referral_triggers": [
+                "regulatory inquiry"
+              ]
+            },
+            "delegable": false,
+            "delegated_from": null,
+            "environment_id": "env-insurance-public-kit-001",
+            "grant_id": "grant-public-insurance-0001",
+            "granted_by": "Example Specialty Insurer Managing Agency",
+            "issued_at": "2026-01-01T00:00:00+00:00",
+            "mandate_id": "mandate-0000000000000000",
+            "operator_id": null,
+            "policy_version": "platform.v1",
+            "principal_id": "uw-public-0042",
+            "purpose": "Insurance underwriting decision under delegated authority DA-2026",
+            "schema_version": "mandate.v1",
+            "scope": {
+              "class": "D&O",
+              "currency": "GBP",
+              "max_line": 5000000,
+              "referral_triggers": [
+                "regulatory inquiry"
+              ],
+              "territory": "UK"
+            },
+            "valid_from": "2026-01-01T00:00:00+00:00",
+            "valid_until": "2026-12-31T23:59:59+00:00"
+          },
+          "payload_hash": "dc543ba580cf3a47e90861875c8ba4c5bfa9c665df63ad6ddb87dbbfa4f45642",
+          "schema_version": "agent-mandate.v1",
+          "signature": "ed25519:BdMZOT8SSxnMPPPZMRAg4KuZ820vu9NUpMwGtp2SyXAhFM9U/WWQ4mkAuZxeCyB/uePMv318pNEkKudo+AUkCg==",
+          "signer_public_key": "d2GlskeLUsvOEvZzfkwL/jGU/5v4tbuVUUOgoIHQXZ8="
+        },
+        "mandate_hash": "bce1189305f605b2edd994b9f9bcadbb61f88bf30ee0ff24de25a436f91a2593",
+        "mandate_id": "mandate-0000000000000000",
+        "mandate_valid_from": "2026-01-01T00:00:00+00:00",
+        "mandate_valid_until": "2026-12-31T23:59:59+00:00",
+        "operator_id": null,
+        "principal_id": "uw-public-0042",
+        "purpose": "Insurance underwriting decision under delegated authority DA-2026",
+        "revoked_at": null,
+        "scope": {
+          "class": "D&O",
+          "currency": "GBP",
+          "max_line": 5000000,
+          "referral_triggers": [
+            "regulatory inquiry"
+          ],
+          "territory": "UK"
+        },
+        "status": "recorded",
+        "valid_from": "2026-01-01T00:00:00+00:00",
+        "valid_until": "2026-12-31T23:59:59+00:00"
+      },
+      "case_authorization": {
+        "authorized_packs": [
+          "insurance"
+        ],
+        "case_id": "case-000000000000",
+        "case_type": "underwriting",
+        "complete": true,
+        "snapshot_at": "2026-11-20T14:37:00+00:00"
+      },
+      "errors": [],
+      "incomplete": false,
+      "mismatch": {
+        "detected": false,
+        "unauthorized_packs": []
+      },
+      "packs": [
+        {
+          "authorized_by_case": true,
+          "pack_hash": null,
+          "pack_id": "insurance",
+          "role": "primary",
+          "version": "1.4.1"
+        }
+      ],
+      "schema_version": "attribution.v1"
+    },
+    "consent": {
+      "authority_ref_kind": "authorization",
+      "authorized_purposes": [
+        "payer"
+      ],
+      "consenter_id": null,
+      "consenter_role": null,
+      "legal_basis": "Policy application and underwriting authority",
+      "manager_uri": null,
+      "period": null,
+      "policy_rule": "insurance",
+      "ref_hash": null,
+      "ref_id": null,
+      "ref_kind": "pack_basis",
+      "scope": "underwriting",
+      "status_at_decision": "active",
+      "subject_id": "POL-2026-4471"
+    },
+    "decision_chain": {
+      "chain_id": "29f7c50f085f3226716312f0d1d9cc637c00a61120c930953a3f48ffd3b089fd",
+      "chain_key": {
+        "case_id": "case-000000000000",
+        "environment_id": "env-insurance-public-kit-001"
+      },
+      "prior_cdo_hash": null,
+      "relation": null,
+      "schema": {
+        "chain_key": [
+          "environment_id",
+          "case_id"
+        ],
+        "relations": [
+          "follows",
+          "reconsiders"
+        ],
+        "require_prior": false
+      },
+      "sequence": 1
+    },
+    "decision_plan": {
+      "article_22_human_oversight": {
+        "oversight_basis": "Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.",
+        "recommendation_disposition": "rejected",
+        "reviewer_actor_id": "uw-public-0042"
+      },
+      "coverage_details": {
+        "class": "D&O",
+        "currency": "GBP",
+        "line_bound": null,
+        "line_proposed": 3000000,
+        "territory": "UK"
+      }
+    },
+    "environment": {
+      "environment_id": "env-insurance-public-kit-001",
+      "parent_environment_id": null,
+      "tenant_name": "Insurance Challenge Kit",
+      "tenant_type": "standard"
+    },
+    "evidence_reconciliation": {
+      "adjudications": [],
+      "attestation": null,
+      "claims": [],
+      "conflicts": [],
+      "fields": [
+        {
+          "adjudication_id": null,
+          "attestation_actor_ids": [],
+          "attestation_count": 0,
+          "attestation_required": false,
+          "attestation_satisfied": false,
+          "claim_count": 0,
+          "comparison": "text",
+          "conflict_id": null,
+          "description": "",
+          "distinct_values": [],
+          "key": "coverage_type",
+          "label": "Coverage type",
+          "required": false,
+          "state": "missing",
+          "value": null
+        },
+        {
+          "adjudication_id": null,
+          "attestation_actor_ids": [],
+          "attestation_count": 0,
+          "attestation_required": false,
+          "attestation_satisfied": false,
+          "claim_count": 0,
+          "comparison": "text",
+          "conflict_id": null,
+          "description": "",
+          "distinct_values": [],
+          "key": "exclusion_wording",
+          "label": "Exclusion wording",
+          "required": false,
+          "state": "missing",
+          "value": null
+        },
+        {
+          "adjudication_id": null,
+          "attestation_actor_ids": [],
+          "attestation_count": 0,
+          "attestation_required": false,
+          "attestation_satisfied": false,
+          "claim_count": 0,
+          "comparison": "date",
+          "conflict_id": null,
+          "description": "",
+          "distinct_values": [],
+          "key": "loss_date",
+          "label": "Loss or incident date",
+          "required": false,
+          "state": "missing",
+          "value": null
+        },
+        {
+          "adjudication_id": null,
+          "attestation_actor_ids": [],
+          "attestation_count": 0,
+          "attestation_required": false,
+          "attestation_satisfied": false,
+          "claim_count": 0,
+          "comparison": "text",
+          "conflict_id": null,
+          "description": "",
+          "distinct_values": [],
+          "key": "policy_number",
+          "label": "Policy number",
+          "required": true,
+          "state": "missing",
+          "value": null
+        },
+        {
+          "adjudication_id": null,
+          "attestation_actor_ids": [],
+          "attestation_count": 0,
+          "attestation_required": false,
+          "attestation_satisfied": false,
+          "claim_count": 0,
+          "comparison": "number",
+          "conflict_id": null,
+          "description": "",
+          "distinct_values": [],
+          "key": "reserve_amount",
+          "label": "Reserve amount",
+          "required": false,
+          "state": "missing",
+          "value": null
+        }
+      ],
+      "pack_id": "insurance",
+      "readiness": {
+        "conflict_count": 0,
+        "declared_fields": 5,
+        "flagged_fields": [],
+        "has_missing_attestations": false,
+        "has_open_conflicts": false,
+        "has_required_gaps": true,
+        "missing_attestations": [],
+        "missing_required": [
+          "policy_number"
+        ],
+        "open_conflicts": 0,
+        "present_fields": 0,
+        "resolved_conflicts": 0,
+        "resolved_fields": [],
+        "statement": "Relative to the pack-declared fields and recorded claims only; not a completeness or correctness claim about the underlying record.",
+        "status": "gaps_open",
+        "uncertain_fields": []
+      },
+      "schema": {
+        "fields": [
+          {
+            "attestation_required": false,
+            "attester_roles": [
+              "underwriter",
+              "claims_manager",
+              "chair"
+            ],
+            "comparison": "text",
+            "description": "",
+            "evidence_kinds": [
+              "case_document",
+              "policy",
+              "claim_record"
+            ],
+            "key": "coverage_type",
+            "label": "Coverage type",
+            "required": false
+          },
+          {
+            "attestation_required": false,
+            "attester_roles": [
+              "claims_manager",
+              "underwriter",
+              "compliance_officer"
+            ],
+            "comparison": "text",
+            "description": "",
+            "evidence_kinds": [
+              "case_document",
+              "policy",
+              "claim_record"
+            ],
+            "key": "exclusion_wording",
+            "label": "Exclusion wording",
+            "required": false
+          },
+          {
+            "attestation_required": false,
+            "attester_roles": [
+              "claims_adjuster",
+              "claims_manager",
+              "underwriter"
+            ],
+            "comparison": "date",
+            "description": "",
+            "evidence_kinds": [
+              "case_document",
+              "claim_record"
+            ],
+            "key": "loss_date",
+            "label": "Loss or incident date",
+            "required": false
+          },
+          {
+            "attestation_required": false,
+            "attester_roles": [
+              "underwriter",
+              "claims_manager",
+              "chair"
+            ],
+            "comparison": "text",
+            "description": "",
+            "evidence_kinds": [
+              "case_document",
+              "policy",
+              "claim_record"
+            ],
+            "key": "policy_number",
+            "label": "Policy number",
+            "required": true
+          },
+          {
+            "attestation_required": false,
+            "attester_roles": [
+              "claims_adjuster",
+              "claims_manager",
+              "underwriter"
+            ],
+            "comparison": "number",
+            "description": "",
+            "evidence_kinds": [
+              "case_document",
+              "claim_record"
+            ],
+            "key": "reserve_amount",
+            "label": "Reserve amount",
+            "required": false
+          }
+        ],
+        "require_attestation": false,
+        "source_mappings": [
+          {
+            "fields": {
+              "coverage_type": "policy.coverage_type",
+              "exclusion_wording": "policy.exclusion",
+              "loss_date": "claim.loss_date",
+              "policy_number": "policy.number",
+              "reserve_amount": "claim.reserve"
+            },
+            "label": "Claims extract",
+            "name": "claims_extract"
+          }
+        ]
+      },
+      "schema_hash": "152f5530e75eba33b7332da1816a4016751ccf12dac0fd89438620bb22f07803",
+      "schema_version": "evidence_reconciliation.v1",
+      "state_hash": "1b868d49f5765204b92ec1d905b96b5a7a6d1d967c789edf12dd611912fa077a"
+    },
+    "human_decision": {
+      "approval_type": "rejected",
+      "content": {
+        "article_22_human_oversight": {
+          "oversight_basis": "Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.",
+          "recommendation_disposition": "rejected",
+          "reviewer_actor_id": "uw-public-0042"
+        },
+        "authority_basis": "Delegated underwriting authority DA-2026",
+        "decision_details": {
+          "article_22_human_oversight": {
+            "oversight_basis": "Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.",
+            "recommendation_disposition": "rejected",
+            "reviewer_actor_id": "uw-public-0042"
+          },
+          "authority_basis": "Delegated underwriting authority DA-2026",
+          "class": "D&O",
+          "currency": "GBP",
+          "grounds": "Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026.",
+          "line_bound": null,
+          "line_proposed": 3000000,
+          "outcome": "referred",
+          "plan": "Refer to the senior underwriting committee; do not bind.",
+          "recommendation": "Refer to the senior underwriting committee; do not bind.",
+          "rule_version": "DA-2026",
+          "territory": "UK",
+          "treatment_intent": "referred"
+        },
+        "evidence_refs": [
+          "E4"
+        ],
+        "evidence_refs_reason": "The referral rests on E4, the public-filings extract the AI never saw.",
+        "grounds": "Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026.",
+        "plan": "Refer to the senior underwriting committee; do not bind.",
+        "recommendation": "Refer to the senior underwriting committee; do not bind.",
+        "rule_version": "DA-2026"
+      },
+      "decided_at": "2026-11-20T14:36:00+00:00",
+      "decision_owner_actor_id": "uw-public-0042"
+    },
+    "human_deliberation": {
+      "alternatives": [],
+      "caucus_manifest": [],
+      "dissent": [],
+      "follow_up": [],
+      "negotiation": [],
+      "participants": [
+        {
+          "actor_id": "uw-public-0042",
+          "actor_type": "human",
+          "joined_at": "2026-11-20T09:58:00+00:00",
+          "name": "Example Underwriter uw-public-0042",
+          "role": "underwriter",
+          "role_in_session": "chair"
+        }
+      ],
+      "participants_hash": "99ef1918382d6214f75487fc5e5c01add8641b8d8326dc84be3a6286104d2ded",
+      "proposals": [],
+      "rationale": "Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026. Refer to the syndicate; do not bind.",
+      "transcript_artifact_id": "transcript-000000000000",
+      "transcript_hash": "68d1018065f723db98af8dd27e821082f36461418bee14987008144f05fff613"
+    },
+    "insurance": {
+      "authority_basis": "Delegated underwriting authority DA-2026",
+      "coverage_details": {
+        "class": "D&O",
+        "currency": "GBP",
+        "line_bound": null,
+        "line_proposed": 3000000,
+        "territory": "UK"
+      },
+      "decision_type": "underwriting",
+      "grounds": "Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026.",
+      "human_oversight": {
+        "oversight_basis": "Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.",
+        "recommendation_disposition": "rejected",
+        "reviewer_actor_id": "uw-public-0042"
+      },
+      "not_claimed": [
+        "That the premium, coverage or claim outcome was correct or fair.",
+        "That the decision satisfies GDPR Article 22 or any regulatory obligation.",
+        "That a rule version was applied at runtime beyond what is recorded here.",
+        "That an external regulator has accredited this system."
+      ],
+      "pack": "insurance",
+      "rule_version": "DA-2026",
+      "schema_version": "insurance.v1"
+    },
+    "knowledge_state": {
+      "captured_at": "2026-11-20T10:05:00+00:00",
+      "completeness_attestation": {
+        "declared_universe_hash": "995c90e6e8550e0d40b32edc70151c03b8a13e369c6ca4a75466fa05600fa178",
+        "schema_version": "completeness_attestation.v1",
+        "sequence": [
+          "case_documents"
+        ],
+        "source": "deterministic_rule",
+        "terminal_marker": "end_of_underwriting_evidence"
+      },
+      "declared_universe": {
+        "available_count": 4,
+        "case_entries_available": 3,
+        "case_entries_excluded": 1,
+        "knowledge_adequacy_basis": "retrieved_count / available_count",
+        "regulatory_sources_count": 4,
+        "retrieved_count": 3,
+        "sources": [
+          {
+            "id": "SOLVENCY-II",
+            "kind": "regulation",
+            "title": "Solvency II supervisory framework",
+            "version": "current"
+          },
+          {
+            "id": "LOCAL-CONDUCT-RULES",
+            "kind": "regulation",
+            "title": "Local insurance conduct and underwriting governance rules",
+            "version": "current"
+          },
+          {
+            "id": "AI-GOVERNANCE-PRINCIPLES",
+            "kind": "guideline",
+            "title": "AI governance and human-oversight principles for insurance",
+            "version": "2026"
+          },
+          {
+            "id": "DA-2026",
+            "kind": "policy",
+            "title": "Delegated underwriting authority DA-2026",
+            "version": "2026"
+          }
+        ]
+      },
+      "entries": [
+        {
+          "authority": "grounding",
+          "availability": "available",
+          "content_hash": "c1a973a9c4dabf45eb2b45330db0b3b766fcf3f72ae409b92355e66ec9b04195",
+          "id": "E1",
+          "kind": "case_document",
+          "metadata": {
+            "attached_at": "2026-11-20T10:05:00+00:00",
+            "attached_by": "uw-public-0042",
+            "authority": "grounding",
+            "case_id": "case-000000000000",
+            "document_id": "5621dfa4-0357-602d-7cd1-66bec484d79d",
+            "filename": "submission-pack.txt",
+            "id": "doc-5621dfa4-0357-602d-7cd1-66bec484d79d",
+            "status": "processed"
+          },
+          "source": "case_documents",
+          "version": ""
+        },
+        {
+          "authority": "contextual",
+          "availability": "available",
+          "content_hash": "7473fa8529d493aa0f926f185c8f78d5117e8a1bce26fb9133242ae189b5106e",
+          "id": "E2",
+          "kind": "case_document",
+          "metadata": {
+            "attached_at": "2026-11-20T10:05:00+00:00",
+            "attached_by": "uw-public-0042",
+            "authority": "contextual",
+            "case_id": "case-000000000000",
+            "document_id": "7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8",
+            "filename": "ai-governance-questionnaire.txt",
+            "id": "doc-7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8",
+            "status": "processed"
+          },
+          "source": "case_documents",
+          "version": ""
+        },
+        {
+          "authority": "binding",
+          "availability": "available",
+          "content_hash": "025a8ff0b23c323f8f3ad86d5d0ca437d8d2c964c373314c80c4df5800f8c4f9",
+          "id": "E3",
+          "kind": "policy",
+          "metadata": {
+            "attached_at": "2026-11-20T10:05:00+00:00",
+            "attached_by": "uw-public-0042",
+            "authority": "binding",
+            "case_id": "case-000000000000",
+            "document_id": "834342d9-6332-1a33-7207-6401e284ac25",
+            "filename": "delegated-authority-terms-DA-2026.txt",
+            "id": "doc-834342d9-6332-1a33-7207-6401e284ac25",
+            "status": "processed"
+          },
+          "source": "case_documents",
+          "version": ""
+        },
+        {
+          "authority": "grounding",
+          "availability": "retrieved_but_excluded",
+          "content_hash": "fb6168f9e95cf059664d02307027e2720e49a2b0d5b2ab7232a462146eae3e76",
+          "id": "E4",
+          "kind": "case_document",
+          "metadata": {
+            "attached_at": "2026-11-20T10:05:00+00:00",
+            "attached_by": "uw-public-0042",
+            "authority": "grounding",
+            "case_id": "case-000000000000",
+            "document_id": "078148ed-a1a0-2bcd-6ca6-1348a3706138",
+            "exclusion_reason": "Retrieved after the AI recommendation; contained a regulatory inquiry the submission did not mention. Not placed in the AI's context.",
+            "filename": "public-regulatory-notice.txt",
+            "id": "doc-078148ed-a1a0-2bcd-6ca6-1348a3706138",
+            "status": "processed"
+          },
+          "source": "case_documents",
+          "version": ""
+        }
+      ],
+      "snapshot_hash": "37d4b7951ab801759b89cf84474b9edd51f61772e5e4000caee031d8a0b07e00"
+    },
+    "metadata": {
+      "artifact_type": "decision_record",
+      "decision_key": null,
+      "decision_type": null,
+      "domain": "insurance",
+      "floor_source": "primary",
+      "id": "insurance",
+      "name": "insurance",
+      "note": "Underwriting referral fixture",
+      "pack": "insurance",
+      "pack_hash": "5311fbd3adf98cb03e35294b62ec23b9617c1ef073823b9ed1bfd3ea7f364c6d",
+      "pack_legal_bases": {
+        "insurance": "Policy application and underwriting authority"
+      },
+      "packs": [
+        "insurance"
+      ],
+      "purpose": "payer",
+      "subject_type": "subject",
+      "version": "1.4.1"
+    },
+    "pre_ai_assessment": {
+      "assessed_at": "2026-11-20T09:58:00+00:00",
+      "plan_structured": {
+        "checks": [
+          "litigation history",
+          "regulatory inquiries"
+        ],
+        "initial_view": "refer"
+      },
+      "plan_text": "Needs senior review before quoting. Check litigation history and regulatory inquiries.",
+      "recorded_by_actor_id": "uw-public-0042",
+      "schema_version": "pre_ai_assessment.v1"
+    },
+    "pre_ai_commitment": {
+      "committed_at": "2026-11-20T09:58:00+00:00",
+      "committed_by_actor_id": "uw-public-0042",
+      "metadata": {
+        "canonicalization": "sorted-keys-compact",
+        "plan_hash": "261a636bbdeadd203d62059103e1010c285d250c83633c643141484ad8940bd7",
+        "plan_structured": {
+          "checks": [
+            "litigation history",
+            "regulatory inquiries"
+          ],
+          "initial_view": "refer"
+        },
+        "unstructured_plan_acknowledged": false
+      },
+      "plan_hash": "261a636bbdeadd203d62059103e1010c285d250c83633c643141484ad8940bd7",
+      "schema_version": "pre_ai_commitment.v1"
+    },
+    "schema_version": "cdo.v2",
+    "signature_requirements": {
+      "actor_id": "uw-public-0042",
+      "algorithm": "ed25519",
+      "attestation_claim": "chair_signed",
+      "context": null,
+      "key_bundle_sha256": "b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543",
+      "key_id": "00000000-0000-0000-0000-00000000232a",
+      "param_set": "ed25519",
+      "policy_archive_countersignature": "off",
+      "policy_mode": "classical",
+      "policy_require_anchor": false,
+      "policy_require_both": false,
+      "policy_suites": [
+        "ed25519"
+      ],
+      "policy_updated_at": null,
+      "policy_version": "2026-12-13",
+      "prehash": "sha256",
+      "public_key_sha256": "b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543",
+      "schema_version": "signature_requirements.v2",
+      "signed_message": "cdo_hash",
+      "suite": "ed25519"
+    },
+    "verifier_requirements": {
+      "ai_policies_required": true,
+      "attribution_required": false,
+      "correspondence_send_controls_required": false,
+      "decision_links_required": false,
+      "mandate_required": true,
+      "pre_ai_plan_required": true,
+      "recipient_policy_required": false,
+      "required_information_completeness_introduced_version": null,
+      "required_information_completeness_required": false,
+      "transcript_required": false
+    },
+    "version_chain": {
+      "amendment_reason": null,
+      "prior_cdo_hash": null,
+      "signed_at": "2026-11-20T14:37:00+00:00",
+      "version": 1
+    }
+  },
+  "cdo_payload_canonical": "{\"actions\":[],\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"abe29f2115692e771a8e9678c384eaacea5d938ef1cc54460404bebe4719e172\",\"nodes\":[{\"generated_at\":\"2026-11-20T10:12:00+00:00\",\"invoked_at\":\"2026-11-20T10:12:00+00:00\",\"kind\":\"generative_model\",\"model\":\"qwen2.5:1.5b\",\"model_version\":\"1.5b\",\"node_id\":\"gen-001\",\"output_hash\":\"daf7877f4cac3e14c347ff31d51085696bfb81829da122213a528726ad7c6916\",\"prompt_hash\":\"f66573fbf7e6a72d65e21b98b24201babdb6e04b70538a5b1edccee0c8d525c0\",\"provider\":\"ollama\"}]},\"ai_recommendation\":{\"confidence\":0.7,\"content\":\"Bind at standard terms, line GBP 3,000,000.\",\"domain\":\"insurance\",\"line\":3000000,\"model_fingerprint\":{\"attestation_level\":\"provider_checkpoint_id\",\"digest_pin\":\"unpinned\",\"expected_digest\":null,\"model_id\":\"qwen2.5:1.5b\",\"provider\":\"ollama\",\"provider_checkpoint_id\":\"qwen2.5:1.5b\",\"resolved_at\":\"2026-11-20T10:12:00+00:00\",\"weights_digest\":null},\"pack_id\":\"insurance\",\"policies\":[{\"action\":\"refer\",\"name\":\"Referral on regulatory inquiry\",\"policy_id\":\"DA-2026-referral\",\"reasoning\":\"Rule considered. No regulatory_inquiry signal in the AI's context; policy not triggered. Recommend bind.\",\"severity\":\"high\",\"trigger_signal\":\"regulatory_inquiry\",\"trigger_signal_present\":false,\"triggered\":false}],\"produced_at\":\"2026-11-20T10:12:00+00:00\",\"response\":\"Bind at standard terms, line GBP 3,000,000.\",\"signals\":[{\"name\":\"standard_terms\",\"value\":true},{\"name\":\"line_within_appetite\",\"value\":true}]},\"attribution\":{\"authority\":{\"capability\":\"write\",\"checked_at\":\"2026-11-20T14:36:00+00:00\",\"constraints\":{\"currency\":\"GBP\",\"max_line\":5000000,\"referral_triggers\":[\"regulatory inquiry\"]},\"delegable\":false,\"delegated_from\":null,\"grant_id\":\"grant-public-insurance-0001\",\"granted_by\":null,\"mandate\":{\"algorithm\":\"Ed25519\",\"key_id\":\"1a5ad923d9b1f62a\",\"payload\":{\"capability\":\"write\",\"constraints\":{\"currency\":\"GBP\",\"max_line\":5000000,\"referral_triggers\":[\"regulatory inquiry\"]},\"delegable\":false,\"delegated_from\":null,\"environment_id\":\"env-insurance-public-kit-001\",\"grant_id\":\"grant-public-insurance-0001\",\"granted_by\":\"Example Specialty Insurer Managing Agency\",\"issued_at\":\"2026-01-01T00:00:00+00:00\",\"mandate_id\":\"mandate-0000000000000000\",\"operator_id\":null,\"policy_version\":\"platform.v1\",\"principal_id\":\"uw-public-0042\",\"purpose\":\"Insurance underwriting decision under delegated authority DA-2026\",\"schema_version\":\"mandate.v1\",\"scope\":{\"class\":\"D&O\",\"currency\":\"GBP\",\"max_line\":5000000,\"referral_triggers\":[\"regulatory inquiry\"],\"territory\":\"UK\"},\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"payload_hash\":\"dc543ba580cf3a47e90861875c8ba4c5bfa9c665df63ad6ddb87dbbfa4f45642\",\"schema_version\":\"agent-mandate.v1\",\"signature\":\"ed25519:BdMZOT8SSxnMPPPZMRAg4KuZ820vu9NUpMwGtp2SyXAhFM9U/WWQ4mkAuZxeCyB/uePMv318pNEkKudo+AUkCg==\",\"signer_public_key\":\"d2GlskeLUsvOEvZzfkwL/jGU/5v4tbuVUUOgoIHQXZ8=\"},\"mandate_hash\":\"bce1189305f605b2edd994b9f9bcadbb61f88bf30ee0ff24de25a436f91a2593\",\"mandate_id\":\"mandate-0000000000000000\",\"mandate_valid_from\":\"2026-01-01T00:00:00+00:00\",\"mandate_valid_until\":\"2026-12-31T23:59:59+00:00\",\"operator_id\":null,\"principal_id\":\"uw-public-0042\",\"purpose\":\"Insurance underwriting decision under delegated authority DA-2026\",\"revoked_at\":null,\"scope\":{\"class\":\"D&O\",\"currency\":\"GBP\",\"max_line\":5000000,\"referral_triggers\":[\"regulatory inquiry\"],\"territory\":\"UK\"},\"status\":\"recorded\",\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"case_authorization\":{\"authorized_packs\":[\"insurance\"],\"case_id\":\"case-000000000000\",\"case_type\":\"underwriting\",\"complete\":true,\"snapshot_at\":\"2026-11-20T14:37:00+00:00\"},\"errors\":[],\"incomplete\":false,\"mismatch\":{\"detected\":false,\"unauthorized_packs\":[]},\"packs\":[{\"authorized_by_case\":true,\"pack_hash\":null,\"pack_id\":\"insurance\",\"role\":\"primary\",\"version\":\"1.4.1\"}],\"schema_version\":\"attribution.v1\"},\"consent\":{\"authority_ref_kind\":\"authorization\",\"authorized_purposes\":[\"payer\"],\"consenter_id\":null,\"consenter_role\":null,\"legal_basis\":\"Policy application and underwriting authority\",\"manager_uri\":null,\"period\":null,\"policy_rule\":\"insurance\",\"ref_hash\":null,\"ref_id\":null,\"ref_kind\":\"pack_basis\",\"scope\":\"underwriting\",\"status_at_decision\":\"active\",\"subject_id\":\"POL-2026-4471\"},\"decision_chain\":{\"chain_id\":\"29f7c50f085f3226716312f0d1d9cc637c00a61120c930953a3f48ffd3b089fd\",\"chain_key\":{\"case_id\":\"case-000000000000\",\"environment_id\":\"env-insurance-public-kit-001\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_plan\":{\"article_22_human_oversight\":{\"oversight_basis\":\"Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.\",\"recommendation_disposition\":\"rejected\",\"reviewer_actor_id\":\"uw-public-0042\"},\"coverage_details\":{\"class\":\"D&O\",\"currency\":\"GBP\",\"line_bound\":null,\"line_proposed\":3000000,\"territory\":\"UK\"}},\"environment\":{\"environment_id\":\"env-insurance-public-kit-001\",\"parent_environment_id\":null,\"tenant_name\":\"Insurance Challenge Kit\",\"tenant_type\":\"standard\"},\"evidence_reconciliation\":{\"adjudications\":[],\"attestation\":null,\"claims\":[],\"conflicts\":[],\"fields\":[{\"adjudication_id\":null,\"attestation_actor_ids\":[],\"attestation_count\":0,\"attestation_required\":false,\"attestation_satisfied\":false,\"claim_count\":0,\"comparison\":\"text\",\"conflict_id\":null,\"description\":\"\",\"distinct_values\":[],\"key\":\"coverage_type\",\"label\":\"Coverage type\",\"required\":false,\"state\":\"missing\",\"value\":null},{\"adjudication_id\":null,\"attestation_actor_ids\":[],\"attestation_count\":0,\"attestation_required\":false,\"attestation_satisfied\":false,\"claim_count\":0,\"comparison\":\"text\",\"conflict_id\":null,\"description\":\"\",\"distinct_values\":[],\"key\":\"exclusion_wording\",\"label\":\"Exclusion wording\",\"required\":false,\"state\":\"missing\",\"value\":null},{\"adjudication_id\":null,\"attestation_actor_ids\":[],\"attestation_count\":0,\"attestation_required\":false,\"attestation_satisfied\":false,\"claim_count\":0,\"comparison\":\"date\",\"conflict_id\":null,\"description\":\"\",\"distinct_values\":[],\"key\":\"loss_date\",\"label\":\"Loss or incident date\",\"required\":false,\"state\":\"missing\",\"value\":null},{\"adjudication_id\":null,\"attestation_actor_ids\":[],\"attestation_count\":0,\"attestation_required\":false,\"attestation_satisfied\":false,\"claim_count\":0,\"comparison\":\"text\",\"conflict_id\":null,\"description\":\"\",\"distinct_values\":[],\"key\":\"policy_number\",\"label\":\"Policy number\",\"required\":true,\"state\":\"missing\",\"value\":null},{\"adjudication_id\":null,\"attestation_actor_ids\":[],\"attestation_count\":0,\"attestation_required\":false,\"attestation_satisfied\":false,\"claim_count\":0,\"comparison\":\"number\",\"conflict_id\":null,\"description\":\"\",\"distinct_values\":[],\"key\":\"reserve_amount\",\"label\":\"Reserve amount\",\"required\":false,\"state\":\"missing\",\"value\":null}],\"pack_id\":\"insurance\",\"readiness\":{\"conflict_count\":0,\"declared_fields\":5,\"flagged_fields\":[],\"has_missing_attestations\":false,\"has_open_conflicts\":false,\"has_required_gaps\":true,\"missing_attestations\":[],\"missing_required\":[\"policy_number\"],\"open_conflicts\":0,\"present_fields\":0,\"resolved_conflicts\":0,\"resolved_fields\":[],\"statement\":\"Relative to the pack-declared fields and recorded claims only; not a completeness or correctness claim about the underlying record.\",\"status\":\"gaps_open\",\"uncertain_fields\":[]},\"schema\":{\"fields\":[{\"attestation_required\":false,\"attester_roles\":[\"underwriter\",\"claims_manager\",\"chair\"],\"comparison\":\"text\",\"description\":\"\",\"evidence_kinds\":[\"case_document\",\"policy\",\"claim_record\"],\"key\":\"coverage_type\",\"label\":\"Coverage type\",\"required\":false},{\"attestation_required\":false,\"attester_roles\":[\"claims_manager\",\"underwriter\",\"compliance_officer\"],\"comparison\":\"text\",\"description\":\"\",\"evidence_kinds\":[\"case_document\",\"policy\",\"claim_record\"],\"key\":\"exclusion_wording\",\"label\":\"Exclusion wording\",\"required\":false},{\"attestation_required\":false,\"attester_roles\":[\"claims_adjuster\",\"claims_manager\",\"underwriter\"],\"comparison\":\"date\",\"description\":\"\",\"evidence_kinds\":[\"case_document\",\"claim_record\"],\"key\":\"loss_date\",\"label\":\"Loss or incident date\",\"required\":false},{\"attestation_required\":false,\"attester_roles\":[\"underwriter\",\"claims_manager\",\"chair\"],\"comparison\":\"text\",\"description\":\"\",\"evidence_kinds\":[\"case_document\",\"policy\",\"claim_record\"],\"key\":\"policy_number\",\"label\":\"Policy number\",\"required\":true},{\"attestation_required\":false,\"attester_roles\":[\"claims_adjuster\",\"claims_manager\",\"underwriter\"],\"comparison\":\"number\",\"description\":\"\",\"evidence_kinds\":[\"case_document\",\"claim_record\"],\"key\":\"reserve_amount\",\"label\":\"Reserve amount\",\"required\":false}],\"require_attestation\":false,\"source_mappings\":[{\"fields\":{\"coverage_type\":\"policy.coverage_type\",\"exclusion_wording\":\"policy.exclusion\",\"loss_date\":\"claim.loss_date\",\"policy_number\":\"policy.number\",\"reserve_amount\":\"claim.reserve\"},\"label\":\"Claims extract\",\"name\":\"claims_extract\"}]},\"schema_hash\":\"152f5530e75eba33b7332da1816a4016751ccf12dac0fd89438620bb22f07803\",\"schema_version\":\"evidence_reconciliation.v1\",\"state_hash\":\"1b868d49f5765204b92ec1d905b96b5a7a6d1d967c789edf12dd611912fa077a\"},\"human_decision\":{\"approval_type\":\"rejected\",\"content\":{\"article_22_human_oversight\":{\"oversight_basis\":\"Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.\",\"recommendation_disposition\":\"rejected\",\"reviewer_actor_id\":\"uw-public-0042\"},\"authority_basis\":\"Delegated underwriting authority DA-2026\",\"decision_details\":{\"article_22_human_oversight\":{\"oversight_basis\":\"Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.\",\"recommendation_disposition\":\"rejected\",\"reviewer_actor_id\":\"uw-public-0042\"},\"authority_basis\":\"Delegated underwriting authority DA-2026\",\"class\":\"D&O\",\"currency\":\"GBP\",\"grounds\":\"Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026.\",\"line_bound\":null,\"line_proposed\":3000000,\"outcome\":\"referred\",\"plan\":\"Refer to the senior underwriting committee; do not bind.\",\"recommendation\":\"Refer to the senior underwriting committee; do not bind.\",\"rule_version\":\"DA-2026\",\"territory\":\"UK\",\"treatment_intent\":\"referred\"},\"evidence_refs\":[\"E4\"],\"evidence_refs_reason\":\"The referral rests on E4, the public-filings extract the AI never saw.\",\"grounds\":\"Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026.\",\"plan\":\"Refer to the senior underwriting committee; do not bind.\",\"recommendation\":\"Refer to the senior underwriting committee; do not bind.\",\"rule_version\":\"DA-2026\"},\"decided_at\":\"2026-11-20T14:36:00+00:00\",\"decision_owner_actor_id\":\"uw-public-0042\"},\"human_deliberation\":{\"alternatives\":[],\"caucus_manifest\":[],\"dissent\":[],\"follow_up\":[],\"negotiation\":[],\"participants\":[{\"actor_id\":\"uw-public-0042\",\"actor_type\":\"human\",\"joined_at\":\"2026-11-20T09:58:00+00:00\",\"name\":\"Example Underwriter uw-public-0042\",\"role\":\"underwriter\",\"role_in_session\":\"chair\"}],\"participants_hash\":\"99ef1918382d6214f75487fc5e5c01add8641b8d8326dc84be3a6286104d2ded\",\"proposals\":[],\"rationale\":\"Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026. Refer to the syndicate; do not bind.\",\"transcript_artifact_id\":\"transcript-000000000000\",\"transcript_hash\":\"68d1018065f723db98af8dd27e821082f36461418bee14987008144f05fff613\"},\"insurance\":{\"authority_basis\":\"Delegated underwriting authority DA-2026\",\"coverage_details\":{\"class\":\"D&O\",\"currency\":\"GBP\",\"line_bound\":null,\"line_proposed\":3000000,\"territory\":\"UK\"},\"decision_type\":\"underwriting\",\"grounds\":\"Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026.\",\"human_oversight\":{\"oversight_basis\":\"Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.\",\"recommendation_disposition\":\"rejected\",\"reviewer_actor_id\":\"uw-public-0042\"},\"not_claimed\":[\"That the premium, coverage or claim outcome was correct or fair.\",\"That the decision satisfies GDPR Article 22 or any regulatory obligation.\",\"That a rule version was applied at runtime beyond what is recorded here.\",\"That an external regulator has accredited this system.\"],\"pack\":\"insurance\",\"rule_version\":\"DA-2026\",\"schema_version\":\"insurance.v1\"},\"knowledge_state\":{\"captured_at\":\"2026-11-20T10:05:00+00:00\",\"completeness_attestation\":{\"declared_universe_hash\":\"995c90e6e8550e0d40b32edc70151c03b8a13e369c6ca4a75466fa05600fa178\",\"schema_version\":\"completeness_attestation.v1\",\"sequence\":[\"case_documents\"],\"source\":\"deterministic_rule\",\"terminal_marker\":\"end_of_underwriting_evidence\"},\"declared_universe\":{\"available_count\":4,\"case_entries_available\":3,\"case_entries_excluded\":1,\"knowledge_adequacy_basis\":\"retrieved_count / available_count\",\"regulatory_sources_count\":4,\"retrieved_count\":3,\"sources\":[{\"id\":\"SOLVENCY-II\",\"kind\":\"regulation\",\"title\":\"Solvency II supervisory framework\",\"version\":\"current\"},{\"id\":\"LOCAL-CONDUCT-RULES\",\"kind\":\"regulation\",\"title\":\"Local insurance conduct and underwriting governance rules\",\"version\":\"current\"},{\"id\":\"AI-GOVERNANCE-PRINCIPLES\",\"kind\":\"guideline\",\"title\":\"AI governance and human-oversight principles for insurance\",\"version\":\"2026\"},{\"id\":\"DA-2026\",\"kind\":\"policy\",\"title\":\"Delegated underwriting authority DA-2026\",\"version\":\"2026\"}]},\"entries\":[{\"authority\":\"grounding\",\"availability\":\"available\",\"content_hash\":\"c1a973a9c4dabf45eb2b45330db0b3b766fcf3f72ae409b92355e66ec9b04195\",\"id\":\"E1\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"uw-public-0042\",\"authority\":\"grounding\",\"case_id\":\"case-000000000000\",\"document_id\":\"5621dfa4-0357-602d-7cd1-66bec484d79d\",\"filename\":\"submission-pack.txt\",\"id\":\"doc-5621dfa4-0357-602d-7cd1-66bec484d79d\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"contextual\",\"availability\":\"available\",\"content_hash\":\"7473fa8529d493aa0f926f185c8f78d5117e8a1bce26fb9133242ae189b5106e\",\"id\":\"E2\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"uw-public-0042\",\"authority\":\"contextual\",\"case_id\":\"case-000000000000\",\"document_id\":\"7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8\",\"filename\":\"ai-governance-questionnaire.txt\",\"id\":\"doc-7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"binding\",\"availability\":\"available\",\"content_hash\":\"025a8ff0b23c323f8f3ad86d5d0ca437d8d2c964c373314c80c4df5800f8c4f9\",\"id\":\"E3\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"uw-public-0042\",\"authority\":\"binding\",\"case_id\":\"case-000000000000\",\"document_id\":\"834342d9-6332-1a33-7207-6401e284ac25\",\"filename\":\"delegated-authority-terms-DA-2026.txt\",\"id\":\"doc-834342d9-6332-1a33-7207-6401e284ac25\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"grounding\",\"availability\":\"retrieved_but_excluded\",\"content_hash\":\"fb6168f9e95cf059664d02307027e2720e49a2b0d5b2ab7232a462146eae3e76\",\"id\":\"E4\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"uw-public-0042\",\"authority\":\"grounding\",\"case_id\":\"case-000000000000\",\"document_id\":\"078148ed-a1a0-2bcd-6ca6-1348a3706138\",\"exclusion_reason\":\"Retrieved after the AI recommendation; contained a regulatory inquiry the submission did not mention. Not placed in the AI's context.\",\"filename\":\"public-regulatory-notice.txt\",\"id\":\"doc-078148ed-a1a0-2bcd-6ca6-1348a3706138\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"}],\"snapshot_hash\":\"37d4b7951ab801759b89cf84474b9edd51f61772e5e4000caee031d8a0b07e00\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"decision_key\":null,\"decision_type\":null,\"domain\":\"insurance\",\"floor_source\":\"primary\",\"id\":\"insurance\",\"name\":\"insurance\",\"note\":\"Underwriting referral fixture\",\"pack\":\"insurance\",\"pack_hash\":\"5311fbd3adf98cb03e35294b62ec23b9617c1ef073823b9ed1bfd3ea7f364c6d\",\"pack_legal_bases\":{\"insurance\":\"Policy application and underwriting authority\"},\"packs\":[\"insurance\"],\"purpose\":\"payer\",\"subject_type\":\"subject\",\"version\":\"1.4.1\"},\"pre_ai_assessment\":{\"assessed_at\":\"2026-11-20T09:58:00+00:00\",\"plan_structured\":{\"checks\":[\"litigation history\",\"regulatory inquiries\"],\"initial_view\":\"refer\"},\"plan_text\":\"Needs senior review before quoting. Check litigation history and regulatory inquiries.\",\"recorded_by_actor_id\":\"uw-public-0042\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-11-20T09:58:00+00:00\",\"committed_by_actor_id\":\"uw-public-0042\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"261a636bbdeadd203d62059103e1010c285d250c83633c643141484ad8940bd7\",\"plan_structured\":{\"checks\":[\"litigation history\",\"regulatory inquiries\"],\"initial_view\":\"refer\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"261a636bbdeadd203d62059103e1010c285d250c83633c643141484ad8940bd7\",\"schema_version\":\"pre_ai_commitment.v1\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"uw-public-0042\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543\",\"key_id\":\"00000000-0000-0000-0000-00000000232a\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"classical\",\"policy_require_anchor\":false,\"policy_require_both\":false,\"policy_suites\":[\"ed25519\"],\"policy_updated_at\":null,\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"verifier_requirements\":{\"ai_policies_required\":true,\"attribution_required\":false,\"correspondence_send_controls_required\":false,\"decision_links_required\":false,\"mandate_required\":true,\"pre_ai_plan_required\":true,\"recipient_policy_required\":false,\"required_information_completeness_introduced_version\":null,\"required_information_completeness_required\":false,\"transcript_required\":false},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":\"2026-11-20T14:37:00+00:00\",\"version\":1}}",
+  "cdo_payload_canonicalization": "sorted-keys-compact-rfc8785-subset",
+  "chair": {
+    "actor_id": "uw-public-0042",
+    "key_id": "00000000-0000-0000-0000-00000000232a",
+    "public_key_b64": "nnZVMdTnnWJRJihEG7+/gEIkATWNp5xqvqivypcCuIk=",
+    "signature_algorithm": "Ed25519"
+  },
+  "dqi": {
+    "components": {
+      "coherence": 1,
+      "documented_disagreement": 1,
+      "knowledge_adequacy": 0.75,
+      "pre_commitment_integrity": 1,
+      "rationale_depth": 0.6,
+      "record_completeness": 0.8571,
+      "temporal_integrity": 1
+    },
+    "computed_at": "2026-11-20T14:37:00+00:00",
+    "frozen": true,
+    "score": 0.8668,
+    "snapshot_hash": "b95f0fb47f506a121a67cad5159a9a01aef817e546973d03ad0c079709fa12cf",
+    "version": "dqi.v1"
+  },
+  "dqi_snapshot": {
+    "artifact_id": "dqi-0000000000000000",
+    "content_hash": "b95f0fb47f506a121a67cad5159a9a01aef817e546973d03ad0c079709fa12cf",
+    "payload": {
+      "artifact_id_signed": "artifact-000000000000",
+      "components": {
+        "coherence": 1,
+        "documented_disagreement": 1,
+        "knowledge_adequacy": 0.75,
+        "pre_commitment_integrity": 1,
+        "rationale_depth": 0.6,
+        "record_completeness": 0.8571,
+        "temporal_integrity": 1
+      },
+      "computed_at": "2026-11-20T14:37:00+00:00",
+      "frozen_at": "2026-11-20T14:37:00+00:00",
+      "input_hash": "72731209b00edc109e1ea51b81cf956a2c78cbb6506ecbabb26b6e4db2bf1394",
+      "schema_version": "dqi_snapshot.v1",
+      "score": 0.8668,
+      "version": "dqi.v1"
+    }
+  },
+  "environment_id": "env-insurance-public-kit-001",
+  "flags": [],
+  "issued_at": "2026-11-20T14:37:00+00:00",
+  "mandate": {
+    "capability": "write",
+    "envelope": {
+      "algorithm": "Ed25519",
+      "key_id": "1a5ad923d9b1f62a",
+      "payload": {
+        "capability": "write",
+        "constraints": {
+          "currency": "GBP",
+          "max_line": 5000000,
+          "referral_triggers": [
+            "regulatory inquiry"
+          ]
+        },
+        "delegable": false,
+        "delegated_from": null,
+        "environment_id": "env-insurance-public-kit-001",
+        "grant_id": "grant-public-insurance-0001",
+        "granted_by": "Example Specialty Insurer Managing Agency",
+        "issued_at": "2026-01-01T00:00:00+00:00",
+        "mandate_id": "mandate-0000000000000000",
+        "operator_id": null,
+        "policy_version": "platform.v1",
+        "principal_id": "uw-public-0042",
+        "purpose": "Insurance underwriting decision under delegated authority DA-2026",
+        "schema_version": "mandate.v1",
+        "scope": {
+          "class": "D&O",
+          "currency": "GBP",
+          "max_line": 5000000,
+          "referral_triggers": [
+            "regulatory inquiry"
+          ],
+          "territory": "UK"
+        },
+        "valid_from": "2026-01-01T00:00:00+00:00",
+        "valid_until": "2026-12-31T23:59:59+00:00"
+      },
+      "payload_hash": "dc543ba580cf3a47e90861875c8ba4c5bfa9c665df63ad6ddb87dbbfa4f45642",
+      "schema_version": "agent-mandate.v1",
+      "signature": "ed25519:BdMZOT8SSxnMPPPZMRAg4KuZ820vu9NUpMwGtp2SyXAhFM9U/WWQ4mkAuZxeCyB/uePMv318pNEkKudo+AUkCg==",
+      "signer_public_key": "d2GlskeLUsvOEvZzfkwL/jGU/5v4tbuVUUOgoIHQXZ8="
+    },
+    "grant_id": "grant-public-insurance-0001",
+    "mandate_id": "mandate-0000000000000000",
+    "principal_id": "uw-public-0042",
+    "revoked": false
+  },
+  "outcome": null,
+  "outcome_receipt": null,
+  "pq_co_signature": null,
+  "receipt_id": "rcpt-cfe8c4db63e688a2",
+  "record": {
+    "artifact_id": "artifact-000000000000",
+    "content_hash": "72731209b00edc109e1ea51b81cf956a2c78cbb6506ecbabb26b6e4db2bf1394",
+    "payload": {
+      "actions": [],
+      "ai_provenance": {
+        "edges": [],
+        "graph_hash": "abe29f2115692e771a8e9678c384eaacea5d938ef1cc54460404bebe4719e172",
+        "nodes": [
+          {
+            "generated_at": "2026-11-20T10:12:00+00:00",
+            "invoked_at": "2026-11-20T10:12:00+00:00",
+            "kind": "generative_model",
+            "model": "qwen2.5:1.5b",
+            "model_version": "1.5b",
+            "node_id": "gen-001",
+            "output_hash": "daf7877f4cac3e14c347ff31d51085696bfb81829da122213a528726ad7c6916",
+            "prompt_hash": "f66573fbf7e6a72d65e21b98b24201babdb6e04b70538a5b1edccee0c8d525c0",
+            "provider": "ollama"
+          }
+        ]
+      },
+      "ai_recommendation": {
+        "confidence": 0.7,
+        "content": "Bind at standard terms, line GBP 3,000,000.",
+        "domain": "insurance",
+        "line": 3000000,
+        "model_fingerprint": {
+          "attestation_level": "provider_checkpoint_id",
+          "digest_pin": "unpinned",
+          "expected_digest": null,
+          "model_id": "qwen2.5:1.5b",
+          "provider": "ollama",
+          "provider_checkpoint_id": "qwen2.5:1.5b",
+          "resolved_at": "2026-11-20T10:12:00+00:00",
+          "weights_digest": null
+        },
+        "pack_id": "insurance",
+        "policies": [
+          {
+            "action": "refer",
+            "name": "Referral on regulatory inquiry",
+            "policy_id": "DA-2026-referral",
+            "reasoning": "Rule considered. No regulatory_inquiry signal in the AI's context; policy not triggered. Recommend bind.",
+            "severity": "high",
+            "trigger_signal": "regulatory_inquiry",
+            "trigger_signal_present": false,
+            "triggered": false
+          }
+        ],
+        "produced_at": "2026-11-20T10:12:00+00:00",
+        "response": "Bind at standard terms, line GBP 3,000,000.",
+        "signals": [
+          {
+            "name": "standard_terms",
+            "value": true
+          },
+          {
+            "name": "line_within_appetite",
+            "value": true
+          }
+        ]
+      },
+      "attribution": {
+        "authority": {
+          "capability": "write",
+          "checked_at": "2026-11-20T14:36:00+00:00",
+          "constraints": {
+            "currency": "GBP",
+            "max_line": 5000000,
+            "referral_triggers": [
+              "regulatory inquiry"
+            ]
+          },
+          "delegable": false,
+          "delegated_from": null,
+          "grant_id": "grant-public-insurance-0001",
+          "granted_by": null,
+          "mandate": {
+            "algorithm": "Ed25519",
+            "key_id": "1a5ad923d9b1f62a",
+            "payload": {
+              "capability": "write",
+              "constraints": {
+                "currency": "GBP",
+                "max_line": 5000000,
+                "referral_triggers": [
+                  "regulatory inquiry"
+                ]
+              },
+              "delegable": false,
+              "delegated_from": null,
+              "environment_id": "env-insurance-public-kit-001",
+              "grant_id": "grant-public-insurance-0001",
+              "granted_by": "Example Specialty Insurer Managing Agency",
+              "issued_at": "2026-01-01T00:00:00+00:00",
+              "mandate_id": "mandate-0000000000000000",
+              "operator_id": null,
+              "policy_version": "platform.v1",
+              "principal_id": "uw-public-0042",
+              "purpose": "Insurance underwriting decision under delegated authority DA-2026",
+              "schema_version": "mandate.v1",
+              "scope": {
+                "class": "D&O",
+                "currency": "GBP",
+                "max_line": 5000000,
+                "referral_triggers": [
+                  "regulatory inquiry"
+                ],
+                "territory": "UK"
+              },
+              "valid_from": "2026-01-01T00:00:00+00:00",
+              "valid_until": "2026-12-31T23:59:59+00:00"
+            },
+            "payload_hash": "dc543ba580cf3a47e90861875c8ba4c5bfa9c665df63ad6ddb87dbbfa4f45642",
+            "schema_version": "agent-mandate.v1",
+            "signature": "ed25519:BdMZOT8SSxnMPPPZMRAg4KuZ820vu9NUpMwGtp2SyXAhFM9U/WWQ4mkAuZxeCyB/uePMv318pNEkKudo+AUkCg==",
+            "signer_public_key": "d2GlskeLUsvOEvZzfkwL/jGU/5v4tbuVUUOgoIHQXZ8="
+          },
+          "mandate_hash": "bce1189305f605b2edd994b9f9bcadbb61f88bf30ee0ff24de25a436f91a2593",
+          "mandate_id": "mandate-0000000000000000",
+          "mandate_valid_from": "2026-01-01T00:00:00+00:00",
+          "mandate_valid_until": "2026-12-31T23:59:59+00:00",
+          "operator_id": null,
+          "principal_id": "uw-public-0042",
+          "purpose": "Insurance underwriting decision under delegated authority DA-2026",
+          "revoked_at": null,
+          "scope": {
+            "class": "D&O",
+            "currency": "GBP",
+            "max_line": 5000000,
+            "referral_triggers": [
+              "regulatory inquiry"
+            ],
+            "territory": "UK"
+          },
+          "status": "recorded",
+          "valid_from": "2026-01-01T00:00:00+00:00",
+          "valid_until": "2026-12-31T23:59:59+00:00"
+        },
+        "case_authorization": {
+          "authorized_packs": [
+            "insurance"
+          ],
+          "case_id": "case-000000000000",
+          "case_type": "underwriting",
+          "complete": true,
+          "snapshot_at": "2026-11-20T14:37:00+00:00"
+        },
+        "errors": [],
+        "incomplete": false,
+        "mismatch": {
+          "detected": false,
+          "unauthorized_packs": []
+        },
+        "packs": [
+          {
+            "authorized_by_case": true,
+            "pack_hash": null,
+            "pack_id": "insurance",
+            "role": "primary",
+            "version": "1.4.1"
+          }
+        ],
+        "schema_version": "attribution.v1"
+      },
+      "consent": {
+        "authority_ref_kind": "authorization",
+        "authorized_purposes": [
+          "payer"
+        ],
+        "consenter_id": null,
+        "consenter_role": null,
+        "legal_basis": "Policy application and underwriting authority",
+        "manager_uri": null,
+        "period": null,
+        "policy_rule": "insurance",
+        "ref_hash": null,
+        "ref_id": null,
+        "ref_kind": "pack_basis",
+        "scope": "underwriting",
+        "status_at_decision": "active",
+        "subject_id": "POL-2026-4471"
+      },
+      "decision_chain": {
+        "chain_id": "29f7c50f085f3226716312f0d1d9cc637c00a61120c930953a3f48ffd3b089fd",
+        "chain_key": {
+          "case_id": "case-000000000000",
+          "environment_id": "env-insurance-public-kit-001"
+        },
+        "prior_cdo_hash": null,
+        "relation": null,
+        "schema": {
+          "chain_key": [
+            "environment_id",
+            "case_id"
+          ],
+          "relations": [
+            "follows",
+            "reconsiders"
+          ],
+          "require_prior": false
+        },
+        "sequence": 1
+      },
+      "decision_plan": {
+        "article_22_human_oversight": {
+          "oversight_basis": "Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.",
+          "recommendation_disposition": "rejected",
+          "reviewer_actor_id": "uw-public-0042"
+        },
+        "coverage_details": {
+          "class": "D&O",
+          "currency": "GBP",
+          "line_bound": null,
+          "line_proposed": 3000000,
+          "territory": "UK"
+        }
+      },
+      "environment": {
+        "environment_id": "env-insurance-public-kit-001",
+        "parent_environment_id": null,
+        "tenant_name": "Insurance Challenge Kit",
+        "tenant_type": "standard"
+      },
+      "evidence_reconciliation": {
+        "adjudications": [],
+        "attestation": null,
+        "claims": [],
+        "conflicts": [],
+        "fields": [
+          {
+            "adjudication_id": null,
+            "attestation_actor_ids": [],
+            "attestation_count": 0,
+            "attestation_required": false,
+            "attestation_satisfied": false,
+            "claim_count": 0,
+            "comparison": "text",
+            "conflict_id": null,
+            "description": "",
+            "distinct_values": [],
+            "key": "coverage_type",
+            "label": "Coverage type",
+            "required": false,
+            "state": "missing",
+            "value": null
+          },
+          {
+            "adjudication_id": null,
+            "attestation_actor_ids": [],
+            "attestation_count": 0,
+            "attestation_required": false,
+            "attestation_satisfied": false,
+            "claim_count": 0,
+            "comparison": "text",
+            "conflict_id": null,
+            "description": "",
+            "distinct_values": [],
+            "key": "exclusion_wording",
+            "label": "Exclusion wording",
+            "required": false,
+            "state": "missing",
+            "value": null
+          },
+          {
+            "adjudication_id": null,
+            "attestation_actor_ids": [],
+            "attestation_count": 0,
+            "attestation_required": false,
+            "attestation_satisfied": false,
+            "claim_count": 0,
+            "comparison": "date",
+            "conflict_id": null,
+            "description": "",
+            "distinct_values": [],
+            "key": "loss_date",
+            "label": "Loss or incident date",
+            "required": false,
+            "state": "missing",
+            "value": null
+          },
+          {
+            "adjudication_id": null,
+            "attestation_actor_ids": [],
+            "attestation_count": 0,
+            "attestation_required": false,
+            "attestation_satisfied": false,
+            "claim_count": 0,
+            "comparison": "text",
+            "conflict_id": null,
+            "description": "",
+            "distinct_values": [],
+            "key": "policy_number",
+            "label": "Policy number",
+            "required": true,
+            "state": "missing",
+            "value": null
+          },
+          {
+            "adjudication_id": null,
+            "attestation_actor_ids": [],
+            "attestation_count": 0,
+            "attestation_required": false,
+            "attestation_satisfied": false,
+            "claim_count": 0,
+            "comparison": "number",
+            "conflict_id": null,
+            "description": "",
+            "distinct_values": [],
+            "key": "reserve_amount",
+            "label": "Reserve amount",
+            "required": false,
+            "state": "missing",
+            "value": null
+          }
+        ],
+        "pack_id": "insurance",
+        "readiness": {
+          "conflict_count": 0,
+          "declared_fields": 5,
+          "flagged_fields": [],
+          "has_missing_attestations": false,
+          "has_open_conflicts": false,
+          "has_required_gaps": true,
+          "missing_attestations": [],
+          "missing_required": [
+            "policy_number"
+          ],
+          "open_conflicts": 0,
+          "present_fields": 0,
+          "resolved_conflicts": 0,
+          "resolved_fields": [],
+          "statement": "Relative to the pack-declared fields and recorded claims only; not a completeness or correctness claim about the underlying record.",
+          "status": "gaps_open",
+          "uncertain_fields": []
+        },
+        "schema": {
+          "fields": [
+            {
+              "attestation_required": false,
+              "attester_roles": [
+                "underwriter",
+                "claims_manager",
+                "chair"
+              ],
+              "comparison": "text",
+              "description": "",
+              "evidence_kinds": [
+                "case_document",
+                "policy",
+                "claim_record"
+              ],
+              "key": "coverage_type",
+              "label": "Coverage type",
+              "required": false
+            },
+            {
+              "attestation_required": false,
+              "attester_roles": [
+                "claims_manager",
+                "underwriter",
+                "compliance_officer"
+              ],
+              "comparison": "text",
+              "description": "",
+              "evidence_kinds": [
+                "case_document",
+                "policy",
+                "claim_record"
+              ],
+              "key": "exclusion_wording",
+              "label": "Exclusion wording",
+              "required": false
+            },
+            {
+              "attestation_required": false,
+              "attester_roles": [
+                "claims_adjuster",
+                "claims_manager",
+                "underwriter"
+              ],
+              "comparison": "date",
+              "description": "",
+              "evidence_kinds": [
+                "case_document",
+                "claim_record"
+              ],
+              "key": "loss_date",
+              "label": "Loss or incident date",
+              "required": false
+            },
+            {
+              "attestation_required": false,
+              "attester_roles": [
+                "underwriter",
+                "claims_manager",
+                "chair"
+              ],
+              "comparison": "text",
+              "description": "",
+              "evidence_kinds": [
+                "case_document",
+                "policy",
+                "claim_record"
+              ],
+              "key": "policy_number",
+              "label": "Policy number",
+              "required": true
+            },
+            {
+              "attestation_required": false,
+              "attester_roles": [
+                "claims_adjuster",
+                "claims_manager",
+                "underwriter"
+              ],
+              "comparison": "number",
+              "description": "",
+              "evidence_kinds": [
+                "case_document",
+                "claim_record"
+              ],
+              "key": "reserve_amount",
+              "label": "Reserve amount",
+              "required": false
+            }
+          ],
+          "require_attestation": false,
+          "source_mappings": [
+            {
+              "fields": {
+                "coverage_type": "policy.coverage_type",
+                "exclusion_wording": "policy.exclusion",
+                "loss_date": "claim.loss_date",
+                "policy_number": "policy.number",
+                "reserve_amount": "claim.reserve"
+              },
+              "label": "Claims extract",
+              "name": "claims_extract"
+            }
+          ]
+        },
+        "schema_hash": "152f5530e75eba33b7332da1816a4016751ccf12dac0fd89438620bb22f07803",
+        "schema_version": "evidence_reconciliation.v1",
+        "state_hash": "1b868d49f5765204b92ec1d905b96b5a7a6d1d967c789edf12dd611912fa077a"
+      },
+      "human_decision": {
+        "approval_type": "rejected",
+        "content": {
+          "article_22_human_oversight": {
+            "oversight_basis": "Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.",
+            "recommendation_disposition": "rejected",
+            "reviewer_actor_id": "uw-public-0042"
+          },
+          "authority_basis": "Delegated underwriting authority DA-2026",
+          "decision_details": {
+            "article_22_human_oversight": {
+              "oversight_basis": "Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.",
+              "recommendation_disposition": "rejected",
+              "reviewer_actor_id": "uw-public-0042"
+            },
+            "authority_basis": "Delegated underwriting authority DA-2026",
+            "class": "D&O",
+            "currency": "GBP",
+            "grounds": "Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026.",
+            "line_bound": null,
+            "line_proposed": 3000000,
+            "outcome": "referred",
+            "plan": "Refer to the senior underwriting committee; do not bind.",
+            "recommendation": "Refer to the senior underwriting committee; do not bind.",
+            "rule_version": "DA-2026",
+            "territory": "UK",
+            "treatment_intent": "referred"
+          },
+          "evidence_refs": [
+            "E4"
+          ],
+          "evidence_refs_reason": "The referral rests on E4, the public-filings extract the AI never saw.",
+          "grounds": "Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026.",
+          "plan": "Refer to the senior underwriting committee; do not bind.",
+          "recommendation": "Refer to the senior underwriting committee; do not bind.",
+          "rule_version": "DA-2026"
+        },
+        "decided_at": "2026-11-20T14:36:00+00:00",
+        "decision_owner_actor_id": "uw-public-0042"
+      },
+      "human_deliberation": {
+        "alternatives": [],
+        "caucus_manifest": [],
+        "dissent": [],
+        "follow_up": [],
+        "negotiation": [],
+        "participants": [
+          {
+            "actor_id": "uw-public-0042",
+            "actor_type": "human",
+            "joined_at": "2026-11-20T09:58:00+00:00",
+            "name": "Example Underwriter uw-public-0042",
+            "role": "underwriter",
+            "role_in_session": "chair"
+          }
+        ],
+        "participants_hash": "99ef1918382d6214f75487fc5e5c01add8641b8d8326dc84be3a6286104d2ded",
+        "proposals": [],
+        "rationale": "Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026. Refer to the syndicate; do not bind.",
+        "transcript_artifact_id": "transcript-000000000000",
+        "transcript_hash": "68d1018065f723db98af8dd27e821082f36461418bee14987008144f05fff613"
+      },
+      "insurance": {
+        "authority_basis": "Delegated underwriting authority DA-2026",
+        "coverage_details": {
+          "class": "D&O",
+          "currency": "GBP",
+          "line_bound": null,
+          "line_proposed": 3000000,
+          "territory": "UK"
+        },
+        "decision_type": "underwriting",
+        "grounds": "Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026.",
+        "human_oversight": {
+          "oversight_basis": "Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.",
+          "recommendation_disposition": "rejected",
+          "reviewer_actor_id": "uw-public-0042"
+        },
+        "not_claimed": [
+          "That the premium, coverage or claim outcome was correct or fair.",
+          "That the decision satisfies GDPR Article 22 or any regulatory obligation.",
+          "That a rule version was applied at runtime beyond what is recorded here.",
+          "That an external regulator has accredited this system."
+        ],
+        "pack": "insurance",
+        "rule_version": "DA-2026",
+        "schema_version": "insurance.v1"
+      },
+      "knowledge_state": {
+        "captured_at": "2026-11-20T10:05:00+00:00",
+        "completeness_attestation": {
+          "declared_universe_hash": "995c90e6e8550e0d40b32edc70151c03b8a13e369c6ca4a75466fa05600fa178",
+          "schema_version": "completeness_attestation.v1",
+          "sequence": [
+            "case_documents"
+          ],
+          "source": "deterministic_rule",
+          "terminal_marker": "end_of_underwriting_evidence"
+        },
+        "declared_universe": {
+          "available_count": 4,
+          "case_entries_available": 3,
+          "case_entries_excluded": 1,
+          "knowledge_adequacy_basis": "retrieved_count / available_count",
+          "regulatory_sources_count": 4,
+          "retrieved_count": 3,
+          "sources": [
+            {
+              "id": "SOLVENCY-II",
+              "kind": "regulation",
+              "title": "Solvency II supervisory framework",
+              "version": "current"
+            },
+            {
+              "id": "LOCAL-CONDUCT-RULES",
+              "kind": "regulation",
+              "title": "Local insurance conduct and underwriting governance rules",
+              "version": "current"
+            },
+            {
+              "id": "AI-GOVERNANCE-PRINCIPLES",
+              "kind": "guideline",
+              "title": "AI governance and human-oversight principles for insurance",
+              "version": "2026"
+            },
+            {
+              "id": "DA-2026",
+              "kind": "policy",
+              "title": "Delegated underwriting authority DA-2026",
+              "version": "2026"
+            }
+          ]
+        },
+        "entries": [
+          {
+            "authority": "grounding",
+            "availability": "available",
+            "content_hash": "c1a973a9c4dabf45eb2b45330db0b3b766fcf3f72ae409b92355e66ec9b04195",
+            "id": "E1",
+            "kind": "case_document",
+            "metadata": {
+              "attached_at": "2026-11-20T10:05:00+00:00",
+              "attached_by": "uw-public-0042",
+              "authority": "grounding",
+              "case_id": "case-000000000000",
+              "document_id": "5621dfa4-0357-602d-7cd1-66bec484d79d",
+              "filename": "submission-pack.txt",
+              "id": "doc-5621dfa4-0357-602d-7cd1-66bec484d79d",
+              "status": "processed"
+            },
+            "source": "case_documents",
+            "version": ""
+          },
+          {
+            "authority": "contextual",
+            "availability": "available",
+            "content_hash": "7473fa8529d493aa0f926f185c8f78d5117e8a1bce26fb9133242ae189b5106e",
+            "id": "E2",
+            "kind": "case_document",
+            "metadata": {
+              "attached_at": "2026-11-20T10:05:00+00:00",
+              "attached_by": "uw-public-0042",
+              "authority": "contextual",
+              "case_id": "case-000000000000",
+              "document_id": "7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8",
+              "filename": "ai-governance-questionnaire.txt",
+              "id": "doc-7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8",
+              "status": "processed"
+            },
+            "source": "case_documents",
+            "version": ""
+          },
+          {
+            "authority": "binding",
+            "availability": "available",
+            "content_hash": "025a8ff0b23c323f8f3ad86d5d0ca437d8d2c964c373314c80c4df5800f8c4f9",
+            "id": "E3",
+            "kind": "policy",
+            "metadata": {
+              "attached_at": "2026-11-20T10:05:00+00:00",
+              "attached_by": "uw-public-0042",
+              "authority": "binding",
+              "case_id": "case-000000000000",
+              "document_id": "834342d9-6332-1a33-7207-6401e284ac25",
+              "filename": "delegated-authority-terms-DA-2026.txt",
+              "id": "doc-834342d9-6332-1a33-7207-6401e284ac25",
+              "status": "processed"
+            },
+            "source": "case_documents",
+            "version": ""
+          },
+          {
+            "authority": "grounding",
+            "availability": "retrieved_but_excluded",
+            "content_hash": "fb6168f9e95cf059664d02307027e2720e49a2b0d5b2ab7232a462146eae3e76",
+            "id": "E4",
+            "kind": "case_document",
+            "metadata": {
+              "attached_at": "2026-11-20T10:05:00+00:00",
+              "attached_by": "uw-public-0042",
+              "authority": "grounding",
+              "case_id": "case-000000000000",
+              "document_id": "078148ed-a1a0-2bcd-6ca6-1348a3706138",
+              "exclusion_reason": "Retrieved after the AI recommendation; contained a regulatory inquiry the submission did not mention. Not placed in the AI's context.",
+              "filename": "public-regulatory-notice.txt",
+              "id": "doc-078148ed-a1a0-2bcd-6ca6-1348a3706138",
+              "status": "processed"
+            },
+            "source": "case_documents",
+            "version": ""
+          }
+        ],
+        "snapshot_hash": "37d4b7951ab801759b89cf84474b9edd51f61772e5e4000caee031d8a0b07e00"
+      },
+      "metadata": {
+        "artifact_type": "decision_record",
+        "decision_key": null,
+        "decision_type": null,
+        "domain": "insurance",
+        "floor_source": "primary",
+        "id": "insurance",
+        "name": "insurance",
+        "note": "Underwriting referral fixture",
+        "pack": "insurance",
+        "pack_hash": "5311fbd3adf98cb03e35294b62ec23b9617c1ef073823b9ed1bfd3ea7f364c6d",
+        "pack_legal_bases": {
+          "insurance": "Policy application and underwriting authority"
+        },
+        "packs": [
+          "insurance"
+        ],
+        "purpose": "payer",
+        "subject_type": "subject",
+        "version": "1.4.1"
+      },
+      "pre_ai_assessment": {
+        "assessed_at": "2026-11-20T09:58:00+00:00",
+        "plan_structured": {
+          "checks": [
+            "litigation history",
+            "regulatory inquiries"
+          ],
+          "initial_view": "refer"
+        },
+        "plan_text": "Needs senior review before quoting. Check litigation history and regulatory inquiries.",
+        "recorded_by_actor_id": "uw-public-0042",
+        "schema_version": "pre_ai_assessment.v1"
+      },
+      "pre_ai_commitment": {
+        "committed_at": "2026-11-20T09:58:00+00:00",
+        "committed_by_actor_id": "uw-public-0042",
+        "metadata": {
+          "canonicalization": "sorted-keys-compact",
+          "plan_hash": "261a636bbdeadd203d62059103e1010c285d250c83633c643141484ad8940bd7",
+          "plan_structured": {
+            "checks": [
+              "litigation history",
+              "regulatory inquiries"
+            ],
+            "initial_view": "refer"
+          },
+          "unstructured_plan_acknowledged": false
+        },
+        "plan_hash": "261a636bbdeadd203d62059103e1010c285d250c83633c643141484ad8940bd7",
+        "schema_version": "pre_ai_commitment.v1"
+      },
+      "schema_version": "cdo.v2",
+      "signature_requirements": {
+        "actor_id": "uw-public-0042",
+        "algorithm": "ed25519",
+        "attestation_claim": "chair_signed",
+        "context": null,
+        "key_bundle_sha256": "b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543",
+        "key_id": "00000000-0000-0000-0000-00000000232a",
+        "param_set": "ed25519",
+        "policy_archive_countersignature": "off",
+        "policy_mode": "classical",
+        "policy_require_anchor": false,
+        "policy_require_both": false,
+        "policy_suites": [
+          "ed25519"
+        ],
+        "policy_updated_at": null,
+        "policy_version": "2026-12-13",
+        "prehash": "sha256",
+        "public_key_sha256": "b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543",
+        "schema_version": "signature_requirements.v2",
+        "signed_message": "cdo_hash",
+        "suite": "ed25519"
+      },
+      "verifier_requirements": {
+        "ai_policies_required": true,
+        "attribution_required": false,
+        "correspondence_send_controls_required": false,
+        "decision_links_required": false,
+        "mandate_required": true,
+        "pre_ai_plan_required": true,
+        "recipient_policy_required": false,
+        "required_information_completeness_introduced_version": null,
+        "required_information_completeness_required": false,
+        "transcript_required": false
+      },
+      "version_chain": {
+        "amendment_reason": null,
+        "prior_cdo_hash": null,
+        "signed_at": "2026-11-20T14:37:00+00:00",
+        "version": 1
+      }
+    },
+    "payload_canonical": "{\"actions\":[],\"ai_provenance\":{\"edges\":[],\"graph_hash\":\"abe29f2115692e771a8e9678c384eaacea5d938ef1cc54460404bebe4719e172\",\"nodes\":[{\"generated_at\":\"2026-11-20T10:12:00+00:00\",\"invoked_at\":\"2026-11-20T10:12:00+00:00\",\"kind\":\"generative_model\",\"model\":\"qwen2.5:1.5b\",\"model_version\":\"1.5b\",\"node_id\":\"gen-001\",\"output_hash\":\"daf7877f4cac3e14c347ff31d51085696bfb81829da122213a528726ad7c6916\",\"prompt_hash\":\"f66573fbf7e6a72d65e21b98b24201babdb6e04b70538a5b1edccee0c8d525c0\",\"provider\":\"ollama\"}]},\"ai_recommendation\":{\"confidence\":0.7,\"content\":\"Bind at standard terms, line GBP 3,000,000.\",\"domain\":\"insurance\",\"line\":3000000,\"model_fingerprint\":{\"attestation_level\":\"provider_checkpoint_id\",\"digest_pin\":\"unpinned\",\"expected_digest\":null,\"model_id\":\"qwen2.5:1.5b\",\"provider\":\"ollama\",\"provider_checkpoint_id\":\"qwen2.5:1.5b\",\"resolved_at\":\"2026-11-20T10:12:00+00:00\",\"weights_digest\":null},\"pack_id\":\"insurance\",\"policies\":[{\"action\":\"refer\",\"name\":\"Referral on regulatory inquiry\",\"policy_id\":\"DA-2026-referral\",\"reasoning\":\"Rule considered. No regulatory_inquiry signal in the AI's context; policy not triggered. Recommend bind.\",\"severity\":\"high\",\"trigger_signal\":\"regulatory_inquiry\",\"trigger_signal_present\":false,\"triggered\":false}],\"produced_at\":\"2026-11-20T10:12:00+00:00\",\"response\":\"Bind at standard terms, line GBP 3,000,000.\",\"signals\":[{\"name\":\"standard_terms\",\"value\":true},{\"name\":\"line_within_appetite\",\"value\":true}]},\"attribution\":{\"authority\":{\"capability\":\"write\",\"checked_at\":\"2026-11-20T14:36:00+00:00\",\"constraints\":{\"currency\":\"GBP\",\"max_line\":5000000,\"referral_triggers\":[\"regulatory inquiry\"]},\"delegable\":false,\"delegated_from\":null,\"grant_id\":\"grant-public-insurance-0001\",\"granted_by\":null,\"mandate\":{\"algorithm\":\"Ed25519\",\"key_id\":\"1a5ad923d9b1f62a\",\"payload\":{\"capability\":\"write\",\"constraints\":{\"currency\":\"GBP\",\"max_line\":5000000,\"referral_triggers\":[\"regulatory inquiry\"]},\"delegable\":false,\"delegated_from\":null,\"environment_id\":\"env-insurance-public-kit-001\",\"grant_id\":\"grant-public-insurance-0001\",\"granted_by\":\"Example Specialty Insurer Managing Agency\",\"issued_at\":\"2026-01-01T00:00:00+00:00\",\"mandate_id\":\"mandate-0000000000000000\",\"operator_id\":null,\"policy_version\":\"platform.v1\",\"principal_id\":\"uw-public-0042\",\"purpose\":\"Insurance underwriting decision under delegated authority DA-2026\",\"schema_version\":\"mandate.v1\",\"scope\":{\"class\":\"D&O\",\"currency\":\"GBP\",\"max_line\":5000000,\"referral_triggers\":[\"regulatory inquiry\"],\"territory\":\"UK\"},\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"payload_hash\":\"dc543ba580cf3a47e90861875c8ba4c5bfa9c665df63ad6ddb87dbbfa4f45642\",\"schema_version\":\"agent-mandate.v1\",\"signature\":\"ed25519:BdMZOT8SSxnMPPPZMRAg4KuZ820vu9NUpMwGtp2SyXAhFM9U/WWQ4mkAuZxeCyB/uePMv318pNEkKudo+AUkCg==\",\"signer_public_key\":\"d2GlskeLUsvOEvZzfkwL/jGU/5v4tbuVUUOgoIHQXZ8=\"},\"mandate_hash\":\"bce1189305f605b2edd994b9f9bcadbb61f88bf30ee0ff24de25a436f91a2593\",\"mandate_id\":\"mandate-0000000000000000\",\"mandate_valid_from\":\"2026-01-01T00:00:00+00:00\",\"mandate_valid_until\":\"2026-12-31T23:59:59+00:00\",\"operator_id\":null,\"principal_id\":\"uw-public-0042\",\"purpose\":\"Insurance underwriting decision under delegated authority DA-2026\",\"revoked_at\":null,\"scope\":{\"class\":\"D&O\",\"currency\":\"GBP\",\"max_line\":5000000,\"referral_triggers\":[\"regulatory inquiry\"],\"territory\":\"UK\"},\"status\":\"recorded\",\"valid_from\":\"2026-01-01T00:00:00+00:00\",\"valid_until\":\"2026-12-31T23:59:59+00:00\"},\"case_authorization\":{\"authorized_packs\":[\"insurance\"],\"case_id\":\"case-000000000000\",\"case_type\":\"underwriting\",\"complete\":true,\"snapshot_at\":\"2026-11-20T14:37:00+00:00\"},\"errors\":[],\"incomplete\":false,\"mismatch\":{\"detected\":false,\"unauthorized_packs\":[]},\"packs\":[{\"authorized_by_case\":true,\"pack_hash\":null,\"pack_id\":\"insurance\",\"role\":\"primary\",\"version\":\"1.4.1\"}],\"schema_version\":\"attribution.v1\"},\"consent\":{\"authority_ref_kind\":\"authorization\",\"authorized_purposes\":[\"payer\"],\"consenter_id\":null,\"consenter_role\":null,\"legal_basis\":\"Policy application and underwriting authority\",\"manager_uri\":null,\"period\":null,\"policy_rule\":\"insurance\",\"ref_hash\":null,\"ref_id\":null,\"ref_kind\":\"pack_basis\",\"scope\":\"underwriting\",\"status_at_decision\":\"active\",\"subject_id\":\"POL-2026-4471\"},\"decision_chain\":{\"chain_id\":\"29f7c50f085f3226716312f0d1d9cc637c00a61120c930953a3f48ffd3b089fd\",\"chain_key\":{\"case_id\":\"case-000000000000\",\"environment_id\":\"env-insurance-public-kit-001\"},\"prior_cdo_hash\":null,\"relation\":null,\"schema\":{\"chain_key\":[\"environment_id\",\"case_id\"],\"relations\":[\"follows\",\"reconsiders\"],\"require_prior\":false},\"sequence\":1},\"decision_plan\":{\"article_22_human_oversight\":{\"oversight_basis\":\"Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.\",\"recommendation_disposition\":\"rejected\",\"reviewer_actor_id\":\"uw-public-0042\"},\"coverage_details\":{\"class\":\"D&O\",\"currency\":\"GBP\",\"line_bound\":null,\"line_proposed\":3000000,\"territory\":\"UK\"}},\"environment\":{\"environment_id\":\"env-insurance-public-kit-001\",\"parent_environment_id\":null,\"tenant_name\":\"Insurance Challenge Kit\",\"tenant_type\":\"standard\"},\"evidence_reconciliation\":{\"adjudications\":[],\"attestation\":null,\"claims\":[],\"conflicts\":[],\"fields\":[{\"adjudication_id\":null,\"attestation_actor_ids\":[],\"attestation_count\":0,\"attestation_required\":false,\"attestation_satisfied\":false,\"claim_count\":0,\"comparison\":\"text\",\"conflict_id\":null,\"description\":\"\",\"distinct_values\":[],\"key\":\"coverage_type\",\"label\":\"Coverage type\",\"required\":false,\"state\":\"missing\",\"value\":null},{\"adjudication_id\":null,\"attestation_actor_ids\":[],\"attestation_count\":0,\"attestation_required\":false,\"attestation_satisfied\":false,\"claim_count\":0,\"comparison\":\"text\",\"conflict_id\":null,\"description\":\"\",\"distinct_values\":[],\"key\":\"exclusion_wording\",\"label\":\"Exclusion wording\",\"required\":false,\"state\":\"missing\",\"value\":null},{\"adjudication_id\":null,\"attestation_actor_ids\":[],\"attestation_count\":0,\"attestation_required\":false,\"attestation_satisfied\":false,\"claim_count\":0,\"comparison\":\"date\",\"conflict_id\":null,\"description\":\"\",\"distinct_values\":[],\"key\":\"loss_date\",\"label\":\"Loss or incident date\",\"required\":false,\"state\":\"missing\",\"value\":null},{\"adjudication_id\":null,\"attestation_actor_ids\":[],\"attestation_count\":0,\"attestation_required\":false,\"attestation_satisfied\":false,\"claim_count\":0,\"comparison\":\"text\",\"conflict_id\":null,\"description\":\"\",\"distinct_values\":[],\"key\":\"policy_number\",\"label\":\"Policy number\",\"required\":true,\"state\":\"missing\",\"value\":null},{\"adjudication_id\":null,\"attestation_actor_ids\":[],\"attestation_count\":0,\"attestation_required\":false,\"attestation_satisfied\":false,\"claim_count\":0,\"comparison\":\"number\",\"conflict_id\":null,\"description\":\"\",\"distinct_values\":[],\"key\":\"reserve_amount\",\"label\":\"Reserve amount\",\"required\":false,\"state\":\"missing\",\"value\":null}],\"pack_id\":\"insurance\",\"readiness\":{\"conflict_count\":0,\"declared_fields\":5,\"flagged_fields\":[],\"has_missing_attestations\":false,\"has_open_conflicts\":false,\"has_required_gaps\":true,\"missing_attestations\":[],\"missing_required\":[\"policy_number\"],\"open_conflicts\":0,\"present_fields\":0,\"resolved_conflicts\":0,\"resolved_fields\":[],\"statement\":\"Relative to the pack-declared fields and recorded claims only; not a completeness or correctness claim about the underlying record.\",\"status\":\"gaps_open\",\"uncertain_fields\":[]},\"schema\":{\"fields\":[{\"attestation_required\":false,\"attester_roles\":[\"underwriter\",\"claims_manager\",\"chair\"],\"comparison\":\"text\",\"description\":\"\",\"evidence_kinds\":[\"case_document\",\"policy\",\"claim_record\"],\"key\":\"coverage_type\",\"label\":\"Coverage type\",\"required\":false},{\"attestation_required\":false,\"attester_roles\":[\"claims_manager\",\"underwriter\",\"compliance_officer\"],\"comparison\":\"text\",\"description\":\"\",\"evidence_kinds\":[\"case_document\",\"policy\",\"claim_record\"],\"key\":\"exclusion_wording\",\"label\":\"Exclusion wording\",\"required\":false},{\"attestation_required\":false,\"attester_roles\":[\"claims_adjuster\",\"claims_manager\",\"underwriter\"],\"comparison\":\"date\",\"description\":\"\",\"evidence_kinds\":[\"case_document\",\"claim_record\"],\"key\":\"loss_date\",\"label\":\"Loss or incident date\",\"required\":false},{\"attestation_required\":false,\"attester_roles\":[\"underwriter\",\"claims_manager\",\"chair\"],\"comparison\":\"text\",\"description\":\"\",\"evidence_kinds\":[\"case_document\",\"policy\",\"claim_record\"],\"key\":\"policy_number\",\"label\":\"Policy number\",\"required\":true},{\"attestation_required\":false,\"attester_roles\":[\"claims_adjuster\",\"claims_manager\",\"underwriter\"],\"comparison\":\"number\",\"description\":\"\",\"evidence_kinds\":[\"case_document\",\"claim_record\"],\"key\":\"reserve_amount\",\"label\":\"Reserve amount\",\"required\":false}],\"require_attestation\":false,\"source_mappings\":[{\"fields\":{\"coverage_type\":\"policy.coverage_type\",\"exclusion_wording\":\"policy.exclusion\",\"loss_date\":\"claim.loss_date\",\"policy_number\":\"policy.number\",\"reserve_amount\":\"claim.reserve\"},\"label\":\"Claims extract\",\"name\":\"claims_extract\"}]},\"schema_hash\":\"152f5530e75eba33b7332da1816a4016751ccf12dac0fd89438620bb22f07803\",\"schema_version\":\"evidence_reconciliation.v1\",\"state_hash\":\"1b868d49f5765204b92ec1d905b96b5a7a6d1d967c789edf12dd611912fa077a\"},\"human_decision\":{\"approval_type\":\"rejected\",\"content\":{\"article_22_human_oversight\":{\"oversight_basis\":\"Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.\",\"recommendation_disposition\":\"rejected\",\"reviewer_actor_id\":\"uw-public-0042\"},\"authority_basis\":\"Delegated underwriting authority DA-2026\",\"decision_details\":{\"article_22_human_oversight\":{\"oversight_basis\":\"Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.\",\"recommendation_disposition\":\"rejected\",\"reviewer_actor_id\":\"uw-public-0042\"},\"authority_basis\":\"Delegated underwriting authority DA-2026\",\"class\":\"D&O\",\"currency\":\"GBP\",\"grounds\":\"Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026.\",\"line_bound\":null,\"line_proposed\":3000000,\"outcome\":\"referred\",\"plan\":\"Refer to the senior underwriting committee; do not bind.\",\"recommendation\":\"Refer to the senior underwriting committee; do not bind.\",\"rule_version\":\"DA-2026\",\"territory\":\"UK\",\"treatment_intent\":\"referred\"},\"evidence_refs\":[\"E4\"],\"evidence_refs_reason\":\"The referral rests on E4, the public-filings extract the AI never saw.\",\"grounds\":\"Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026.\",\"plan\":\"Refer to the senior underwriting committee; do not bind.\",\"recommendation\":\"Refer to the senior underwriting committee; do not bind.\",\"rule_version\":\"DA-2026\"},\"decided_at\":\"2026-11-20T14:36:00+00:00\",\"decision_owner_actor_id\":\"uw-public-0042\"},\"human_deliberation\":{\"alternatives\":[],\"caucus_manifest\":[],\"dissent\":[],\"follow_up\":[],\"negotiation\":[],\"participants\":[{\"actor_id\":\"uw-public-0042\",\"actor_type\":\"human\",\"joined_at\":\"2026-11-20T09:58:00+00:00\",\"name\":\"Example Underwriter uw-public-0042\",\"role\":\"underwriter\",\"role_in_session\":\"chair\"}],\"participants_hash\":\"99ef1918382d6214f75487fc5e5c01add8641b8d8326dc84be3a6286104d2ded\",\"proposals\":[],\"rationale\":\"Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026. Refer to the syndicate; do not bind.\",\"transcript_artifact_id\":\"transcript-000000000000\",\"transcript_hash\":\"68d1018065f723db98af8dd27e821082f36461418bee14987008144f05fff613\"},\"insurance\":{\"authority_basis\":\"Delegated underwriting authority DA-2026\",\"coverage_details\":{\"class\":\"D&O\",\"currency\":\"GBP\",\"line_bound\":null,\"line_proposed\":3000000,\"territory\":\"UK\"},\"decision_type\":\"underwriting\",\"grounds\":\"Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026.\",\"human_oversight\":{\"oversight_basis\":\"Underwriter identified a regulatory inquiry the AI did not have and referred under delegated authority DA-2026.\",\"recommendation_disposition\":\"rejected\",\"reviewer_actor_id\":\"uw-public-0042\"},\"not_claimed\":[\"That the premium, coverage or claim outcome was correct or fair.\",\"That the decision satisfies GDPR Article 22 or any regulatory obligation.\",\"That a rule version was applied at runtime beyond what is recorded here.\",\"That an external regulator has accredited this system.\"],\"pack\":\"insurance\",\"rule_version\":\"DA-2026\",\"schema_version\":\"insurance.v1\"},\"knowledge_state\":{\"captured_at\":\"2026-11-20T10:05:00+00:00\",\"completeness_attestation\":{\"declared_universe_hash\":\"995c90e6e8550e0d40b32edc70151c03b8a13e369c6ca4a75466fa05600fa178\",\"schema_version\":\"completeness_attestation.v1\",\"sequence\":[\"case_documents\"],\"source\":\"deterministic_rule\",\"terminal_marker\":\"end_of_underwriting_evidence\"},\"declared_universe\":{\"available_count\":4,\"case_entries_available\":3,\"case_entries_excluded\":1,\"knowledge_adequacy_basis\":\"retrieved_count / available_count\",\"regulatory_sources_count\":4,\"retrieved_count\":3,\"sources\":[{\"id\":\"SOLVENCY-II\",\"kind\":\"regulation\",\"title\":\"Solvency II supervisory framework\",\"version\":\"current\"},{\"id\":\"LOCAL-CONDUCT-RULES\",\"kind\":\"regulation\",\"title\":\"Local insurance conduct and underwriting governance rules\",\"version\":\"current\"},{\"id\":\"AI-GOVERNANCE-PRINCIPLES\",\"kind\":\"guideline\",\"title\":\"AI governance and human-oversight principles for insurance\",\"version\":\"2026\"},{\"id\":\"DA-2026\",\"kind\":\"policy\",\"title\":\"Delegated underwriting authority DA-2026\",\"version\":\"2026\"}]},\"entries\":[{\"authority\":\"grounding\",\"availability\":\"available\",\"content_hash\":\"c1a973a9c4dabf45eb2b45330db0b3b766fcf3f72ae409b92355e66ec9b04195\",\"id\":\"E1\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"uw-public-0042\",\"authority\":\"grounding\",\"case_id\":\"case-000000000000\",\"document_id\":\"5621dfa4-0357-602d-7cd1-66bec484d79d\",\"filename\":\"submission-pack.txt\",\"id\":\"doc-5621dfa4-0357-602d-7cd1-66bec484d79d\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"contextual\",\"availability\":\"available\",\"content_hash\":\"7473fa8529d493aa0f926f185c8f78d5117e8a1bce26fb9133242ae189b5106e\",\"id\":\"E2\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"uw-public-0042\",\"authority\":\"contextual\",\"case_id\":\"case-000000000000\",\"document_id\":\"7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8\",\"filename\":\"ai-governance-questionnaire.txt\",\"id\":\"doc-7afbbcce-5931-ad25-b78e-4dfdc9a0dbd8\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"binding\",\"availability\":\"available\",\"content_hash\":\"025a8ff0b23c323f8f3ad86d5d0ca437d8d2c964c373314c80c4df5800f8c4f9\",\"id\":\"E3\",\"kind\":\"policy\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"uw-public-0042\",\"authority\":\"binding\",\"case_id\":\"case-000000000000\",\"document_id\":\"834342d9-6332-1a33-7207-6401e284ac25\",\"filename\":\"delegated-authority-terms-DA-2026.txt\",\"id\":\"doc-834342d9-6332-1a33-7207-6401e284ac25\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"},{\"authority\":\"grounding\",\"availability\":\"retrieved_but_excluded\",\"content_hash\":\"fb6168f9e95cf059664d02307027e2720e49a2b0d5b2ab7232a462146eae3e76\",\"id\":\"E4\",\"kind\":\"case_document\",\"metadata\":{\"attached_at\":\"2026-11-20T10:05:00+00:00\",\"attached_by\":\"uw-public-0042\",\"authority\":\"grounding\",\"case_id\":\"case-000000000000\",\"document_id\":\"078148ed-a1a0-2bcd-6ca6-1348a3706138\",\"exclusion_reason\":\"Retrieved after the AI recommendation; contained a regulatory inquiry the submission did not mention. Not placed in the AI's context.\",\"filename\":\"public-regulatory-notice.txt\",\"id\":\"doc-078148ed-a1a0-2bcd-6ca6-1348a3706138\",\"status\":\"processed\"},\"source\":\"case_documents\",\"version\":\"\"}],\"snapshot_hash\":\"37d4b7951ab801759b89cf84474b9edd51f61772e5e4000caee031d8a0b07e00\"},\"metadata\":{\"artifact_type\":\"decision_record\",\"decision_key\":null,\"decision_type\":null,\"domain\":\"insurance\",\"floor_source\":\"primary\",\"id\":\"insurance\",\"name\":\"insurance\",\"note\":\"Underwriting referral fixture\",\"pack\":\"insurance\",\"pack_hash\":\"5311fbd3adf98cb03e35294b62ec23b9617c1ef073823b9ed1bfd3ea7f364c6d\",\"pack_legal_bases\":{\"insurance\":\"Policy application and underwriting authority\"},\"packs\":[\"insurance\"],\"purpose\":\"payer\",\"subject_type\":\"subject\",\"version\":\"1.4.1\"},\"pre_ai_assessment\":{\"assessed_at\":\"2026-11-20T09:58:00+00:00\",\"plan_structured\":{\"checks\":[\"litigation history\",\"regulatory inquiries\"],\"initial_view\":\"refer\"},\"plan_text\":\"Needs senior review before quoting. Check litigation history and regulatory inquiries.\",\"recorded_by_actor_id\":\"uw-public-0042\",\"schema_version\":\"pre_ai_assessment.v1\"},\"pre_ai_commitment\":{\"committed_at\":\"2026-11-20T09:58:00+00:00\",\"committed_by_actor_id\":\"uw-public-0042\",\"metadata\":{\"canonicalization\":\"sorted-keys-compact\",\"plan_hash\":\"261a636bbdeadd203d62059103e1010c285d250c83633c643141484ad8940bd7\",\"plan_structured\":{\"checks\":[\"litigation history\",\"regulatory inquiries\"],\"initial_view\":\"refer\"},\"unstructured_plan_acknowledged\":false},\"plan_hash\":\"261a636bbdeadd203d62059103e1010c285d250c83633c643141484ad8940bd7\",\"schema_version\":\"pre_ai_commitment.v1\"},\"schema_version\":\"cdo.v2\",\"signature_requirements\":{\"actor_id\":\"uw-public-0042\",\"algorithm\":\"ed25519\",\"attestation_claim\":\"chair_signed\",\"context\":null,\"key_bundle_sha256\":\"b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543\",\"key_id\":\"00000000-0000-0000-0000-00000000232a\",\"param_set\":\"ed25519\",\"policy_archive_countersignature\":\"off\",\"policy_mode\":\"classical\",\"policy_require_anchor\":false,\"policy_require_both\":false,\"policy_suites\":[\"ed25519\"],\"policy_updated_at\":null,\"policy_version\":\"2026-12-13\",\"prehash\":\"sha256\",\"public_key_sha256\":\"b2f96f4a1dbe4b3c81318e35ea0644ea4a4917cec985fcc2431e4baccd010543\",\"schema_version\":\"signature_requirements.v2\",\"signed_message\":\"cdo_hash\",\"suite\":\"ed25519\"},\"verifier_requirements\":{\"ai_policies_required\":true,\"attribution_required\":false,\"correspondence_send_controls_required\":false,\"decision_links_required\":false,\"mandate_required\":true,\"pre_ai_plan_required\":true,\"recipient_policy_required\":false,\"required_information_completeness_introduced_version\":null,\"required_information_completeness_required\":false,\"transcript_required\":false},\"version_chain\":{\"amendment_reason\":null,\"prior_cdo_hash\":null,\"signed_at\":\"2026-11-20T14:37:00+00:00\",\"version\":1}}",
+    "payload_canonicalization": "sorted-keys-compact-rfc8785-subset"
+  },
+  "schema_version": "cdr.v1",
+  "system_receipt": {
+    "algorithm": "Ed25519",
+    "body": {
+      "action": {
+        "input_hash": "72731209b00edc109e1ea51b81cf956a2c78cbb6506ecbabb26b6e4db2bf1394",
+        "type": "governance_deliberation"
+      },
+      "context": {
+        "actor_id_hash": "7158bf16d6a0ca835e1193e06b2db4a0390a4fe7f162b7547b41b0ed4edb625a",
+        "actor_type": "deliberation_chair",
+        "policy_id": "insurance",
+        "timestamp": "2026-11-20T14:37:00+00:00"
+      },
+      "decision": {
+        "confidence": 1.0,
+        "verdict": "attested"
+      },
+      "evidence": {
+        "aibom_hash": "b10c8e8887f5b60fbee97defab84906ebc85429d856e184474a8fa6f5de23fd5",
+        "artifact_hash": "72731209b00edc109e1ea51b81cf956a2c78cbb6506ecbabb26b6e4db2bf1394",
+        "artifact_id": "artifact-000000000000",
+        "consent_projection": {
+          "authorized_floors": {
+            "insurance": "Policy application and underwriting authority"
+          },
+          "authorized_purposes": [
+            "payer"
+          ],
+          "decision_purpose": "payer",
+          "legal_basis": "Policy application and underwriting authority",
+          "policy_rule": "insurance",
+          "ref_kind": "pack_basis",
+          "schema_version": "consent_projection.v1",
+          "scope": "underwriting",
+          "status_at_decision": "active"
+        }
+      },
+      "extensions": {
+        "actor_id": "uw-public-0042",
+        "artifact_id": "artifact-000000000000",
+        "audio_manifest_hash": null,
+        "case_id": "case-000000000000",
+        "environment_id": "env-insurance-public-kit-001",
+        "key_id": "00000000-0000-0000-0000-00000000232a",
+        "metadata": {
+          "completeness_attestation_hash": "67a42a992e09af7137067432a0735b2a313f741847fc0ab50835c4a8293300ab",
+          "dqi_snapshot_hash": "b95f0fb47f506a121a67cad5159a9a01aef817e546973d03ad0c079709fa12cf",
+          "mandate_hash": "bce1189305f605b2edd994b9f9bcadbb61f88bf30ee0ff24de25a436f91a2593",
+          "mandate_id": "mandate-0000000000000000",
+          "signed_by_chair": true
+        },
+        "policy_id": "insurance",
+        "session_id": "insurance-public-uw-4471",
+        "subject_id": "POL-2026-4471",
+        "trace_id": "00000000-0000-0000-0000-000000000005",
+        "transcript_hash": "68d1018065f723db98af8dd27e821082f36461418bee14987008144f05fff613"
+      },
+      "proof": {
+        "algorithm": "Ed25519",
+        "canonical_hash": "15b2d07432425baf0db75e2e6f9b6b9aef840b30ab8af55e0484f5ec9a81de92",
+        "merkle_root": "79b1ff9d9e898b29a3e1f244d79695f592cfc718366231d474e502a29f1a944d",
+        "signature": "ed25519:loKEHZKkmX8XEWHDtMGeUp3DOQUEM2Djd73SWO9J1+BLVzBKAX4q7YgG93Cy9wNbHAcaRWmvdqBb+wI4XciECA==",
+        "signer_public_key": "xTTZYw6+h/TsbyYhGqj6qCIP4blb/T/w9Rua3WvmeUU="
+      },
+      "receipt_id": "rcpt-cfe8c4db63e688a2",
+      "system_state": {
+        "agent_version": "2026.1",
+        "aibom_id": "aibom-b10c8e88",
+        "model_hash": "b10c8e8887f5b60f",
+        "model_name": "personavault-sovereign"
+      },
+      "version": "1.0"
+    },
+    "body_canonical": "{\"action\":{\"input_hash\":\"72731209b00edc109e1ea51b81cf956a2c78cbb6506ecbabb26b6e4db2bf1394\",\"type\":\"governance_deliberation\"},\"context\":{\"actor_id_hash\":\"7158bf16d6a0ca835e1193e06b2db4a0390a4fe7f162b7547b41b0ed4edb625a\",\"actor_type\":\"deliberation_chair\",\"policy_id\":\"insurance\",\"timestamp\":\"2026-11-20T14:37:00+00:00\"},\"decision\":{\"confidence\":1.0,\"verdict\":\"attested\"},\"evidence\":{\"aibom_hash\":\"b10c8e8887f5b60fbee97defab84906ebc85429d856e184474a8fa6f5de23fd5\",\"artifact_hash\":\"72731209b00edc109e1ea51b81cf956a2c78cbb6506ecbabb26b6e4db2bf1394\",\"artifact_id\":\"artifact-000000000000\",\"consent_projection\":{\"authorized_floors\":{\"insurance\":\"Policy application and underwriting authority\"},\"authorized_purposes\":[\"payer\"],\"decision_purpose\":\"payer\",\"legal_basis\":\"Policy application and underwriting authority\",\"policy_rule\":\"insurance\",\"ref_kind\":\"pack_basis\",\"schema_version\":\"consent_projection.v1\",\"scope\":\"underwriting\",\"status_at_decision\":\"active\"}},\"extensions\":{\"actor_id\":\"uw-public-0042\",\"artifact_id\":\"artifact-000000000000\",\"audio_manifest_hash\":null,\"case_id\":\"case-000000000000\",\"environment_id\":\"env-insurance-public-kit-001\",\"key_id\":\"00000000-0000-0000-0000-00000000232a\",\"metadata\":{\"completeness_attestation_hash\":\"67a42a992e09af7137067432a0735b2a313f741847fc0ab50835c4a8293300ab\",\"dqi_snapshot_hash\":\"b95f0fb47f506a121a67cad5159a9a01aef817e546973d03ad0c079709fa12cf\",\"mandate_hash\":\"bce1189305f605b2edd994b9f9bcadbb61f88bf30ee0ff24de25a436f91a2593\",\"mandate_id\":\"mandate-0000000000000000\",\"signed_by_chair\":true},\"policy_id\":\"insurance\",\"session_id\":\"insurance-public-uw-4471\",\"subject_id\":\"POL-2026-4471\",\"trace_id\":\"00000000-0000-0000-0000-000000000005\",\"transcript_hash\":\"68d1018065f723db98af8dd27e821082f36461418bee14987008144f05fff613\"},\"receipt_id\":\"rcpt-cfe8c4db63e688a2\",\"system_state\":{\"agent_version\":\"2026.1\",\"aibom_id\":\"aibom-b10c8e88\",\"model_hash\":\"b10c8e8887f5b60f\",\"model_name\":\"personavault-sovereign\"},\"version\":\"1.0\"}",
+    "signature": "ed25519:loKEHZKkmX8XEWHDtMGeUp3DOQUEM2Djd73SWO9J1+BLVzBKAX4q7YgG93Cy9wNbHAcaRWmvdqBb+wI4XciECA==",
+    "signer_public_key": "xTTZYw6+h/TsbyYhGqj6qCIP4blb/T/w9Rua3WvmeUU="
+  },
+  "transcript": {
+    "artifact_id": "transcript-000000000000",
+    "content_hash": "68d1018065f723db98af8dd27e821082f36461418bee14987008144f05fff613",
+    "payload": {
+      "environment_id": "env-insurance-public-kit-001",
+      "produced_at": "2026-11-20T14:37:00+00:00",
+      "produced_by": "uw-public-0042",
+      "schema_version": "transcript.v1",
+      "segments": [
+        {
+          "actor_id": "uw-public-0042",
+          "content": "Initial view: needs senior review before quoting; check litigation history and regulatory inquiries.",
+          "role": "chair",
+          "seq": 1,
+          "timestamp": "2026-11-20T09:58:00+00:00"
+        },
+        {
+          "actor_id": "uw-public-0042",
+          "content": "Filings extract shows an undisclosed regulatory inquiry, a referral trigger under delegated authority DA-2026. Refer to the syndicate; do not bind.",
+          "role": "chair",
+          "seq": 2,
+          "timestamp": "2026-11-20T14:36:00+00:00"
+        }
+      ],
+      "session_id": "insurance-public-uw-4471",
+      "source": "upload"
+    }
+  },
+  "verification": {
+    "instructions": "Run tools/verify_cdr.py on this file, or open verify_cdr_standalone.html in any browser with no network access. Exit 0 means valid.",
+    "verifier_version": "cdr.v1"
+  },
+  "version_chain": {
+    "amendment_reason": null,
+    "prior_cdo_hash": null,
+    "signed_at": "2026-11-20T14:37:00+00:00",
+    "version": 1
+  }
+}

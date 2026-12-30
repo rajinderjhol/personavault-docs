@@ -1,0 +1,54 @@
+{
+  "description": "Expected verifier outcomes for the synthetic learning-authority update/adoption/pinning/rollback challenge kit.",
+  "kit": "challenge-kit-learning-authority",
+  "fixtures": {
+    "lu-01-valid-update-pinning": {
+      "story": "Synthetic surgical robot fleet update v3.1.0. The governance chair sees an advisory AI recommendation to adopt fleet-wide, reviews the displayed change notice and local change policy, and rejects fleet-wide adoption: pins previous version v2.4.1, quarantines v3.1.0 pending local validation, records contribution opt-in, update authority and stewardship/rollback authority. A post-market signal is retrieved after the AI recommendation and excluded from the AI context.",
+      "expected_verdict": "VALID",
+      "expected_failure_at": null,
+      "must_pass": ["Signed mandate"],
+      "must_not_skip": ["Signed mandate"]
+    },
+    "lu-02-tampered-rationale": {
+      "story": "Fixture 01 with a coherent rewrite of the rationale and canonical string claiming the post-market signal was considered and v3.1.0 adopted fleet-wide without local validation. Internally coherent but unsigned; fails at CDO hash.",
+      "expected_verdict": "INVALID",
+      "expected_failure_at": "CDO hash",
+      "must_pass": []
+    }
+  },
+  "narrative": {
+    "fixture_01": {
+      "ai_recommendation_present": true,
+      "ai_recommendation_content_mentions": "adopt",
+      "ai_participants_nonempty": true,
+      "ai_provenance_nodes_nonempty": true,
+      "knowledge_state_entries": 4,
+      "evidence_ids": ["E1", "E2", "E3", "E4"],
+      "e4_retrieved_but_excluded": true,
+      "e3_available": true,
+      "human_decision_approval_type": "rejected",
+      "temporal_ordering": [
+        "pre_ai_commitment.committed_at",
+        "knowledge_state.captured_at",
+        "ai_recommendation.produced_at",
+        "human_decision.decided_at",
+        "attestation.attested_at"
+      ],
+      "strictly_increasing": true,
+      "mandate_granted_by": "Example Hospital Surgical Governance Committee",
+      "mandate_issued_before_decision": true,
+      "metadata_purpose": "treatment",
+      "decision_evidence_refs": ["E1", "E2", "E3"],
+      "decision_type": "fleet_update_adoption",
+      "adoption_decision": "pin_previous",
+      "version_pin": "v2.4.1",
+      "contribution_consent": "opt_in",
+      "displayed_terms_hash_present": true,
+      "action_axis_rights_present": true,
+      "learning_axis_rights_present": true,
+      "authority_chain_present": true,
+      "declared_universe_separates_populations": true,
+      "version_chain_signed_at_present": true
+    }
+  }
+}

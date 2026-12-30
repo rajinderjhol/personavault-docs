@@ -10,7 +10,7 @@ This is a **perspective whitepaper**, not a peer-reviewed article, regulatory
 submission, legal opinion, clinical guidance, certification or product
 datasheet. It is a public framing note accompanying a **synthetic** candidate
 DIU pack (`surgical-autonomy-authority`, v0.1.0) and synthetic challenge kit
-(`challenge-kit-surgical-autonomy/`). It is not validated market demand. No
+(`challenge-kit-surgical-autonomy-v2/`). It is not validated market demand. No
 buyer, hospital, manufacturer, professional society, insurer, regulator or
 standards body has endorsed it, and no real clinical, robotic or operational
 deployment is claimed.
@@ -172,7 +172,7 @@ that a model is safe, or that an adverse event could not occur.
 
 To make the concept concrete without exposing patient data or operational
 detail, a synthetic fixture was built through the real signing path and
-published in [`challenge-kit-surgical-autonomy/`](../challenge-kit-surgical-autonomy/README.md).
+published in [`challenge-kit-surgical-autonomy-v2/`](../challenge-kit-surgical-autonomy-v2/README.md).
 
 The scenario is fictional OR-2026-014: an autonomous suturing step pauses on a
 tissue-tracking confidence drop and requests surgeon confirmation. The
@@ -195,11 +195,11 @@ synthetic record contains:
 The 60-second test, from this repository:
 
 ```sh
-python verifier/verify_cdr.py challenge-kit-surgical-autonomy/sa-01-valid-task-authorization.json
-# DECISION INTEGRITY: VALID; IDENTITY: UNPROVEN; 23 checks including
+python verifier/verify_cdr.py challenge-kit-surgical-autonomy-v2/sa-01-valid-task-authorization.json
+# DECISION INTEGRITY: VALID; IDENTITY: UNPROVEN; 24 checks including
 # Signed mandate, Pre-AI commitment, Frozen DQI snapshot and Legal floor
 
-python verifier/verify_cdr.py challenge-kit-surgical-autonomy/sa-02-tampered-rationale.json
+python verifier/verify_cdr.py challenge-kit-surgical-autonomy-v2/sa-02-tampered-rationale.json
 # INVALID, fails at CDO hash
 ```
 
@@ -235,9 +235,11 @@ institution's mandate key with the chair and platform keys.
 The pack and kit are synthetic conversation artifacts. They do not include a
 real OR workflow, vendor connector, robot or fleet integration, runtime
 authorization, version-pinning runtime or production deployment. The
-learning-axis update/adoption/rollback scenario is described here and in the
-pack's conformance vectors but does not yet have its own public receipt
-fixture.
+learning-axis update/adoption/rollback scenario is now also demonstrated by the
+synthetic public [`challenge-kit-learning-authority/`](../challenge-kit-learning-authority/README.md)
+(pin previous version, quarantine, contribution opt-in, update authority and
+stewardship fields in a signed CDO with a tampered twin); it remains synthetic
+evidence of declared fields, not fleet enforcement.
 
 ---
 
