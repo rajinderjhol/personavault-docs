@@ -30,7 +30,7 @@ This repository is the **public evidence layer** for PersonaVault: the papers, w
 
 ## Papers
 
-- [Beyond AI Audit Trails: The Three Foundations of Verifiable Decision Evidence](academic/three-foundations/paper.md) — v3.3, 2026-11-06. [Abstract](academic/three-foundations/abstract.md) · [References](academic/three-foundations/references.bib). The paper argues that **sequence**, **provenance**, and **authority** are three separate evidence claims, and offers a benchmark that tests them against a runnable verifier. The old root path is preserved as a [redirect stub](three-foundations.md).
+- [Beyond AI Audit Trails: The Three Foundations of Verifiable Decision Evidence](academic/three-foundations/paper.md) — v3.4, 2026-12-31. [Abstract](academic/three-foundations/abstract.md) · [References](academic/three-foundations/references.bib). The paper argues that **sequence**, **provenance**, and **authority** are three separate evidence claims, and offers a benchmark that tests them against a runnable verifier. The old root path is preserved as a [redirect stub](three-foundations.md).
 - [Defensible Autonomy: Cryptographic Decision Receipts as an Evidentiary Bridge Between Automation Bias and Hindsight Liability](academic/defensible-autonomy/paper.md) — working draft. [Abstract](academic/defensible-autonomy/abstract.md) · [References](academic/defensible-autonomy/references.bib). A framing paper about what a signed decision record can and cannot establish when a human departs from AI advice; includes [Exhibit A](academic/defensible-autonomy/exhibits/exhibit-a-kit-valid.json) and a freshly signed [override exhibit](academic/defensible-autonomy/exhibits/exhibit-b-override.cdr.json).
 - [Companion Mappings: DSES and DES onto the CDO](academic/mappings-dses-des-cdo/paper.md) — v0.2, 2026-11-05. Field-by-field mapping to the three-foundations paper.
 
@@ -86,6 +86,6 @@ See [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md) for the full taxonomy and naming 
 
 ## Cite
 
-> Jhol, R. (2026). *Beyond AI Audit Trails: The Three Foundations of Verifiable Decision Evidence* (v3.3). https://github.com/rajinderjhol/personavault-docs
+> Jhol, R. (2026). *Beyond AI Audit Trails: The Three Foundations of Verifiable Decision Evidence* (v3.4). https://github.com/rajinderjhol/personavault-docs
 
 The benchmark's format is not yet a published specification. If you want to add a record or compare your verifier against the ten records here, open an issue.
